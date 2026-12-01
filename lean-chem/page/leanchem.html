@@ -105,9 +105,9 @@ td.num { text-align: right; }
 
 <section class="hero">
   <div>
-    <div class="eyebrow">Lean 4 · mathlib v4.36.0 · kernel-checked</div>
+    <div class="eyebrow">Lean 4 · mathlib v4.36.0 (+ v4.29.0 bridge) · kernel-checked</div>
     <h1>Benzenoids, Kekulé structures and chemical-graph certificates in Lean</h1>
-    <p class="lede">A first formalization of mathematical chemistry on hexagonal systems. Kekulé structures are mathlib perfect matchings, benzenoids are built from hexagons in axial coordinates, and every count is checked by the Lean kernel, with no <code>native_decide</code>.</p>
+    <p class="lede">A first formalization of mathematical chemistry on hexagonal systems. Kekulé structures are mathlib perfect matchings, benzenoids are built from hexagons in axial coordinates, and every count is checked by the Lean kernel, with no <code>native_decide</code>. A bridge to a Lean proof of Lieb's theorem shows that triangulene's Hubbard ground state is a spin triplet.</p>
     <p class="note">Atoms are coloured by sublattice: <span class="a">A (starred)</span> and <span class="b">B (unstarred)</span>. Every C–C bond joins an A atom to a B atom.</p>
   </div>
   <figure>
@@ -162,7 +162,7 @@ td.num { text-align: right; }
 <circle class="atom a" cx="51.0" cy="26.8" r="4.4"/>
 <circle class="atom a" cx="68.0" cy="115.1" r="4.4"/>
 </svg>
-    <figcaption>Triangulene, C₂₂H₁₂: <span class="a">12</span> A atoms vs <span class="b">10</span> B atoms. Lean proves it has no Kekulé structure and that every set of double bonds leaves at least 2 carbons unpaired.</figcaption>
+    <figcaption>Triangulene, C₂₂H₁₂: <span class="a">12</span> A atoms vs <span class="b">10</span> B atoms. Lean proves it has no Kekulé structure, that every set of double bonds leaves at least 2 carbons unpaired, and, via Lieb's theorem, that its ground state is a triplet (S = 1).</figcaption>
   </figure>
 </section>
 
@@ -177,12 +177,13 @@ td.num { text-align: right; }
         <li>Linear acenes have <span class="mono">n + 1</span> Kekulé structures, for all n</li>
         <li>Counts for 13 named molecules, including Clar's goblet</li>
         <li><span class="mono">Mo(G₅) = 5</span>, with G₅ connected and of max degree 4</li>
+        <li>Lieb's theorem for every connected benzenoid: ground-state spin <span class="mono">|N_A − N_B|/2</span>. Triangulene triplet, phenalenyl doublet, Clar's goblet and benzene singlets</li>
       </ul>
     </div>
     <div>
       <h3><span class="dot" style="background: var(--warn)"></span>Stated only</h3>
       <ul>
-        <li>Lieb's theorem: statement plus a bridge plan in <span class="mono">Lieb.lean</span>, no proof claimed</li>
+        <li>Nothing. Lieb's theorem itself is imported from <span class="mono">phasetr/lattice-system</span> (Tasaki Thm 10.4), not reproved here</li>
       </ul>
       <p class="note" style="margin-top:.6rem">There is no <code>sorry</code> anywhere. <code>#print axioms</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
     </div>
@@ -190,7 +191,7 @@ td.num { text-align: right; }
       <h3><span class="dot" style="background: var(--siteA)"></span>Prior art</h3>
       <ul>
         <li>Nothing on benzenoids, Kekulé structures, Clar theory or topological indices was found in any proof assistant</li>
-        <li>Lieb's Hubbard theorem itself exists in Lean outside mathlib (<span class="mono">phasetr/lattice-system</span>); its axioms are unverified by us</li>
+        <li>Lieb's Hubbard theorem exists in Lean outside mathlib (<span class="mono">phasetr/lattice-system</span>). We built it, and its proof uses only the three standard axioms</li>
       </ul>
     </div>
   </div>
@@ -265,6 +266,27 @@ theorem acene_kekuleCount (n : ℕ) :
         <p><span class="tag new">new</span></p>
         <p><strong>Distance certificates.</strong> mathlib's <code>dist</code> is an infimum and cannot be computed. Any untrusted BFS table that passes three local checks equals it, so distance-based topological indices (Wiener, Szeged, Mostar) become decidable.</p>
         <div class="where">LeanChem/Mostar.lean:39, :73</div>
+      </div>
+    </div>
+
+    <div class="thm">
+      <pre>theorem lieb_groundState (hconn : B.graph.Connected)
+    (hT : B.IsBondHopping hN T)
+    (hH : IsLiebRepulsiveHamiltonian T H) :
+    ∃ E₀, G ≠ ⊥ ∧ (E₀ is minimal) ∧
+      (∀ v ∈ G, Ŝ².mulVec v =
+         (imb/2 * (imb/2 + 1)) • v) ∧
+      finrank ℂ G = B.imbalance + 1
+  -- G = half-filled ground space at E₀, abridged
+
+theorem triangulene_triplet
+    (hT : triangulene.IsBondHopping _ T) (hU : 0 &lt; U) :
+    ∃ E₀, … ∧ (∀ v ∈ G, Ŝ².mulVec v = 2 • v) ∧
+      finrank ℂ G = 3</pre>
+      <div class="meaning">
+        <p><span class="tag classic">Lieb 1989</span><span class="tag new">new bridge</span></p>
+        <p><strong>Ground-state spin of benzenoids.</strong> Take the half-filled Hubbard model on the carbon atoms: one π-orbital per carbon, any real hopping that is nonzero exactly on the C–C bonds (bond alternation allowed), and any repulsion <span class="mono">U &gt; 0</span>. Its ground states have total spin <span class="mono">S = |N_A − N_B|/2</span>, and the ground space has dimension <span class="mono">2S + 1</span>. For triangulene this gives <span class="mono">S = 1</span>: a triplet, as observed experimentally. Clar's goblet has no Kekulé structure, yet it gets a unique singlet. Lieb's theorem is taken from <code>phasetr/lattice-system</code> (Tasaki Thm 10.4). The bridge supplies the hypotheses: bipartite hopping from the honeycomb colouring, connectivity from a BFS certificate checked by the kernel, and <code>sublatticeImbalance = imbalance</code>.</p>
+        <div class="where">bridge/LeanChemLieb/Bridge.lean:127, :168</div>
       </div>
     </div>
 
@@ -470,7 +492,7 @@ theorem mo5_mostarIndex : mo5Graph.mostarIndex = 5</pre>
       <li><strong>Physlib</strong> has crystal-symmetry and lattice-model placeholders. "Hubbard" appears in one docstring.</li>
       <li><strong>Bobbin et al. 2024</strong> (Digital Discovery) covers Langmuir/BET adsorption, kinematics and thermodynamics, with no molecular graphs.</li>
       <li><strong>Isabelle AFP and Coq</strong> have Hall's theorem, Edmonds' blossom algorithm and Menger/Kőnig. Nothing on chemistry was found.</li>
-      <li><strong>phasetr/lattice-system</strong> (Lean 4) states and proves Lieb's theorem for the repulsive half-filled Hubbard model (Tasaki Thm 10.4). Its import closure includes two modules with explicit <code>axiom</code>s. We did not build it, so its axiom footprint is unverified.</li>
+      <li><strong>phasetr/lattice-system</strong> (Lean 4) states and proves Lieb's theorem for the repulsive half-filled Hubbard model (Tasaki Thm 10.4). Its import closure includes two modules with explicit <code>axiom</code>s (Nagaoka, Mielke). We built the closure, and <code>#print axioms</code> shows that Theorem 10.4 does not use them. It has no molecules; the bridge here supplies them.</li>
       <li><strong>karlesmarin/godsil-gutman-lean</strong> covers matching polynomials and Heilmann–Lieb, with no benzenoids.</li>
     </ul>
     <p class="note">The search covered sources, code search and archives on 2026-12-01. An absence here means nothing turned up, which falls short of proof.</p>
@@ -488,7 +510,7 @@ theorem mo5_mostarIndex : mo5Graph.mostarIndex = 5</pre>
     <h3 style="margin:1rem 0 .4rem">Physlib or a separate chemistry library</h3>
     <ul>
       <li>Honeycomb, <code>Benzenoid</code>, Kekulé counts, acenes, Mostar index</li>
-      <li>A bridge from a benzenoid's hopping matrix to <code>theorem_10_4_lieb_repulsive_half_filling</code>, which would make "triangulene has ground-state spin 1" a corollary</li>
+      <li>The Lieb bridge could also be offered to <code>lattice-system</code> as a worked example</li>
     </ul>
     <p class="note">Nothing has been submitted anywhere.</p>
   </div>
@@ -496,7 +518,7 @@ theorem mo5_mostarIndex : mo5Graph.mostarIndex = 5</pre>
 
 <section class="col">
   <h2>Reproduce</h2>
-  <p>The project lives at <code>~/scratch/chem-conj/lean-chem</code>. Run <code>lake exe cache get &amp;&amp; lake build</code>. A clean build of the library takes about 25 s, plus the time to fetch the prebuilt mathlib cache. The README maps every theorem to its file and line.</p>
+  <p>The project lives at <code>~/scratch/chem-conj/lean-chem</code> and in the private GitHub repository <code>Bombatomica64/lean-chem</code>. Run <code>lake exe cache get &amp;&amp; lake build</code>. A clean build of the library takes about 25 s, plus the time to fetch the prebuilt mathlib cache. For the Lieb bridge, run the same in <code>bridge/</code>. It compiles 671 lattice-system modules, which took about 8 minutes on 8 cores. The README maps every theorem to its file and line.</p>
 </section>
 
 </div>
