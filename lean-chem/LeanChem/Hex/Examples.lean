@@ -32,7 +32,7 @@ theorem clarGoblet_colours : clarGoblet.numColour false = 19 ∧ clarGoblet.numC
 /-- Phenalenyl has `|N_A − N_B| = 1`. -/
 theorem phenalenyl_imbalance : phenalenyl.imbalance = 1 := by decide
 
-/-- Triangulene has `|N_A − N_B| = 2`: by Lieb's theorem its ground state is a triplet. -/
+/-- Triangulene has `|N_A − N_B| = 2`. The half-filled Hubbard spin `S = 1` is the bridge, not this count, and it is about the model. -/
 theorem triangulene_imbalance : triangulene.imbalance = 2 := by decide
 
 /-- **Triangulene has no Kekulé structure**, by the colour argument alone (no search). -/

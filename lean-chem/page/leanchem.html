@@ -107,7 +107,7 @@ td.num { text-align: right; }
   <div>
     <div class="eyebrow">Lean 4 · mathlib v4.36.0 (+ v4.29.0 bridge) · kernel-checked</div>
     <h1>Benzenoids, Kekulé structures and chemical-graph certificates in Lean</h1>
-    <p class="lede">A first formalization of mathematical chemistry on hexagonal systems. Kekulé structures are mathlib perfect matchings, benzenoids are built from hexagons in axial coordinates, and every count is checked by the Lean kernel, with no <code>native_decide</code>. A bridge to a Lean proof of Lieb's theorem shows that triangulene's Hubbard ground state is a spin triplet.</p>
+    <p class="lede">A formalization of mathematical chemistry on hexagonal systems. Kekulé structures are mathlib perfect matchings, benzenoids are built from hexagons in axial coordinates, and every count is checked by the Lean kernel, with no <code>native_decide</code>. A bridge imports a Lean proof of Lieb's theorem and shows that the half-filled Hubbard model on triangulene has a triplet ground space. That is a statement about the model, not about the laboratory molecule. A search of the proof assistants checked on 2026-12-01 did not find an earlier formalization of benzenoids; that search is not a proof that none exists.</p>
     <p class="note">Atoms are coloured by sublattice: <span class="a">A (starred)</span> and <span class="b">B (unstarred)</span>. Every C–C bond joins an A atom to a B atom.</p>
   </div>
   <figure>
@@ -162,7 +162,7 @@ td.num { text-align: right; }
 <circle class="atom a" cx="51.0" cy="26.8" r="4.4"/>
 <circle class="atom a" cx="68.0" cy="115.1" r="4.4"/>
 </svg>
-    <figcaption>Triangulene, C₂₂H₁₂: <span class="a">12</span> A atoms vs <span class="b">10</span> B atoms. Lean proves it has no Kekulé structure, that every set of double bonds leaves at least 2 carbons unpaired, and, via Lieb's theorem, that its ground state is a triplet (S = 1).</figcaption>
+    <figcaption>Triangulene, C₂₂H₁₂: <span class="a">12</span> A atoms vs <span class="b">10</span> B atoms. Lean proves the graph has no Kekulé structure and that every set of double bonds leaves at least 2 carbons unpaired. The imported Lieb theorem says the half-filled Hubbard model on this skeleton has a triplet ground space (S = 1). That is the model, not a laboratory spectrum.</figcaption>
   </figure>
 </section>
 
@@ -177,21 +177,21 @@ td.num { text-align: right; }
         <li>Linear acenes have <span class="mono">n + 1</span> Kekulé structures, for all n</li>
         <li>Counts for 13 named molecules, including Clar's goblet</li>
         <li><span class="mono">Mo(G₅) = 5</span>, with G₅ connected and of max degree 4</li>
-        <li>Lieb's theorem for every connected benzenoid: ground-state spin <span class="mono">|N_A − N_B|/2</span>. Triangulene triplet, phenalenyl doublet, Clar's goblet and benzene singlets</li>
+        <li>Half-filled Hubbard model on every connected benzenoid: ground-state spin <span class="mono">|N_A − N_B|/2</span>. Triangulene triplet, phenalenyl doublet, Clar's goblet and benzene singlets, all for that model</li>
       </ul>
     </div>
     <div>
       <h3><span class="dot" style="background: var(--warn)"></span>Stated only</h3>
       <ul>
-        <li>Nothing. Lieb's theorem itself is imported from <span class="mono">phasetr/lattice-system</span> (Tasaki Thm 10.4), not reproved here</li>
+        <li>Nothing. Lieb's theorem itself (Tasaki Thm 10.4) is imported from <span class="mono">phasetr/lattice-system</span> at commit <span class="mono">01bcb49</span> and compiled here. It is not reproved</li>
       </ul>
-      <p class="note" style="margin-top:.6rem">There is no <code>sorry</code> anywhere. <code>#print axioms</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+      <p class="note" style="margin-top:.6rem">There is no <code>sorry</code> anywhere. <code>#print axioms</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The import closure declares <span class="mono">nagaoka_theorem_11_8</span> and <span class="mono">mielke_theorem_11_13</span>; no declaration in the closure applies them, so the bridge does not depend on them.</p>
     </div>
     <div>
       <h3><span class="dot" style="background: var(--siteA)"></span>Prior art</h3>
       <ul>
-        <li>Nothing on benzenoids, Kekulé structures, Clar theory or topological indices was found in any proof assistant</li>
-        <li>Lieb's Hubbard theorem exists in Lean outside mathlib (<span class="mono">phasetr/lattice-system</span>). We built it, and its proof uses only the three standard axioms</li>
+        <li>A search of mathlib, Physlib, the Isabelle AFP and Coq on 2026-12-01 found nothing on benzenoids, Kekulé structures, Clar theory or topological indices. That is not a proof that none exists</li>
+        <li>Lieb's Hubbard theorem is proved in <span class="mono">phasetr/lattice-system</span> (Tasaki Thm 10.4, commit <span class="mono">01bcb49</span>). This repository imports that proof. The compiled bridge uses only the three standard axioms</li>
       </ul>
     </div>
   </div>
@@ -209,9 +209,9 @@ td.num { text-align: right; }
     |#{v | c v = true} - #{v | c v = false}| ≤
       #{v | v ∉ M.verts}</pre>
       <div class="meaning">
-        <p><span class="tag classic">classical</span><span class="tag new">first formal</span></p>
-        <p><strong>Unpaired π-electrons.</strong> However you place disjoint double bonds on a bipartite carbon skeleton, at least <span class="mono">|N_A − N_B|</span> carbons stay unpaired. This is the combinatorial half of the Ovchinnikov/Lieb spin rule. The corollary <code>isMatchingFree_of_card_color_ne</code> says an imbalanced benzenoid has no Kekulé structure.</p>
-        <div class="where">LeanChem/Matching/Bipartite.lean:79, :101</div>
+        <p><span class="tag classic">classical</span><span class="tag new">formalized here</span></p>
+        <p><strong>Unpaired π-electrons.</strong> However you place disjoint double bonds on a bipartite carbon skeleton, at least <span class="mono">|N_A − N_B|</span> carbons stay unpaired. This is the combinatorial half of the Ovchinnikov/Lieb spin rule. The corollary <code>isMatchingFree_of_card_color_ne</code> says an imbalanced benzenoid has no Kekulé structure. The spin half of the rule, in the bridge, is about the half-filled Hubbard model.</p>
+        <div class="where">LeanChem/Matching/Bipartite.lean:81, :103</div>
       </div>
     </div>
 
@@ -250,7 +250,7 @@ theorem coroneneKekule_isPerfectMatching :
 theorem acene_kekuleCount (n : ℕ) :
     (acene n).kekuleCount = n + 1</pre>
       <div class="meaning">
-        <p><span class="tag classic">classical</span><span class="tag new">first formal</span></p>
+        <p><span class="tag classic">classical</span><span class="tag new">formalized here</span></p>
         <p><strong>Acenes, for every n.</strong> Benzene 2, naphthalene 3, anthracene 4, tetracene 5, and so on. The statement is about the benzenoid built from hexagon cells, not a hand-made model. The proof runs a ladder recursion, <span class="mono">K(n) = K(n−1) + 1</span>, then an explicit isomorphism from the cell-built graph to the ladder.</p>
         <div class="where">LeanChem/Hex/Acene.lean:153 · Ladder.lean:80</div>
       </div>
@@ -265,7 +265,7 @@ theorem acene_kekuleCount (n : ℕ) :
       <div class="meaning">
         <p><span class="tag new">new</span></p>
         <p><strong>Distance certificates.</strong> mathlib's <code>dist</code> is an infimum and cannot be computed. Any untrusted BFS table that passes three local checks equals it, so distance-based topological indices (Wiener, Szeged, Mostar) become decidable.</p>
-        <div class="where">LeanChem/Mostar.lean:39, :73</div>
+        <div class="where">LeanChem/Mostar.lean:51, :85</div>
       </div>
     </div>
 
@@ -285,8 +285,8 @@ theorem triangulene_triplet
       finrank ℂ G = 3</pre>
       <div class="meaning">
         <p><span class="tag classic">Lieb 1989</span><span class="tag new">new bridge</span></p>
-        <p><strong>Ground-state spin of benzenoids.</strong> Take the half-filled Hubbard model on the carbon atoms: one π-orbital per carbon, any real hopping that is nonzero exactly on the C–C bonds (bond alternation allowed), and any repulsion <span class="mono">U &gt; 0</span>. Its ground states have total spin <span class="mono">S = |N_A − N_B|/2</span>, and the ground space has dimension <span class="mono">2S + 1</span>. For triangulene this gives <span class="mono">S = 1</span>: a triplet, as observed experimentally. Clar's goblet has no Kekulé structure, yet it gets a unique singlet. Lieb's theorem is taken from <code>phasetr/lattice-system</code> (Tasaki Thm 10.4). The bridge supplies the hypotheses: bipartite hopping from the honeycomb colouring, connectivity from a BFS certificate checked by the kernel, and <code>sublatticeImbalance = imbalance</code>.</p>
-        <div class="where">bridge/LeanChemLieb/Bridge.lean:127, :168</div>
+        <p><strong>Ground-state spin of the half-filled Hubbard model.</strong> Not the laboratory molecule. One π-orbital per carbon, <span class="mono">N + 1</span> electrons on <span class="mono">N + 1</span> sites, any real hopping that is nonzero exactly on the C–C bonds (bond alternation allowed) and zero on the diagonal (no on-site energies), and any repulsion <span class="mono">U &gt; 0</span>. The ground states of that Hamiltonian have total spin <span class="mono">S = |N_A − N_B|/2</span>, and the ground space has dimension <span class="mono">2S + 1</span>. For the model on triangulene this gives <span class="mono">S = 1</span>, a triplet. Clar's goblet has no Kekulé structure, yet the model has a unique singlet. Lieb's theorem is imported from <code>phasetr/lattice-system</code> at commit <code>01bcb49</code> (Tasaki Thm 10.4), not reproved here. The modules that declare <code>nagaoka_theorem_11_8</code> and <code>mielke_theorem_11_13</code> are in the import closure; nothing in the closure applies those axioms. The bridge supplies the hypotheses: bipartite hopping from the honeycomb colouring, connectivity from a BFS certificate checked by the kernel, and <code>sublatticeImbalance = imbalance</code>.</p>
+        <div class="where">bridge/LeanChemLieb/Bridge.lean:142, :183</div>
       </div>
     </div>
 
@@ -298,9 +298,9 @@ theorem mo5_connected  : mo5Graph.Connected
 theorem mo5_maxDegree  : mo5Graph.maxDegree = 4
 theorem mo5_mostarIndex : mo5Graph.mostarIndex = 5</pre>
       <div class="meaning">
-        <p><span class="tag new">new</span></p>
-        <p><strong>A chemical graph with Mostar index 5.</strong> G₅ has 11 vertices, 19 edges and graph6 <code>JCOfBaKFAT?</code>. This answers Problem 9 of Alizadeh et al. (J. Math. Chem. 62, 2024) in the negative: 5 <em>is</em> realizable by a chemical graph. A sibling thread found the graph, and here the kernel checks it.</p>
-        <div class="where">LeanChem/Mostar.lean:183–206</div>
+        <p><span class="tag new">smallest known here</span></p>
+        <p><strong>A chemical graph with Mostar index 5.</strong> G₅ has 11 vertices, 19 edges, maximum degree 4 and graph6 <code>JCOfBaKFAT?</code>. It is the smallest chemical example recorded here, and the kernel checks it. It is not the first answer to Problem 9 of Alizadeh et al. (J. Math. Chem. 62, 2024; arXiv:2312.13083). Kerem Özdemir, 27 October 2026, <a href="https://doi.org/10.5281/zenodo.23685991">Zenodo 10.5281/zenodo.23685991</a>, gave two chemical graphs on 13 vertices. The paper's search returned ten graphs on 11 vertices with Mostar index 5 and did not list them, and it remarks that those examples have maximum degree 5. This repository's search finds ten such graphs, matching that count; nine have maximum degree 5 and G₅ has maximum degree 4. The contradiction with the paper's remark is an inference from the counts.</p>
+        <div class="where">LeanChem/Mostar.lean:195–220</div>
       </div>
     </div>
 
@@ -491,8 +491,8 @@ theorem mo5_mostarIndex : mo5Graph.mostarIndex = 5</pre>
       <li><strong>mathlib</strong> has the matching layer this library builds on: <code>IsPerfectMatching</code>, Hall, Tutte (<code>SimpleGraph.tutte</code>), alternating cycles, <code>IsBipartiteWith</code> and <code>dist</code>. It has nothing on benzenoids, Kekulé structures, Wiener/Mostar/Hosoya indices or Hubbard models.</li>
       <li><strong>Physlib</strong> has crystal-symmetry and lattice-model placeholders. "Hubbard" appears in one docstring.</li>
       <li><strong>Bobbin et al. 2024</strong> (Digital Discovery) covers Langmuir/BET adsorption, kinematics and thermodynamics, with no molecular graphs.</li>
-      <li><strong>Isabelle AFP and Coq</strong> have Hall's theorem, Edmonds' blossom algorithm and Menger/Kőnig. Nothing on chemistry was found.</li>
-      <li><strong>phasetr/lattice-system</strong> (Lean 4) states and proves Lieb's theorem for the repulsive half-filled Hubbard model (Tasaki Thm 10.4). Its import closure includes two modules with explicit <code>axiom</code>s (Nagaoka, Mielke). We built the closure, and <code>#print axioms</code> shows that Theorem 10.4 does not use them. It has no molecules; the bridge here supplies them.</li>
+      <li><strong>Isabelle AFP and Coq</strong> have Hall's theorem, Edmonds' blossom algorithm and Menger/Kőnig. The search found nothing on benzenoids or topological indices. That is not a proof of absence.</li>
+      <li><strong>phasetr/lattice-system</strong> (Lean 4) states and proves Lieb's theorem for the repulsive half-filled Hubbard model (Tasaki Thm 10.4). The bridge imports that proof at commit <code>01bcb49</code> and does not reprove it. The transitive imports include <code>MielkeTheorems</code> and <code>NagaokaConnectivityClassification</code>, which declare <code>mielke_theorem_11_13</code> and <code>nagaoka_theorem_11_8</code>. No declaration in the closure applies those axioms. lattice-system has no molecules; the bridge supplies the benzenoid hypotheses.</li>
       <li><strong>karlesmarin/godsil-gutman-lean</strong> covers matching polynomials and Heilmann–Lieb, with no benzenoids.</li>
     </ul>
     <p class="note">The search covered sources, code search and archives on 2026-12-01. An absence here means nothing turned up, which falls short of proof.</p>
@@ -518,7 +518,7 @@ theorem mo5_mostarIndex : mo5Graph.mostarIndex = 5</pre>
 
 <section class="col">
   <h2>Reproduce</h2>
-  <p>The project lives at <code>~/scratch/chem-conj/lean-chem</code> and in the private GitHub repository <code>Bombatomica64/lean-chem</code>. Run <code>lake exe cache get &amp;&amp; lake build</code>. A clean build of the library takes about 25 s, plus the time to fetch the prebuilt mathlib cache. For the Lieb bridge, run the same in <code>bridge/</code>. It compiles 671 lattice-system modules, which took about 8 minutes on 8 cores. The README maps every theorem to its file and line.</p>
+  <p>Run <code>lake exe cache get &amp;&amp; lake build</code> in <code>lean-chem/</code>. A clean build of the library takes about 25 s, plus the time to fetch the prebuilt mathlib cache. For the Lieb bridge, run the same in <code>bridge/</code>. It compiles 671 lattice-system modules, which took about 8 minutes on 8 cores. Then <code>lake env lean --run scripts/AxiomAudit.lean LeanChem</code> (and the same with <code>LeanChemLieb</code> from <code>bridge/</code>) rejects any axiom outside <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, including <code>sorry</code>. GitHub Actions builds both packages. The cross-check against the Python screen is <code>lake env lean --run validation/CrossCheck.lean [screen.tsv]</code>, defaulting to <code>../nanographene/screen.tsv</code>. The README maps every theorem to its file and line.</p>
 </section>
 
 </div>

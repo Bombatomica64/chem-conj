@@ -94,9 +94,9 @@ a { color: var(--v); }
 
 <div class="wrap">
   <header style="display:grid;gap:12px">
-    <div class="eyebrow">Mathematical chemistry · open problem from 2023 · answered 30 November 2026</div>
+    <div class="eyebrow">Mathematical chemistry · smallest known chemical example · 11 vertices</div>
     <h1>A chemical graph with Mostar index 5</h1>
-    <p class="lede">The Mostar index measures how unbalanced a molecular graph is, bond by bond. In 2023 seven authors proved that every whole number except 1 is the Mostar index of some graph. They left one question open for <b>chemical graphs</b>, where no atom has more than four neighbours. This page answers it with an explicit graph on 11 atoms that you can check by hand.</p>
+    <p class="lede">The Mostar index measures how unbalanced a molecular graph is, bond by bond. In 2023 seven authors proved that every whole number except 1 is the Mostar index of some graph. They left one question open for <b>chemical graphs</b>, where no atom has more than four neighbours. Kerem Özdemir answered it on 27 October 2026 with two chemical graphs on 13 vertices (<a href="https://doi.org/10.5281/zenodo.23685991">Zenodo 10.5281/zenodo.23685991</a>). The graph on this page is a smaller chemical example, on 11 vertices, which you can check by hand and which Lean checks.</p>
   </header>
 
   <blockquote>
@@ -104,7 +104,7 @@ a { color: var(--v); }
     <div class="src">Alizadeh, Bašić, Damnjanović, Došlić, Pisanski, Stevanović, Xu, <i>Solving the Mostar index inverse problem</i>, <a href="https://arxiv.org/abs/2312.13083">arXiv:2312.13083</a>; J. Math. Chem. 62 (2024) 1079–1093. The paper adds: "we deem it unlikely."</div>
   </blockquote>
 
-  <div class="verdict"><span class="ans">Answer: no.</span><p>The graph below is chemical and has Mostar index exactly 5. Together with the paper's constructions for every other value, the Mostar index of chemical graphs takes <b>every nonnegative integer except 1</b>.</p></div>
+  <div class="verdict"><span class="ans">Answer: no.</span><p>The graph below is chemical and has Mostar index exactly 5. It is the smallest chemical example recorded here (11 vertices), not the first answer: Özdemir's Zenodo record already gave two on 13 vertices. Together with the paper's constructions for every other value, the Mostar index of chemical graphs takes <b>every nonnegative integer except 1</b>.</p></div>
 
   <section>
     <h2>The witness</h2>
@@ -150,8 +150,8 @@ a { color: var(--v); }
         <tr><td>chemical, 2-connected, n = 13</td><td>33,241,706</td><td>2</td><td>2</td></tr>
       </tbody>
     </table></div>
-    <p>The first two rows reproduce the paper's own search exactly: one graph with index 3 at 9 vertices, and at 11 vertices two with index 3 and ten with index 5. Nine of those ten have maximum degree 5. The tenth, <code>JCOfBaKFAT?</code>, has maximum degree 4. The answer to Problem 9 was already sitting in the authors' search output. Their remark that "any graph realizing 5 has maximum degree 5" was true of nine graphs out of ten.</p>
-    <p class="small">More chemical witnesses at 13 atoms: <code>L?ABEagX?sB_Sa</code> and <code>L?ABCfGU@gD_BH</code> (22 bonds each).</p>
+    <p>The first two rows reproduce the paper's published counts: one graph with index 3 at 9 vertices, and at 11 vertices two with index 3 and ten with index 5 (arXiv:2312.13083, p. 7). The paper does not list those ten graphs. It remarks that the graphs it found with Mostar index 5 have minimum degree 3 and maximum degree 5 (p. 10), and that "any graph realizing 5 by its Mostar index has the maximum degree 5" (p. 15). In this repository's search, which matches the count of ten, nine have maximum degree 5 and the tenth, <code>JCOfBaKFAT?</code>, has maximum degree 4. If the two searches found the same ten graphs, that contradicts the remark. The paper does not list its graphs, so this is an inference from the counts.</p>
+    <p class="small">Özdemir's earlier chemical examples, both on 13 vertices and 22 edges: <code>L?Oc]?PMAHAKk@</code> and <code>LEHA?oBi@Gdc_a</code> (Zenodo 10.5281/zenodo.23685991). Further 13-vertex chemical witnesses from this repository's search: <code>L?ABEagX?sB_Sa</code> and <code>L?ABCfGU@gD_BH</code>.</p>
   </section>
 
   <section>
@@ -164,7 +164,7 @@ a { color: var(--v); }
     <h2>What was and wasn't checked</h2>
     <ul class="plain">
       <li>The arithmetic is airtight: three independent implementations agree, and the full 11-vertex search matches the published counts.</li>
-      <li>"Open" is based on a literature search: the arXiv record (only v1 exists), the journal version, and later inverse-Mostar papers on c-cyclic graphs (Symmetry 2025), tricyclic graphs (Commun. Comb. Optim. 2026) and line graphs (2026). None answers Problem 9. Someone could still have noticed this graph in a paper I didn't find, so it's worth asking the authors before calling it new.</li>
+      <li>Problem 9 already has a published negative answer that predates this 11-vertex graph: Kerem Özdemir, 27 October 2026, <a href="https://doi.org/10.5281/zenodo.23685991">10.5281/zenodo.23685991</a>, two chemical graphs on 13 vertices. The graph here is the smallest chemical example recorded in this repository. A literature search (the arXiv record, later inverse-Mostar papers, and that Zenodo record) is not a proof that no still-earlier example exists.</li>
       <li>Planar examples weren't searched for. All three found are non-planar.</li>
     </ul>
   </section>

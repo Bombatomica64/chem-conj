@@ -20,10 +20,22 @@ computable. `dist_eq_of_certificate` shows that any table `D` with
 any untrusted BFS can be checked by the kernel with `decide`.
 
 **The result.** Alizadeh, Bašić, Damnjanović, Došlić, Pisanski, Stevanović and Xu,
-*Solving the Mostar index inverse problem*, J. Math. Chem. 62 (2024) 1079–1093, Problem 9 ask
-whether `5` is the only integer `p ≥ 2` that is not the Mostar index of a chemical graph
-(connected, maximum degree `≤ 4`). The 11-vertex graph `mo5Graph` below (graph6 `JCOfBaKFAT?`)
-is connected, has maximum degree 4 and `Mo = 5`, so the answer is no.
+*Solving the Mostar index inverse problem*, J. Math. Chem. 62 (2024) 1079–1093
+(arXiv:2312.13083), Problem 9 ask whether `5` is the only integer `p ≥ 2` that is not
+the Mostar index of a chemical graph (connected, maximum degree `≤ 4`). This file is not
+the first negative answer. Kerem Özdemir, *A chemical graph with Mostar index 5*,
+27 October 2026, Zenodo, <https://doi.org/10.5281/zenodo.23685991>, gave two chemical
+graphs on 13 vertices. The 11-vertex graph `mo5Graph` below (graph6 `JCOfBaKFAT?`) is
+connected, has maximum degree 4 and `Mo = 5`. It is the smallest chemical example
+recorded here.
+
+The paper's exhaustive search returned ten graphs on 11 vertices with Mostar index 5
+and did not list them. It remarks that the examples it found have maximum degree 5
+(arXiv p. 10: minimum degree 3 and maximum degree 5; p. 15: "any graph realizing 5 by
+its Mostar index has the maximum degree 5"). This repository's search finds ten graphs
+on 11 vertices with Mostar index 5, matching that count; nine have maximum degree 5 and
+`mo5Graph` has maximum degree 4. That comparison is an inference from the counts, because
+the paper does not list its graphs.
 -/
 
 namespace SimpleGraph
@@ -200,9 +212,11 @@ theorem mo5_card_edges : #mo5Graph.edgeFinset = 19 := by
   rw [card_eq_sum_ones, sum_edgeFinset_eq_sum_lt]
   decide
 
-/-- **`Mo(G₅) = 5`.** Together with `mo5_connected` and `mo5_degree_le`, this answers Problem 9
-of Alizadeh et al. (J. Math. Chem. 2024) negatively: `5` *is* the Mostar index of a chemical
-graph. -/
+/-- **`Mo(G₅) = 5`.** Together with `mo5_connected` and `mo5_degree_le`, `G₅` is a chemical
+graph of Mostar index 5 on 11 vertices (graph6 `JCOfBaKFAT?`), the smallest chemical example
+recorded here. Özdemir (Zenodo 10.5281/zenodo.23685991, 27 October 2026) had already given two
+chemical examples on 13 vertices, so this is not the first answer to Problem 9 of Alizadeh
+et al. (J. Math. Chem. 2024). -/
 theorem mo5_mostarIndex : mo5Graph.mostarIndex = 5 := by
   have hc : ∀ u v, mo5Graph.closerCount u v = #{w | mo5D u w < mo5D v w} := by
     intro u v; simp only [closerCount, mo5_dist]

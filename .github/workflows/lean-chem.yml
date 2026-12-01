@@ -1,0 +1,109 @@
+# Builds both Lake packages and checks axioms.
+#
+# LeanChem (mathlib v4.36.0) is small once the Mathlib cache is fetched.
+# The bridge (mathlib v4.29.0) compiles the lattice-system import closure of
+# Tasaki's Theorem 10.4 at commit 01bcb49. That is about 12 minutes on 8 cores
+# and longer on a 4-core GitHub-hosted runner, so the bridge job has a long timeout.
+#
+# `leanchecker` is the lean4checker binary shipped in the Lean toolchain since v4.28.0.
+# Both packages are on newer toolchains, so CI uses that binary. The archived
+# leanprover/lean4checker repository tracks v4.29.0-rc8 and is not used.
+name: LeanChem
+
+on:
+  push:
+    paths:
+      - "lean-chem/**"
+      - ".github/workflows/lean-chem.yml"
+  pull_request:
+    paths:
+      - "lean-chem/**"
+      - ".github/workflows/lean-chem.yml"
+
+concurrency:
+  group: leanchem-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  library:
+    name: LeanChem (v4.36.0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean-chem
+          build: "true"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          # `leanchecker` is run below, one module per process. One process that is
+          # handed several modules, or the root module `LeanChem`, crashes on a
+          # memory-limited machine (exit 139). The action's bundled invocation is
+          # a single process, so it is left off.
+          leanchecker: "false"
+      - name: Kernel replay (leanchecker)
+        working-directory: lean-chem
+        run: |
+          source "$HOME/.elan/env"
+          mods=(
+            LeanChem.Matching.Pairing
+            LeanChem.Matching.Count
+            LeanChem.Matching.Bipartite
+            LeanChem.Matching.Certificate
+            LeanChem.Hex.Basic
+            LeanChem.Hex.Lattice
+            LeanChem.Hex.Molecules
+            LeanChem.Hex.Ladder
+            LeanChem.Hex.Acene
+            LeanChem.Hex.Examples
+            LeanChem.Mostar
+            LeanChem.Lieb
+          )
+          for m in "${mods[@]}"; do
+            echo "leanchecker $m"
+            lake env leanchecker "$m"
+          done
+      - name: Axiom audit
+        working-directory: lean-chem
+        run: |
+          source "$HOME/.elan/env"
+          lake env lean --run scripts/AxiomAudit.lean LeanChem
+
+  bridge:
+    name: LeanChemLieb bridge (v4.29.0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean-chem/bridge
+          build: "true"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          leanchecker: "false"
+      - name: Kernel replay (leanchecker)
+        working-directory: lean-chem/bridge
+        run: |
+          source "$HOME/.elan/env"
+          # These are the modules `lake build` produces. One process per module,
+          # same reason as the library job. `LeanChemLieb` is only an import of
+          # the bridge and is included.
+          mods=(
+            LeanChem.Hex.Basic
+            LeanChem.Hex.Molecules
+            LeanChemLieb.Bridge
+            LeanChemLieb
+          )
+          for m in "${mods[@]}"; do
+            echo "leanchecker $m"
+            lake env leanchecker "$m"
+          done
+      - name: Axiom audit
+        working-directory: lean-chem/bridge
+        run: |
+          source "$HOME/.elan/env"
+          lake env lean --run ../scripts/AxiomAudit.lean LeanChemLieb
