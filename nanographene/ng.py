@@ -240,21 +240,40 @@ def hubbard_cas(b: Benzenoid, U=1.2, ncas=10, nroots=6, orbs=None):
     Ecore = 2 * np.einsum("ic,ij,jc->", core, h0, core) + U * (rho_core ** 2).sum()
     h1 = act.T @ (h0 + U * np.diag(rho_core)) @ act
     eri = U * np.einsum("ip,iq,ir,is->pqrs", act, act, act, act, optimize=True)
-    res = {}
-    for S2target in sorted({(nel_act % 2) * 0.5 + k for k in range(4)}):
-        twoS = int(round(2 * S2target))
-        na = (nel_act + twoS) // 2
-        nb = nel_act - na
-        if nb < 0 or na > ncas:
-            continue
-        cis = fci.direct_spin1.FCI()
-        cis = fci.addons.fix_spin_(cis, ss=S2target * (S2target + 1), shift=0.5)
-        cis.conv_tol = 1e-10
-        e, c = cis.kernel(h1, eri, ncas, (na, nb), nroots=1)
-        e = float(np.atleast_1d(e)[0])
-        ss = fci.spin_op.spin_square0(c if not isinstance(c, list) else c[0], ncas, (na, nb))[0]
-        res[S2target] = (e + Ecore, ss)
+    Slist = sorted({(nel_act % 2) * 0.5 + k for k in range(4)})
+    sol = spin_resolved_fci(h1, eri, ncas, nel_act, Slist)
+    res = {S: (e + Ecore, S * (S + 1)) for S, (e, c, ne_) in sol.items()}
     return res
+
+
+def spin_resolved_fci(h1, eri, ncas, nel, S_list, nroots_max=12):
+    """Lowest eigenstate of each total spin S, without spin-penalty tricks (PySCF's fix_spin_ was found to land
+    on wrong states here). In the sector Sz = S, eigenstates have S' >= S; we compute increasing numbers of roots,
+    measure <S^2> of each, and keep the lowest root whose S' == S. Returns {S: (E, civec, nelec)}."""
+    from pyscf import fci
+    out = {}
+    for S in S_list:
+        twoS = int(round(2 * S))
+        na, nb = (nel + twoS) // 2, (nel - twoS) // 2
+        if nb < 0 or na > ncas or (nel + twoS) % 2:
+            continue
+        found = None
+        nroots = 3
+        while found is None and nroots <= nroots_max:
+            solver = fci.direct_spin0.FCI() if twoS == 0 else fci.direct_spin1.FCI()
+            solver.conv_tol = 1e-10
+            solver.max_cycle = 300
+            e, c = solver.kernel(h1, eri, ncas, (na, nb), nroots=nroots)
+            e = np.atleast_1d(e); c = c if isinstance(c, list) else [c]
+            for ek, ck in sorted(zip(e, c), key=lambda t: t[0]):
+                ss = fci.spin_op.spin_square0(ck, ncas, (na, nb))[0]
+                if abs(ss - S * (S + 1)) < 0.05:
+                    found = (float(ek), ck, (na, nb))
+                    break
+            nroots += 3
+        if found is not None:
+            out[S] = found
+    return out
 
 
 def ground_spin_cas(res):

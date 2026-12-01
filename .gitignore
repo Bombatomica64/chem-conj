@@ -24,3 +24,9 @@ nanographene/scan_out/*/mf.tsv
 nanographene/scan_out/*/surv_h*_t*.tsv
 nanographene/benzscan
 nanographene/scan_out/*/mf.log
+
+# run logs (contain local paths; regenerable)
+nanographene/nevpt_logs/
+nanographene/*.log
+nanographene/scan_out/*/time.txt
+*.bak

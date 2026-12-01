@@ -98,15 +98,13 @@ def casci(b, ncas=10, spins=(0, 1, 2), nroots=1):
     out = {}
     ncas = min(ncas, n)
     nel = ncas if n % 2 == 0 else ncas - 1
-    for S in spins:
-        if 2 * S > nel:
-            continue
-        mc = mcscf.CASCI(mf, ncas, (nel // 2 + S, nel // 2 - S))
-        mc.fcisolver = fci.direct_spin1.FCI()
-        mc.fix_spin_(ss=S * (S + 1), shift=0.5)
-        mc.fcisolver.conv_tol = 1e-10
-        e = mc.kernel()[0]
-        dm1 = mc.fcisolver.make_rdm1(mc.ci, ncas, mc.nelecas)
+    from ng import spin_resolved_fci
+    ci0 = mcscf.CASCI(mf, ncas, (nel // 2, nel // 2))
+    h1, ecore = ci0.get_h1eff()
+    h2 = ci0.get_h2eff()
+    sol = spin_resolved_fci(h1, h2, ncas, nel, [S for S in spins if 2 * S <= nel])
+    for S, (e, c, ne_) in sol.items():
+        dm1 = fci.direct_spin1.make_rdm1(c, ncas, ne_)
         occ = np.sort(np.linalg.eigvalsh(dm1))[::-1]
-        out[S] = (float(e), occ)
+        out[S] = (float(e + ecore), occ)
     return out

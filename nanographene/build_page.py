@@ -352,6 +352,61 @@ if PR:
     top_u = [PR[t]["design"]["u_total"] for t in TOP if t in PR]
     inner_fr = [100 * PR[t]["design"]["u_inner"] / PR[t]["design"]["u_total"] for t in TOP if t in PR]
 
+
+# ---------------------------------------------------------------- S = 1 spin chains (chain.json)
+CH = json.load(open("chain.json")) if os.path.exists("chain.json") else None
+
+
+def chain_svg(cells, a, bb, flip, nunits=4, size=420):
+    import chain as chmod
+    b = Benzenoid(cells)
+    R, t = chmod.transform(b, bb, a, flip)
+    MR, Mt = np.eye(2), np.zeros(2)
+    units = []
+    for k in range(nunits):
+        units.append(b.pos @ MR.T + Mt)
+        MR, Mt = MR @ R, MR @ t + Mt
+    allp = np.vstack(units) * np.array([1, -1])
+    lo = allp.min(0) - 1.5; hi = allp.max(0) + 1.5; w, h = hi - lo
+    o = [f'<svg viewBox="{lo[0]:.2f} {lo[1]:.2f} {w:.2f} {h:.2f}" width="{size}" role="img" aria-label="spin chain" xmlns="http://www.w3.org/2000/svg">']
+    for k, P in enumerate(units):
+        Pp = P * np.array([1, -1])
+        fill = "var(--ring)" if k % 2 == 0 else "var(--ring2)"
+        for ring in b.hex_atoms:
+            o.append('<polygon points="' + " ".join(f"{Pp[i,0]:.3f},{Pp[i,1]:.3f}" for i in ring) +
+                     f'" fill="{fill}" stroke="var(--bond)" stroke-width="0.12"/>')
+        if k + 1 < nunits:
+            q = units[k + 1] * np.array([1, -1])
+            o.append(f'<line x1="{Pp[bb,0]:.3f}" y1="{Pp[bb,1]:.3f}" x2="{q[a,0]:.3f}" y2="{q[a,1]:.3f}" '
+                     f'stroke="var(--au)" stroke-width="0.35" stroke-linecap="round"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+chain_rows = ""
+chain_figs = ""
+if CH:
+    order = [n for n in CH["units"] if n != "[3]triangulene"] + ["[3]triangulene"]
+    for n in order:
+        u = CH["units"][n]
+        rows = [r for r in u["rows"] if r.get("haldane_gap_meV")]
+        afm = sum(r["afm"] for r in u["rows"])
+        if not rows:
+            continue
+        best = max(rows, key=lambda r: r["haldane_gap_meV"])
+        label = n
+        if n in SHORT:
+            k = TOP.index(n) + 1 if n in TOP else None
+            label = f"NG-{SHORT[n]['h']}{CLS_LETTER[SHORT[n]['cls']]}{k} {sub(u['formula'])}"
+        else:
+            label = f"{n} <span class=\"muted\">reference, made on Au(111)</span>"
+        chain_rows += (f"<tr><td>{label}</td><td>{len(u['rows'])}</td><td>{afm}</td><td>{len(rows)}</td>"
+                       f"<td>{f(best['J_meV'], 1)} → {f(best['J_cal_meV'], 1)}</td><td>{best['twist_deg']}°</td>"
+                       f"<td>{f(best['lande_ratio'])}</td><td><b>{f(best['haldane_gap_meV'], 1)}</b></td></tr>")
+        chain_figs += (f"<figure class=\"chainfig\">{chain_svg(parse_cells(u['cells']), best['a'], best['b'], best['flip'])}"
+                       f"<figcaption><b>{label}</b> best chain: J ≈ {f(best['J_cal_meV'], 1)} meV, Haldane gap ≈ "
+                       f"{f(best['haldane_gap_meV'], 1)} meV</figcaption></figure>")
+
 css = open("page.css").read()
 html = f"""<title>Open-Shell Nanographene Shortlist</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -459,6 +514,35 @@ html = f"""<title>Open-Shell Nanographene Shortlist</title>
     The Scholl step forms armchair bonds well but not zigzag edges, which is why the methyl and carbinol steps
     above are needed.</li>
   </ul>
+</section>
+
+
+<section>
+  <h2>Spin chains from the S = 1 candidates</h2>
+  <p class="sec-lede">Triangulene units joined by single C–C bonds on Au(111) form spin-1 Haldane chains with
+  fractional spin-½ edge states (Mishra et al., Nature 2021). <span class="mono">chain.py</span> asks whether
+  the two S = 1 candidates can do the same, using every C–C linkage between CH sites, in both orientations:</p>
+  <ul class="plain">
+    <li><b>Sign:</b> Lieb's theorem gives the sign of the coupling. Links between same-type sublattice sites are
+    antiferromagnetic.</li>
+    <li><b>Geometry:</b> chains are built 12 units long and rejected if they overlap.</li>
+    <li><b>Exchange:</b> J comes from Hubbard exact diagonalisation of the dimer. Only dimers that obey the S = 1
+    Landé interval rule, E(S=2) − E(S=1) = 2[E(S=1) − E(S=0)], are kept.</li>
+    <li><b>Twist and calibration:</b> J is scaled by cos² of the twist needed to relieve H···H clashes. It is
+    calibrated to the measured 14 meV of the minority-linked triangulene dimer (Mishra et al., Angew. Chem. 2020).</li>
+    <li><b>Haldane gap:</b> ≈ 0.41 J.</li>
+  </ul>
+  <div class="chains">{chain_figs}</div>
+  <div class="tscroll"><table class="val">
+    <thead><tr><th>Unit</th><th>linkages</th><th>antiferro.</th><th>valid S = 1 chains</th><th>J model → calibrated (meV)</th>
+    <th>twist</th><th>Landé ratio</th><th>Haldane gap (meV)</th></tr></thead>
+    <tbody>{chain_rows}</tbody></table></div>
+  <p class="note">Result: the C<sub>40</sub>H<sub>18</sub> candidate supports a Haldane chain with about 87% of
+  triangulene's exchange. The C<sub>46</sub>H<sub>24</sub> candidate supports one with about 40%. Neither beats
+  triangulene; both would be new S = 1 chain materials. In every case the best link joins minority-sublattice
+  carbons, as in the triangulene chains that were made. For triangulene, links between majority carbons hybridise
+  the radical orbitals and fail the S = 1 test. For C<sub>40</sub>H<sub>18</sub> some majority links pass but need
+  a 50° twist, which cuts J by more than half.</p>
 </section>
 
 <section class="caveats">

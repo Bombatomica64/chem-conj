@@ -20,5 +20,5 @@ echo "[3/7] exactness tests";          $PY benzenoids.py 9 benz9.txt 2>/dev/null
 echo "[4/7] validation on known molecules"; OMP_NUM_THREADS=4 $PY validate_full.py > validation.log
 echo "[5/7] batched mean-field Hubbard"; $PY mfbatch.py "$OUT/survivors.tsv" "$OUT/mf.tsv" "$T" 2> "$OUT/mf.log"
 echo "[6/7] ranking, correlated models, xTB, Clar ILP, PubChem"; $PY rank.py "$OUT"
-echo "[7/7] protection design (solution route) and page"; OMP_NUM_THREADS=4 $PY protect_run.py "$OUT"; $PY build_page.py "$OUT"
+echo "[7/7] protection design, S=1 spin-chain screen and page"; OMP_NUM_THREADS=4 $PY protect_run.py "$OUT"; OMP_NUM_THREADS=4 $PY chain.py "$OUT"; $PY build_page.py "$OUT"
 echo "done: $OUT/rank.json, page/index.html"

@@ -89,3 +89,10 @@ a:focus-visible { outline: 2px solid var(--au); outline-offset: 2px; }
 .plain { max-width: 75ch; display: grid; gap: .6rem; padding-left: 1.2rem; margin: 1rem 0 0; }
 .minis { align-items: start; }
 .mini svg { max-height: 280px; width: auto; }
+:root { --ring2: #dfe3ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ring2: #2c343b; } }
+:root[data-theme="dark"] { --ring2: #2c343b; }
+.chains { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; align-items: start; margin-bottom: 1rem; }
+.chainfig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; display: grid; gap: .5rem; justify-items: center; min-width: 0; }
+.chainfig svg { max-width: 100%; height: auto; max-height: 260px; }
+.chainfig figcaption { text-align: center; }

@@ -47,6 +47,10 @@ Steps inside `run_all.sh`:
    It reproduces the protection patterns of isolated mesityl-triangulene (3 groups, one per edge) and of
    peri-tetracene (4 zigzag-edge aryls).
 
+   `chain.py` then runs the S = 1 spin-chain screen. It enumerates C–C linkages, takes the coupling sign from
+   Lieb's theorem, computes J from the dimer by Hubbard exact diagonalisation, checks the Landé interval rule,
+   applies a twist model, and calibrates to the measured triangulene dimer (14 meV).
+
    `build_page.py` then renders the page from those files.
 
 Optional:
@@ -64,6 +68,7 @@ Optional:
 | gap < 0.2\|t\| | Cholesky of BᵀB − 0.01 I | one threshold-edge case vs Python at h ≤ 12 (Python had rounded its gap) |
 | flatness | arc rule on empty neighbour cells | equals the geometric H···H ≥ 1.7 Å, C···C > 2 Å test for all h ≤ 12 open-shell molecules |
 | Clar numbers | ILP (scipy HiGHS), exactly k unpaired electrons | brute force on 421 molecules |
+| spin states in CAS | lowest root with the target ⟨S²⟩ in each S<sub>z</sub> sector (`spin_resolved_fci`) | replaced PySCF `fix_spin_`, which landed on wrong states for dimers; all ranked results unchanged except triangulene's PPP gap (690 → 645 meV) |
 
 ## Files
 
