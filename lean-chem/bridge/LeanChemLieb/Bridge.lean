@@ -4,16 +4,25 @@ import LatticeSystem.Fermion.JordanWigner.Hubbard.LiebRepulsiveHalfFillingDischa
 /-!
 # Lieb's theorem for benzenoids
 
-This file applies **Tasaki's Theorem 10.4** (Lieb's theorem for the repulsive Hubbard model at
-half filling), as proved in `phasetr/lattice-system`
-(`LatticeSystem.Fermion.theorem_10_4_lieb_repulsive_half_filling`), to the molecular graphs of
-LeanChem's benzenoids.
+This file does **not** prove Lieb's theorem. It imports **Tasaki's Theorem 10.4** (Lieb's
+theorem for the repulsive Hubbard model at half filling), as proved in `phasetr/lattice-system`
+at commit `01bcb49` (`LatticeSystem.Fermion.theorem_10_4_lieb_repulsive_half_filling`), and
+discharges its hypotheses for LeanChem's benzenoids.
+
+The import closure of that theorem includes the modules that declare
+`nagaoka_theorem_11_8` and `mielke_theorem_11_13`. No declaration in the closure applies
+either axiom, so the theorems in this file do not depend on them. See `LeanChem/Lieb.lean`.
+
+Every statement about spin in this file is about the **half-filled Hubbard model** on the
+carbon skeleton, not about a laboratory molecule: one π-orbital per carbon and `N + 1`
+electrons on `N + 1` sites.
 
 The Hubbard model in lattice-system lives on sites `Fin (N + 1)`. We number the carbon atoms of a
 benzenoid `B` by their position in `B.atoms` (`site`), take the sublattice `A` to be the atoms
 with `side = false` (`sublattice`), and allow any real symmetric hopping matrix that is nonzero
-exactly on the C–C bonds (`IsBondHopping`); `huckel t` is the uniform one, `T x y = -t` on bonds.
-We then discharge the hypotheses of Theorem 10.4:
+exactly on the C–C bonds (`IsBondHopping`). The diagonal of `T` is zero (no on-site energies):
+`bondB` never holds of an atom with itself. `huckel t` is the uniform hopping, `T x y = -t` on
+bonds. We then discharge the hypotheses of Theorem 10.4:
 
 * **bipartite hopping**: every bond joins the two colour classes of the honeycomb;
 * **connected support**: transported from `B.graph.Connected` along the atom numbering;
@@ -24,11 +33,11 @@ We then discharge the hypotheses of Theorem 10.4:
 * `LeanChem.Benzenoid.lieb_groundState`: for every connected benzenoid, every bond hopping and
   every repulsive (uniform or site-dependent) `U`, the half-filled ground space is nonzero,
   minimal in energy, consists of states with `Ŝ² = S₀(S₀+1)` for `S₀ = |N_A − N_B|/2`, and has
-  dimension `|N_A − N_B| + 1`.
-* `LeanChem.Benzenoid.triangulene_triplet`: triangulene's ground state is a **spin triplet**
-  (`Ŝ² = 2`, threefold degenerate).
-* `phenalenyl_doublet`, `clarGoblet_singlet`, `benzene_singlet`: `S = 1/2` (twofold), and
-  `S = 0` with a unique ground state.
+  dimension `|N_A − N_B| + 1`. This is the model, not the laboratory spectrum.
+* `LeanChem.Benzenoid.triangulene_triplet`: the half-filled Hubbard model on triangulene has a
+  **triplet** ground space (`Ŝ² = 2`, threefold degenerate).
+* `phenalenyl_doublet`, `clarGoblet_singlet`, `benzene_singlet`: the same model has `S = 1/2`
+  (twofold), or `S = 0` with a unique ground state.
 -/
 
 namespace LeanChem.Benzenoid
@@ -83,7 +92,10 @@ theorem sublatticeImbalance_sublattice :
 /-! ## Hopping matrices supported on the bonds -/
 
 /-- A real symmetric hopping matrix whose nonzero entries are exactly the C–C bonds of `B`
-(bond-dependent amplitudes allowed, e.g. bond-length alternation). -/
+(bond-dependent amplitudes allowed, e.g. bond-length alternation).
+
+The diagonal is zero: `bondB v v = false`, so `support` forces `T i i = 0`. There are no
+on-site energies. The Hubbard `U` is the interaction, not a diagonal one-body term. -/
 structure IsBondHopping (T : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ) : Prop where
   symm : ∀ i j, T i j = T j i
   support : ∀ i j, T i j ≠ 0 ↔ B.bondB (B.site hN i) (B.site hN j) = true
@@ -119,11 +131,14 @@ lemma IsBondHopping.preconnected {T : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ}
 
 /-! ## Lieb's theorem for benzenoids -/
 
-/-- **Lieb's theorem for benzenoids.** For a connected benzenoid `B` with `N + 1` carbon atoms,
-any real symmetric hopping supported on its C–C bonds, and any repulsive Hubbard interaction
-(uniform `U > 0`, or site-dependent `U_x > 0` in symmetric form), the half-filled (`N + 1`
-electrons) ground space is nonzero, has the lowest energy, consists of states of total spin
-`S₀ = |N_A − N_B| / 2` (`Ŝ² = S₀(S₀ + 1)`), and has dimension `2S₀ + 1 = |N_A − N_B| + 1`. -/
+/-- **Lieb's theorem for benzenoids**, applied to the half-filled Hubbard model, not to a
+laboratory molecule. Theorem 10.4 is imported from `phasetr/lattice-system` at `01bcb49`;
+this declaration only discharges its hypotheses. For a connected benzenoid `B` with `N + 1`
+carbon atoms, any real symmetric hopping supported on its C–C bonds (zero diagonal: no on-site
+energies), and any repulsive Hubbard interaction (uniform `U > 0`, or site-dependent `U_x > 0`
+in symmetric form), the half-filled (`N + 1` electrons) ground space is nonzero, has the lowest
+energy, consists of states of total spin `S₀ = |N_A − N_B| / 2` (`Ŝ² = S₀(S₀ + 1)`), and has
+dimension `2S₀ + 1 = |N_A − N_B| + 1`. -/
 theorem lieb_groundState (hconn : B.graph.Connected) {T : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ}
     (hT : B.IsBondHopping hN T) {H : ManyBodyOp (Fin (2 * N + 2))}
     (hH : IsLiebRepulsiveHamiltonian T H) :
@@ -161,10 +176,10 @@ lemma phenalenyl_length : phenalenyl.atoms.length = 12 + 1 := by decide
 lemma benzene_length : benzene.atoms.length = 5 + 1 := by decide
 lemma clarGoblet_length : clarGoblet.atoms.length = 37 + 1 := by decide +kernel
 
-/-- **Triangulene is a ground-state triplet.** For the half-filled Hubbard model on triangulene
-(22 π-electrons on 22 carbons), with any repulsion `U > 0` and any real symmetric hopping on the
-C–C bonds, the ground space consists of `S = 1` states (`Ŝ² = S(S+1) = 2`) and is threefold
-degenerate (`S_z = -1, 0, 1`). -/
+/-- **The half-filled Hubbard model on triangulene has a triplet ground space.** This is not a
+claim about the laboratory molecule. For 22 π-electrons on 22 carbons, with any repulsion
+`U > 0` and any real symmetric hopping on the C–C bonds (no on-site energies), the ground space
+consists of `S = 1` states (`Ŝ² = S(S+1) = 2`) and is threefold degenerate (`S_z = -1, 0, 1`). -/
 theorem triangulene_triplet {T : Matrix (Fin 22) (Fin 22) ℝ}
     (hT : triangulene.IsBondHopping triangulene_length T) {U : ℝ} (hU : 0 < U) :
     ∃ E₀ : ℂ,
@@ -191,7 +206,8 @@ theorem triangulene_triplet_huckel {t U : ℝ} (ht : t ≠ 0) (hU : 0 < U) :
   let ⟨E₀, _, _, h3, h4⟩ := triangulene_triplet (triangulene.isBondHopping_huckel _ ht) hU
   ⟨E₀, h3, h4⟩
 
-/-- **Phenalenyl is a doublet**: `S = 1/2` (`Ŝ² = 3/4`), twofold degenerate. -/
+/-- **The half-filled Hubbard model on phenalenyl is a doublet**: `S = 1/2` (`Ŝ² = 3/4`),
+twofold degenerate. Not a claim about the laboratory molecule. -/
 theorem phenalenyl_doublet {T : Matrix (Fin 13) (Fin 13) ℝ}
     (hT : phenalenyl.IsBondHopping phenalenyl_length T) {U : ℝ} (hU : 0 < U) :
     ∃ E₀ : ℂ,
@@ -204,8 +220,9 @@ theorem phenalenyl_doublet {T : Matrix (Fin 13) (Fin 13) ℝ}
   refine ⟨E₀, fun v hv => ?_, by rw [h4, himb]⟩
   rw [h3 v hv, himb]; norm_num
 
-/-- **Clar's goblet has a unique singlet ground state** (`S = 0`), although it has no Kekulé
-structure: its two unpaired electrons couple antiferromagnetically. -/
+/-- **The half-filled Hubbard model on Clar's goblet has a unique singlet ground state**
+(`S = 0`), although the graph has no Kekulé structure: in the model the two unpaired
+electrons couple antiferromagnetically. Not a claim about the laboratory molecule. -/
 theorem clarGoblet_singlet {T : Matrix (Fin 38) (Fin 38) ℝ}
     (hT : clarGoblet.IsBondHopping clarGoblet_length T) {U : ℝ} (hU : 0 < U) :
     ∃ E₀ : ℂ,
@@ -218,7 +235,8 @@ theorem clarGoblet_singlet {T : Matrix (Fin 38) (Fin 38) ℝ}
   refine ⟨E₀, fun v hv => ?_, by rw [h4, himb]⟩
   rw [h3 v hv, himb]; simp
 
-/-- **Benzene has a unique singlet ground state.** -/
+/-- **The half-filled Hubbard model on benzene has a unique singlet ground state.**
+Not a claim about the laboratory molecule. -/
 theorem benzene_singlet {T : Matrix (Fin 6) (Fin 6) ℝ}
     (hT : benzene.IsBondHopping benzene_length T) {U : ℝ} (hU : 0 < U) :
     ∃ E₀ : ℂ,

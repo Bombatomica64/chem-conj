@@ -10,7 +10,7 @@ Everything here is computed or formalised. None of the proposed molecules has be
 | `lean-chem/` | Lean 4 formalisation of benzenoid chemistry (Kekulé structures, Lieb's theorem bridge) | `lake build` inside `lean-chem/` |
 | `lattice-system/` | Submodule: upstream [phasetr/lattice-system](https://github.com/phasetr/lattice-system), the Lean lattice-model library used by `lean-chem` | `git submodule update --init` |
 | `graphene-steel/` | (to be moved in when its thread finishes) Techno-economic model of graphene production at steel scale | |
-| root files | Mostar index problem 9 (`verify_mostar5.py`, `out/*.g6` from a nauty geng search) | `python3 verify_mostar5.py` |
+| root files | Mostar index problem 9. `verify_mostar5.py` checks an 11-vertex chemical graph (graph6 `JCOfBaKFAT?`), the smallest chemical example recorded here. Özdemir, Zenodo [10.5281/zenodo.23685991](https://doi.org/10.5281/zenodo.23685991) (27 Oct 2026), already gave two 13-vertex chemical examples | `python3 verify_mostar5.py` |
 
 Not tracked:
 - `.venv/` and Lean `.lake/` caches.

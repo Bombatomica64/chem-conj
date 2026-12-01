@@ -1,9 +1,19 @@
 """Check that a chemical graph (connected, every vertex degree <= 4) has Mostar index 5.
 
-Answers Problem 9 of Alizadeh, Bašić, Damnjanović, Došlić, Pisanski, Stevanović, Xu,
+Problem 9 of Alizadeh, Bašić, Damnjanović, Došlić, Pisanski, Stevanović, Xu,
 "Solving the Mostar index inverse problem" (arXiv:2312.13083; J. Math. Chem. 62 (2024) 1079-1093):
 "Is p = 5 the only nonnegative integer greater than one not realizable by chemical graphs?"
-They showed every other p >= 2 is realized by a chemical graph. This graph realizes 5, so the answer is no.
+They showed every other p >= 2 is realized by a chemical graph.
+
+This 11-vertex graph (graph6 JCOfBaKFAT?) realizes 5, so the answer is no. It is the smallest
+chemical example recorded in this repository. It is not the first answer: Kerem Özdemir,
+"A chemical graph with Mostar index 5", 27 October 2026, Zenodo 10.5281/zenodo.23685991,
+gave two chemical graphs on 13 vertices.
+
+The paper's search returned ten graphs on 11 vertices with Mostar index 5 and did not list
+them. It remarks that the examples it found have maximum degree 5. This repository's search
+finds ten such graphs, matching that count; nine have maximum degree 5 and this one has
+maximum degree 4. That contradicts the remark only as an inference from the counts.
 
 Mo(G) = sum over edges uv of |n_u - n_v|, where n_u = #vertices strictly closer to u than to v.
 Pure Python, no dependencies: python3 verify_mostar5.py

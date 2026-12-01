@@ -10,9 +10,11 @@ Let `G` be a bipartite graph with a proper 2-colouring `c : G.Coloring Bool` (co
   `|N_A − N_B| ≤ #(unmatched vertices)`     for every matching `M`.
 
 For a benzenoid this is the combinatorial half of the Ovchinnikov / Lieb spin rule: at least
-`|N_A − N_B|` π-electrons cannot be paired into double bonds, and Lieb's theorem (1989) says the
-ground state of the half-filled Hubbard model has spin exactly `S = |N_A − N_B| / 2`.
-In particular a benzenoid with `N_A ≠ N_B` (e.g. triangulene) has no Kekulé structure.
+`|N_A − N_B|` π-electrons cannot be paired into double bonds. Lieb's theorem (1989), imported
+in the bridge and not proved here, says the ground state of the half-filled Hubbard model
+on that graph has spin exactly `S = |N_A − N_B| / 2`. That spin statement is about the model,
+not about a laboratory spectrum. In particular a benzenoid with `N_A ≠ N_B` (e.g. triangulene)
+has no Kekulé structure.
 -/
 
 namespace SimpleGraph.Subgraph
