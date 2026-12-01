@@ -1,0 +1,322 @@
+[
+ {
+  "id": "7agnr-dbba",
+  "target_name": "7-AGNR (7-atom-wide armchair GNR)",
+  "target_kind": "gnr",
+  "target_smiles": null,
+  "precursor_name": "10,10'-dibromo-9,9'-bianthracene (DBBA)",
+  "precursor_smiles": "C1=CC=C2C(=C1)C(=C3C=CC=CC3=C2Br)C4=C5C=CC=CC5=C(C6=CC=CC=C64)Br",
+  "smiles_source": "pubchem-name (CID 15195999)",
+  "surface": "Au(111)",
+  "reactions": [
+   "ullmann",
+   "cyclodehydrogenation"
+  ],
+  "observed_major_product": "Straight 7-AGNR. Step 1 ~200 C: debromination and aryl-aryl (C10-C10') polymer; step 2 ~400 C: cyclodehydrogenation to planar ribbon.",
+  "observed_side_products": "Not quantified in the sources I could read. Temperatures recalled from the paper, not re-read (paywalled).",
+  "confidence": "high",
+  "notes": "SMILES from PubChem by exact name; formula C28H16Br2. On Cu(111) the same monomer gives chiral (3,1)-GNR instead (de Oteyza 2016 intro, PMC5043421) - a substrate-dependent outcome.",
+  "reference": "Cai, J.; Ruffieux, P.; Jaafar, R.; Bieri, M.; Braun, T.; Blankenburg, S.; Muoth, M.; Seitsonen, A. P.; Saleh, M.; Feng, X.; Mullen, K.; Fasel, R. Atomically precise bottom-up fabrication of graphene nanoribbons. Nature 2010, 466, 470-473.",
+  "doi": "10.1038/nature09211",
+  "precursor_formula": "C28H16Br2"
+ },
+ {
+  "id": "chevron-tptp",
+  "target_name": "Chevron GNR",
+  "target_kind": "gnr",
+  "target_smiles": null,
+  "precursor_name": "6,11-dibromo-1,2,3,4-tetraphenyltriphenylene (TPTP)",
+  "precursor_smiles": "C1=CC=C(C=C1)C2=C(C3=C4C=C(C=CC4=C5C=CC(=CC5=C3C(=C2C6=CC=CC=C6)C7=CC=CC=C7)Br)Br)C8=CC=CC=C8",
+  "smiles_source": "pubchem-name (CID 57822843)",
+  "surface": "Au(111)",
+  "reactions": [
+   "ullmann",
+   "cyclodehydrogenation"
+  ],
+  "observed_major_product": "Chevron-type GNR; polymerisation ~250 C (525 K), cyclodehydrogenation >~430 C (>700 K) (temperatures as quoted in Teeter 2021 for Cai 2010).",
+  "observed_side_products": "Not quantified in Cai 2010 (not read in full).",
+  "confidence": "high",
+  "notes": "Formula C42H26Br2 matches Teeter 2021 'C42Br2H26'. Exact Cai temperatures not re-read; Teeter et al. quote ~525 K and >700 K.",
+  "reference": "Cai, J.; Ruffieux, P.; Jaafar, R.; Bieri, M.; Braun, T.; Blankenburg, S.; Muoth, M.; Seitsonen, A. P.; Saleh, M.; Feng, X.; Mullen, K.; Fasel, R. Atomically precise bottom-up fabrication of graphene nanoribbons. Nature 2010, 466, 470-473.",
+  "doi": "10.1038/nature09211",
+  "precursor_formula": "C42H26Br2"
+ },
+ {
+  "id": "chevron-tptp-hot-au",
+  "target_name": "Chevron GNR (expected); actual: planarised, C-H-coupled chains/islands",
+  "target_kind": "gnr",
+  "target_smiles": null,
+  "precursor_name": "6,11-dibromo-1,2,3,4-tetraphenyltriphenylene (TPTP)",
+  "precursor_smiles": "C1=CC=C(C=C1)C2=C(C3=C4C=C(C=CC4=C5C=CC(=CC5=C3C(=C2C6=CC=CC=C6)C7=CC=CC=C7)Br)Br)C8=CC=CC=C8",
+  "smiles_source": "pubchem-name (CID 57822843)",
+  "surface": "Au(111) held at ~680 K during deposition",
+  "reactions": [
+   "ullmann",
+   "cyclodehydrogenation"
+  ],
+  "observed_major_product": "Cyclised, planarised TPTP molecules joined into linear/kinked chains, junctions and small islands.",
+  "observed_side_products": "Coupling not directed by the C-Br sites: when deposited on a surface already hot enough for C-H activation, C-H coupling competes and gives irregular connectivity; same structures from non-brominated hexaphenylbenzene.",
+  "confidence": "medium",
+  "notes": "Condition-dependent unexpected outcome (deposition onto hot substrate rather than RT deposition + stepwise annealing). STM-based; no yields.",
+  "reference": "Teeter, J. D.; Costa, P. S.; Dobner, C.; Sarker, M.; Sinitskii, A.; Enders, A. Structure Formation and Coupling Reactions of Hexaphenylbenzene and Its Brominated Analog. ChemPhysChem 2021, 22, 1769-1773.",
+  "doi": "10.1002/cphc.202100049",
+  "precursor_formula": "C42H26Br2"
+ },
+ {
+  "id": "9agnr-dbtp",
+  "target_name": "9-AGNR (9-atom-wide armchair GNR)",
+  "target_kind": "gnr",
+  "target_smiles": null,
+  "precursor_name": "3',6'-dibromo-1,1':2',1''-terphenyl (DBTP)",
+  "precursor_smiles": "Brc1ccc(Br)c(-c2ccccc2)c1-c1ccccc1",
+  "smiles_source": "pubchem-name for 1,4-dibromo-2,3-diphenylbenzene (CID 70880232) = same compound",
+  "surface": "Au(111)",
+  "reactions": [
+   "ullmann",
+   "cyclodehydrogenation"
+  ],
+  "observed_major_product": "9-AGNR (gap 1.4 eV per abstract).",
+  "observed_side_products": "Not retrieved. Annealing temperatures not retrieved (typically ~200 C then ~400 C, unverified).",
+  "confidence": "medium",
+  "notes": "Halogen taken from a search-result snippet stating the precursor is 3',6'-dibromo-1,1':2',1''-terphenyl; I could not open the paper (paywalled) to confirm. The iodo analogue (DITP) is used in later work (Di Giovannantonio ACS Nano 2018, 12, 74) but I could not verify it, so no separate entry. Note SMILES = PubChem 1,4-dibromo-2,3-diphenylbenzene.",
+  "reference": "Talirz, L.; Soede, H.; Dumslaff, T.; Wang, S.; Sanchez-Valencia, J. R.; Liu, J.; Shinde, P.; Pignedoli, C. A.; Liang, L.; Meunier, V.; Plumb, N. C.; Shi, M.; Feng, X.; Narita, A.; Mullen, K.; Fasel, R.; Ruffieux, P. On-Surface Synthesis and Characterization of 9-Atom Wide Armchair Graphene Nanoribbons. ACS Nano 2017, 11, 1380-1388.",
+  "doi": "10.1021/acsnano.6b06405",
+  "precursor_formula": "C18H12Br2"
+ },
+ {
+  "id": "5agnr-dbp",
+  "target_name": "5-AGNR (5-atom-wide armchair GNR)",
+  "target_kind": "gnr",
+  "target_smiles": null,
+  "precursor_name": "dibromoperylene (DBP), mixture of 3,9-DBP and 3,10-DBP",
+  "precursor_smiles": "C1=CC2=C3C(=C1)C(=CC=C3C4=C5C2=CC=C(C5=CC=C4)Br)Br",
+  "precursor_smiles_alt": "C1=CC2=C3C(=C1)C(=CC=C3C4=CC=C(C5=CC=CC2=C54)Br)Br",
+  "smiles_source": "pubchem-name (3,9: CID 11825735; 3,10: CID 11090875)",
+  "surface": "Au(111) thin film on Ir",
+  "reactions": [
+   "ullmann",
+   "cyclodehydrogenation"
+  ],
+  "observed_major_product": "5-AGNR. Step 1 200 C (polymer), step 2 320 C (dehydrogenation to fully conjugated ribbon). Both isomers give fully conjugated ribbons.",
+  "observed_side_products": "Significant fraction of kinked ribbons (two straight segments joined at 30 degrees, formed during polymerisation); statistics in Supplementary Fig. 1 (not read).",
+  "confidence": "high",
+  "notes": "Paper text: 'We used a mixture of precursor monomers with either parallel or antiparallel positions of Br atoms (3,9-DBP or 3,10-DBP)'. precursor_smiles = 3,9; precursor_smiles_alt = 3,10. Formula C20H10Br2. A different route to 5-AGNR (tetrabromonaphthalene, Zhang et al.) is cited in the paper.",
+  "reference": "Kimouche, A.; Ervasti, M. M.; Drost, R.; Halonen, S.; Harju, A.; Joensuu, P. M.; Sainio, J.; Liljeroth, P. Ultra-narrow metallic armchair graphene nanoribbons. Nat. Commun. 2015, 6, 10177.",
+  "doi": "10.1038/ncomms10177",
+  "precursor_formula": "C20H10Br2",
+  "precursor_formula_alt": "C20H10Br2"
+ },
+ {
+  "id": "ppp-dbtp-3agnr",
+  "target_name": "Poly(para-phenylene) (PPP, = 3-AGNR) and its lateral fusion products (3n-AGNRs)",
+  "target_kind": "gnr",
+  "target_smiles": null,
+  "precursor_name": "4,4''-dibromo-p-terphenyl (DBTP)",
+  "precursor_smiles": "C1=CC(=CC=C1C2=CC=C(C=C2)Br)C3=CC=C(C=C3)Br",
+  "smiles_source": "pubchem-name (CID 12455998)",
+  "surface": "Au(111) (also stepped Au(322))",
+  "reactions": [
+   "ullmann",
+   "cyclodehydrogenation"
+  ],
+  "observed_major_product": "180 C: PPP chains by Ullmann coupling. ~380 C: neighbouring PPP chains fuse laterally into armchair GNRs.",
+  "observed_side_products": "On flat Au(111): disordered mixture of 3n-AGNRs, widths 6-15 dimer lines, decaying with width, plus unreacted PPP. A single PPP chain does not give a 3-AGNR by cyclodehydrogenation; ribbons form only by inter-chain fusion. On Au(322) only 6-AGNR forms (templating).",
+  "confidence": "medium",
+  "notes": "Information from Merino-Diez 2018 (arXiv 1805.01639 accepted manuscript, read) which cites Basagni 2015 (JACS 137, 1802) and Merino-Diez ACS Nano 2017, 11, 11661 for the Au(111) chemistry. 'Target' is therefore PPP, not a distinct 3-AGNR.",
+  "reference": "Merino-Diez, N.; Lobo-Checa, J.; Nita, P.; Garcia-Lekue, A.; Basagni, A.; Vasseur, G.; Tiso, F.; Sedona, F.; Das, P. K.; Fujii, J.; Vobornik, I.; Sambi, M.; Pascual, J. I.; Ortega, J. E.; de Oteyza, D. G. Switching from Reactant to Substrate Engineering in the Selective Synthesis of Graphene Nanoribbons. J. Phys. Chem. Lett. 2018, 9, 2510-2517. Also Basagni, A. et al. J. Am. Chem. Soc. 2015, 137, 1802-1808.",
+  "doi": "10.1021/acs.jpclett.8b00796",
+  "precursor_formula": "C18H12Br2"
+ },
+ {
+  "id": "6zgnr-monomer1a",
+  "target_name": "6-ZGNR (6-carbon-wide zigzag GNR)",
+  "target_kind": "gnr",
+  "target_smiles": null,
+  "precursor_name": "2,12-dibromo-14-(3',5'-dimethyl-[1,1'-biphenyl]-4-yl)dibenzo[a,j]anthracene (monomer 1a)",
+  "precursor_smiles": "c1c(Br)cc2c(c1)ccc3cc4ccc5ccc(Br)cc5c4c(-c6ccc(cc6)-c6cc(C)cc(C)c6)c23",
+  "smiles_source": "drawn-from-name (SI compound name + HRMS C36H24Br2); core matches PubChem dibenzo[a,j]anthracene; Br at C2/C12 and aryl at bay C14 follow SI synthesis route",
+  "surface": "Au(111)",
+  "reactions": [
+   "ullmann",
+   "cyclodehydrogenation",
+   "methyl-oxidative-ring-closure"
+  ],
+  "observed_major_product": "6-ZGNR with CH-terminated zigzag edges (nc-AFM). 475 K: polymer; 625 K: planarisation, phenyl cyclodehydrogenation and methyl groups dehydrogenatively incorporated as new six-membered rings.",
+  "observed_side_products": "Thermally induced cross-linking of ribbons during cyclisation; occasional CH2 (H2-terminated) edge defects (Supp. Fig. S1).",
+  "confidence": "medium",
+  "notes": "Name and formula verified in the SI (arXiv 1511.05037, read). SMILES is mine, parsed in RDKit, formula C36H24Br2 matches SI HRMS. Methyls are on the terminal phenyl (3',5').",
+  "reference": "Ruffieux, P.; Wang, S.; Yang, B.; Sanchez-Sanchez, C.; Liu, J.; Dienel, T.; Talirz, L.; Shinde, P.; Pignedoli, C. A.; Passerone, D.; Dumslaff, T.; Feng, X.; Mullen, K.; Fasel, R. On-surface synthesis of graphene nanoribbons with zigzag edge topology. Nature 2016, 531, 489-492.",
+  "doi": "10.1038/nature17151",
+  "precursor_formula": "C36H24Br2"
+ },
+ {
+  "id": "6zgnr-monomer1b-pentagon",
+  "target_name": "6-ZGNR with fluoranthene-type edge modification (UNEXPECTED: five-membered rings)",
+  "target_kind": "gnr",
+  "target_smiles": null,
+  "precursor_name": "2,12-dibromo-14-(3',5'-dimethyl-[1,1'-biphenyl]-4-yl)-7-phenyldibenzo[a,j]anthracene (monomer 1b)",
+  "precursor_smiles": "c1c(Br)cc2c(c1)ccc3c(-c7ccccc7)c4ccc5ccc(Br)cc5c4c(-c6ccc(cc6)-c6cc(C)cc(C)c6)c23",
+  "smiles_source": "drawn-from-name (SI; HRMS C42H28Br2)",
+  "surface": "Au(111)",
+  "reactions": [
+   "ullmann",
+   "cyclodehydrogenation",
+   "methyl-oxidative-ring-closure"
+  ],
+  "observed_major_product": "Edge-modified 6-ZGNR in which the extra phenyl at C7 closes onto a neighbouring zigzag edge carbon forming a fluoranthene-type subunit (five-membered ring).",
+  "observed_side_products": "Designed expectation: phenyl left as an untouched twisted substituent (no ring closure). Observed (nc-AFM, 573 K cyclodehydrogenation): the phenyl closes onto either of two neighbouring edge carbons, so pentagons are not periodic; zigzag segments of 3, 4 and 5 cusps between pentagons were seen.",
+  "confidence": "medium",
+  "notes": "Quote from paper: 'To our surprise ... the external phenyl group undergoes a ring closure under the formation of a fluoranthene type subunit with an incorporated five membered ring.' Phenyl position C7 = the other (non-bay) meso carbon, inferred from the name; formula verified.",
+  "reference": "Ruffieux, P.; Wang, S.; Yang, B.; Sanchez-Sanchez, C.; Liu, J.; Dienel, T.; Talirz, L.; Shinde, P.; Pignedoli, C. A.; Passerone, D.; Dumslaff, T.; Feng, X.; Mullen, K.; Fasel, R. On-surface synthesis of graphene nanoribbons with zigzag edge topology. Nature 2016, 531, 489-492.",
+  "doi": "10.1038/nature17151",
+  "precursor_formula": "C42H28Br2"
+ },
+ {
+  "id": "rhombene4-ovalene",
+  "target_name": "[4]-rhombene (C48H18)",
+  "target_kind": "finite",
+  "target_smiles": "c1cc2cc3cc4ccc5cc6cc7cccc8cc9cc%10ccc%11cc%12cc(c1)c2c1c3c2c4c5c3c6c(c78)c9c4c%10c%11c(c%121)c2c34",
+  "precursor_name": "7,14-bis(2,6-dimethylphenyl)ovalene (3)",
+  "precursor_smiles": "CC1=C(C(=CC=C1)C)C2=C3C=CC4=C5C3=C6C7=C2C=CC8=C7C9=C(C=C8)C=CC1=C9C6=C2C5=C(C=C4)C=CC2=C1C1=C(C=CC=C1C)C",
+  "smiles_source": "pubchem-name (formula C48H30). Product generated by me from honeycomb graph of a 4x4 rhombus; precursor skeleton verified to embed in it with exactly 4 new bonds",
+  "surface": "Au(111)",
+  "reactions": [
+   "methyl-oxidative-ring-closure"
+  ],
+  "observed_major_product": "[4]-rhombene (1) after 300 C anneal; 92% of molecules uniformly rhomboid in STM, structure confirmed by ultrahigh-resolution STM/AFM.",
+  "observed_side_products": "~8% not rhomboid (unspecified). Isolated molecules predominate (vs [5]).",
+  "confidence": "high",
+  "notes": "target_smiles is a Kekule closed-shell form (rhombenes have Kekule structures; ground state open-shell diradical per paper). Formula C48H18 matches paper. Reaction: 4 methyl groups close 4 new rings.",
+  "reference": "Mishra, S.; Yao, X.; Chen, Q.; Eimre, K.; Groning, O.; Ortiz, R.; Di Giovannantonio, M.; Sancho-Garcia, J. C.; Fernandez-Rossier, J.; Pignedoli, C. A.; Mullen, K.; Ruffieux, P.; Narita, A.; Fasel, R. Large magnetic exchange coupling in rhombus-shaped nanographenes with zigzag periphery. Nat. Chem. 2021, 13, 581-586.",
+  "doi": "10.1038/s41557-021-00678-2",
+  "precursor_formula": "C48H30",
+  "target_formula": "C48H18"
+ },
+ {
+  "id": "rhombene5-pentacene",
+  "target_name": "[5]-rhombene (C70H22)",
+  "target_kind": "finite",
+  "target_smiles": "c1cc2cc3cc4cc5ccc6cc7cc8cc9cccc%10cc%11cc%12cc%13ccc%14cc%15cc%16cc(c1)c2c1c3c2c4c3c5c6c4c7c5c8c(c9%10)c%11c6c%12c7c%13c%14c8c%15c(c%161)c2c1c3c4c(c56)c7c81",
+  "precursor_name": "6,13-bis{10-(2,6-dimethylphenyl)anthracen-9-yl}-1,4,8,11-tetramethylpentacene (4)",
+  "precursor_smiles": "Cc1cccc(C)c1-c1c2ccccc2c(-c2c3cc4c(C)ccc(C)c4cc3c(-c3c4ccccc4c(-c4c(C)cccc4C)c4ccccc34)c3cc4c(C)ccc(C)c4cc23)c2ccccc12",
+  "smiles_source": "drawn-from-name, formula C70H54 matches SI; skeleton embeds in 5x5 rhombus with exactly 12 new bonds (8 methyl closures + 4 aryl-aryl)",
+  "surface": "Au(111) (300 C); Cu(110) (240 C); Ag(111) (350 C)",
+  "reactions": [
+   "cyclodehydrogenation",
+   "methyl-oxidative-ring-closure"
+  ],
+  "observed_major_product": "On Au(111) at 300 C predominantly covalently coupled molecular clusters; isolated [5]-rhombene molecules rare but seen. On Cu(110) at 240 C nearly exclusively isolated rhomboid molecules.",
+  "observed_side_products": "Intermolecular coupling (clusters) on Au(111), attributed to higher reactivity of the larger zigzag periphery.",
+  "confidence": "medium",
+  "notes": "Name/formula from SI (arXiv 2003.03577 preprint, read). Atom positions of Me/aryl on pentacene (1,4,8,11 / 6,13) derived programmatically from pentacene topology.",
+  "reference": "Mishra, S.; Yao, X.; Chen, Q.; Eimre, K.; Groning, O.; Ortiz, R.; Di Giovannantonio, M.; Sancho-Garcia, J. C.; Fernandez-Rossier, J.; Pignedoli, C. A.; Mullen, K.; Ruffieux, P.; Narita, A.; Fasel, R. Large magnetic exchange coupling in rhombus-shaped nanographenes with zigzag periphery. Nat. Chem. 2021, 13, 581-586.",
+  "doi": "10.1038/s41557-021-00678-2",
+  "precursor_formula": "C70H54",
+  "target_formula": "C70H22"
+ },
+ {
+  "id": "triangulene-dimer-direct",
+  "target_name": "Triangulene dimer 1 (two [3]triangulenes joined by a C-C bond)",
+  "target_kind": "finite",
+  "target_smiles": "[CH]1C(C2=Cc3cc4cccc5cc6cccc7c6c(c3=C([CH]2)[CH]7)c45)=Cc2cc3cccc4cc5cccc6c5c(c2=C1[CH]6)c34",
+  "precursor_name": "9,9'-(3,3',5,5'-tetramethyl-[1,1'-biphenyl]-4,4'-diyl)dianthracene (3)",
+  "precursor_smiles": "Cc1cc(-c2cc(C)c(-c3c4ccccc4cc4ccccc34)c(C)c2)cc(C)c1-c1c2ccccc2cc2ccccc12",
+  "smiles_source": "drawn-from-name (paper text); product generated by pairing each methyl with the nearest anthracene peri C-H",
+  "surface": "Au(111)",
+  "reactions": [
+   "methyl-oxidative-ring-closure"
+  ],
+  "observed_major_product": "Isolated dumbbell-shaped dimer 1 after 300 C anneal (bond-resolved STM).",
+  "observed_side_products": "Covalently bonded oligomers also seen (Fig. 1a); no percentages.",
+  "confidence": "medium",
+  "notes": "Product is a 4-radical non-Kekule structure written with 4 explicit radical centres; C44H22. Precursor C44H34. Sublimation 483 K.",
+  "reference": "Mishra, S.; Beyer, D.; Eimre, K.; Ortiz, R.; Fernandez-Rossier, J.; Berger, R.; Groning, O.; Pignedoli, C. A.; Fasel, R.; Feng, X.; Ruffieux, P. Collective All-Carbon Magnetism in Triangulene Dimers. Angew. Chem. Int. Ed. 2020, 59, 12041-12047.",
+  "doi": "10.1002/anie.202002687",
+  "precursor_formula": "C44H34",
+  "target_formula": "C44H22"
+ },
+ {
+  "id": "triangulene-dimer-phenylene",
+  "target_name": "Triangulene dimer 2 (two [3]triangulenes bridged by 1,4-phenylene)",
+  "target_kind": "finite",
+  "target_smiles": "[CH]1C(c2ccc(C3=Cc4cc5cccc6cc7cccc8c7c(c4=C([CH]3)[CH]8)c56)cc2)=Cc2cc3cccc4cc5cccc6c5c(c2=C1[CH]6)c34",
+  "precursor_name": "9,9'-(3,3'',5,5''-tetramethyl-[1,1':4',1''-terphenyl]-4,4''-diyl)dianthracene (4)",
+  "precursor_smiles": "Cc1cc(-c2ccc(-c3cc(C)c(-c4c5ccccc5cc5ccccc45)c(C)c3)cc2)cc(C)c1-c1c2ccccc2cc2ccccc12",
+  "smiles_source": "drawn-from-name (paper text); product generated as for dimer 1",
+  "surface": "Au(111)",
+  "reactions": [
+   "methyl-oxidative-ring-closure"
+  ],
+  "observed_major_product": "Isolated molecules 2 after 300 C anneal.",
+  "observed_side_products": "Not quantified.",
+  "confidence": "medium",
+  "notes": "Product C50H26, precursor C50H38. Sublimation 530 K.",
+  "reference": "Mishra, S.; Beyer, D.; Eimre, K.; Ortiz, R.; Fernandez-Rossier, J.; Berger, R.; Groning, O.; Pignedoli, C. A.; Fasel, R.; Feng, X.; Ruffieux, P. Collective All-Carbon Magnetism in Triangulene Dimers. Angew. Chem. Int. Ed. 2020, 59, 12041-12047.",
+  "doi": "10.1002/anie.202002687",
+  "precursor_formula": "C50H38",
+  "target_formula": "C50H26"
+ },
+ {
+  "id": "3-1-chgnr-22dbba",
+  "target_name": "Chiral (3,1)-GNR",
+  "target_kind": "gnr",
+  "target_smiles": null,
+  "precursor_name": "2,2'-dibromo-9,9'-bianthracene",
+  "precursor_smiles": "C1=CC=C2C(=C1)C=C3C=CC(=CC3=C2C4=C5C=C(C=CC5=CC6=CC=CC=C64)Br)Br",
+  "smiles_source": "pubchem-name (CID 132472012)",
+  "surface": "Au(111), Ag(111), Cu(111)",
+  "reactions": [
+   "ullmann",
+   "cyclodehydrogenation"
+  ],
+  "observed_major_product": "Chiral (3,1)-GNR on all three coinage metals; on Au(111) polymerisation starts ~125 C and cyclodehydrogenation onset between 150 and 205 C (fully planar at 205 C).",
+  "observed_side_products": "On Au(111) the polymerisation and cyclodehydrogenation thresholds are close, so liberated H can quench radicals and terminate chains (some unreacted units at 175 C; ribbon length vs T analysed in Fig. 6).",
+  "confidence": "high",
+  "notes": "Read in PMC5043421. Same paper notes DBBA gives (3,1)-chGNR on Cu(111) rather than 7-AGNR.",
+  "reference": "de Oteyza, D. G.; Garcia-Lekue, A.; Vilas-Varela, M.; Merino-Diez, N.; Carbonell-Sanroma, E.; Corso, M.; Vasseur, G.; Rogero, C.; Guitian, E.; Pascual, J. I.; Ortega, J. E.; Wakayama, Y.; Pena, D. Substrate-Independent Growth of Atomically Precise Chiral Graphene Nanoribbons. ACS Nano 2016, 10, 9000-9008.",
+  "doi": "10.1021/acsnano.6b05269",
+  "precursor_formula": "C28H16Br2"
+ },
+ {
+  "id": "extended-clar-goblet-au",
+  "target_name": "pi-extended Clar's goblet (C76H26) - NOT obtained on Au(111); obtained ~25% on Cu(111)",
+  "target_kind": "finite",
+  "target_smiles": null,
+  "precursor_name": "8,8',12,12'-tetrakis(2,6-dimethylphenyl)-8,8',12,12'-tetrahydro-4,4'-bidibenzo[cd,mn]pyrene (1)",
+  "precursor_smiles": "Cc1cccc(C)c1C1c2cccc3c2-c2c4c1cccc4c(-c1c4cccc5c4c4c6c(cccc16)C(c1c(C)cccc1C)c1cccc(c1-4)C5c1c(C)cccc1C)c1cccc(c21)C3c1c(C)cccc1C",
+  "smiles_source": "drawn-from-name (paper); ring/formula checks only: C76H58 = C76H26 + 32 H as stated in paper (32 C-H cleavages, 10 new C-C bonds)",
+  "surface": "Au(111) (600 K, 5 min)",
+  "reactions": [
+   "cyclodehydrogenation",
+   "methyl-oxidative-ring-closure"
+  ],
+  "observed_major_product": "No ECG among >100 isolated molecules on Au(111).",
+  "observed_side_products": "Universal loss of methyl groups from the xylyl substituents, which led to pentagonal rings upon cyclodehydrogenation (expected hexagons); also loss of one or more xylyl groups, precursor fragmentation into 4,8-bis(2,6-dimethylphenyl)-4,8-dihydrobenzo[cd,mn]pyrene units, and intermolecular dehydrogenative coupling. On Cu(111) at 530 K ~25% ECG; remaining species show loss/migration of methyl or xylyl groups.",
+  "confidence": "medium",
+  "notes": "Expected product SMILES not given (structure not drawn by me). Read in arXiv 2505.03289.",
+  "reference": "Mishra, S.; Vilas-Varela, M.; Roncevic, I.; Paschke, F.; Albrecht, F.; Gross, L.; Pena, D. Synthesis and Characterization of a pi-Extended Clar's Goblet. J. Am. Chem. Soc. 2025, 147, 39067-39071.",
+  "doi": "10.1021/jacs.5c07588",
+  "precursor_formula": "C76H58"
+ },
+ {
+  "id": "hbc-from-hpb",
+  "target_name": "Hexa-peri-hexabenzocoronene (HBC)",
+  "target_kind": "finite",
+  "target_smiles": "C1=CC2=C3C=CC=C4C3=C5C6=C2C(=C1)C7=C8C6=C9C1=C(C8=CC=C7)C=CC=C1C1=CC=CC2=C1C9=C5C1=C4C=CC=C21",
+  "precursor_name": "hexaphenylbenzene (HPB)",
+  "precursor_smiles": "C1=CC=C(C=C1)C2=C(C(=C(C(=C2C3=CC=CC=C3)C4=CC=CC=C4)C5=CC=CC=C5)C6=CC=CC=C6)C7=CC=CC=C7",
+  "smiles_source": "pubchem-name (HPB CID 70432; HBC CID 136001)",
+  "surface": "Au(111) - NO successful on-surface report found",
+  "reactions": [
+   "cyclodehydrogenation"
+  ],
+  "observed_major_product": "Solution: HPB -> HBC by Scholl (FeCl3), a literature fact I did not verify here. On surface: HPB forms non-covalent monolayers on Au(111) and Cu(111); at high T gives C-C coupled chains/islands (Teeter 2021), not HBC.",
+  "observed_side_products": "Intermolecular C-C coupling instead of clean 6-fold cyclodehydrogenation.",
+  "confidence": "low",
+  "notes": "Do not use as a positive Au(111) example. Treier et al. Nat. Chem. 2011, 3, 61 (Cu(111), HPB-type derivatives) is the likely on-surface HBC-type reference but I could not read it. Product SMILES is PubChem HBC (C42H18).",
+  "reference": "Teeter, J. D.; Costa, P. S.; Dobner, C.; Sarker, M.; Sinitskii, A.; Enders, A. ChemPhysChem 2021, 22, 1769-1773 (surface behaviour of HPB). Solution Scholl: Stabel, A.; Herwig, P.; Mullen, K.; Rabe, J. P. Angew. Chem. Int. Ed. Engl. 1995, 34, 1609 (recalled, unverified).",
+  "doi": "10.1002/cphc.202100049",
+  "precursor_formula": "C42H30",
+  "target_formula": "C42H18"
+ }
+]

@@ -1,0 +1,37 @@
+[goblet] inverse: 178 unique routes in 0.5s  [{'k': 1, 'D_sets': 169, 'D_kekule_ok': 70, 'labelings': 188, 'order_ok': 188, 'routes_raw': 628, 'truncated': False}]
+[goblet] forward scoring: 20/178 routes simulated in 11.8s
+  -> goblet: 178 routes; best fwd_sel 1.0 monomers ['Cc1c(C)c(-c2c3ccccc3cc3ccccc23)c(C)c(C)c1-c1c2ccccc2cc2ccccc12']
+[c-stretch] inverse: 473 unique routes in 1.2s  [{'k': 1, 'D_sets': 264, 'D_kekule_ok': 97, 'labelings': 276, 'order_ok': 276, 'routes_raw': 996, 'truncated': False}]
+[c-stretch] forward scoring: 18/473 routes simulated in 10.5s
+  -> c-stretch: 473 routes; best fwd_sel 1.0 monomers ['Cc1cccc2cc3cccc(C)c3c(-c3ccc4cc(-c5c6c(C)cccc6cc6cccc(C)c56)ccc4c3)c12']
+[c-benzoA] inverse: 836 unique routes in 1.6s  [{'k': 1, 'D_sets': 292, 'D_kekule_ok': 120, 'labelings': 256, 'order_ok': 256, 'routes_raw': 876, 'truncated': False}]
+[c-benzoA] forward scoring: 22/836 routes simulated in 31.2s
+  -> c-benzoA: 836 routes; best fwd_sel 1.0 monomers ['Cc1c(C)c(-c2c3ccccc3cc3cc4ccccc4cc23)c(C)c(C)c1Br', 'Brc1c2ccccc2cc2ccccc12']
+[c-benzoC] inverse: 836 unique routes in 2.0s  [{'k': 1, 'D_sets': 292, 'D_kekule_ok': 120, 'labelings': 256, 'order_ok': 256, 'routes_raw': 876, 'truncated': False}]
+[c-benzoC] forward scoring: 22/836 routes simulated in 22.9s
+  -> c-benzoC: 836 routes; best fwd_sel 1.0 monomers ['Brc1c2ccccc2cc2ccccc12', 'Cc1c(C)c(-c2c3ccccc3cc3c2ccc2ccccc23)c(C)c(C)c1Br']
+[c-B] inverse: 392 unique routes in 0.7s  [{'k': 1, 'D_sets': 251, 'D_kekule_ok': 93, 'labelings': 68, 'order_ok': 68, 'routes_raw': 392, 'truncated': False}]
+[c-B] forward scoring: 140/392 routes simulated in 39.8s
+  -> c-B: 392 routes; best fwd_sel 0.9997269113536087 monomers ['Cc1cccc2cc3cccc(C)c3c(Br)c12', 'Cc1cc(C)c(-c2cccc3cc(Br)ccc23)cc1-c1cccc2ccccc12']
+[k-stair] inverse: 10 unique routes in 0.1s  [{'k': 1, 'D_sets': 275, 'D_kekule_ok': 145, 'labelings': 5, 'order_ok': 5, 'routes_raw': 17, 'truncated': False}]
+[k-stair] forward scoring: 10/10 routes simulated in 15.2s
+  -> k-stair: 10 routes; best fwd_sel 0.9999991663229935 monomers ['Cc1c(-c2cccc3ccccc23)ccc2c1ccc1c2ccc2c3ccc4c(C)c(-c5cccc6ccccc56)ccc4c3ccc12']
+[k-18] inverse: 340 unique routes in 0.8s  [{'k': 1, 'D_sets': 268, 'D_kekule_ok': 101, 'labelings': 57, 'order_ok': 57, 'routes_raw': 657, 'truncated': False}]
+[k-18] forward scoring: 340/340 routes simulated in 21.8s
+  -> k-18: 340 routes; best fwd_sel 0.9996257169594869 monomers ['Cc1cc2c(cc1-c1cccc3ccccc13)c1cccc3c4cc(C)c(-c5cccc6ccccc56)cc4c4cccc2c4c31']
+[t-C3a] inverse: 20 unique routes in 0.2s  [{'k': 1, 'D_sets': 314, 'D_kekule_ok': 126, 'labelings': 36, 'order_ok': 36, 'routes_raw': 60, 'truncated': False}]
+[t-C3a] forward scoring: 20/20 routes simulated in 6.5s
+  -> t-C3a: 20 routes; best fwd_sel 1.0 monomers ['Cc1c(-c2cccc3ccccc23)c2c(cc3ccc4cccc5ccc2c3c45)c2c1ccc1cccc(C)c12']
+[t-C3b] inverse: 16 unique routes in 0.1s  [{'k': 1, 'D_sets': 208, 'D_kekule_ok': 81, 'labelings': 12, 'order_ok': 12, 'routes_raw': 48, 'truncated': False}]
+[t-C3b] forward scoring: 16/16 routes simulated in 11.1s
+  -> t-C3b: 16 routes; best fwd_sel 0.9609536929789568 monomers ['Cc1c(-c2cccc3ccccc23)cc2c3cc4cccc5cccc(c3cc3c(C)c(-c6cccc7ccccc67)cc1c32)c54']
+[t-C3c] inverse: 32 unique routes in 0.2s  [{'k': 1, 'D_sets': 341, 'D_kekule_ok': 171, 'labelings': 36, 'order_ok': 36, 'routes_raw': 96, 'truncated': False}]
+[t-C3c] forward scoring: 16/32 routes simulated in 10.8s
+  -> t-C3c: 32 routes; best fwd_sel 0.9999999999999718 monomers ['Cc1c(-c2c3ccc4c5ccccc5ccc4c3cc3cc4c(ccc5ccccc54)c(C)c23)ccc2c1ccc1ccccc12']
+[t-C2a] inverse: 14 unique routes in 0.1s  [{'k': 1, 'D_sets': 293, 'D_kekule_ok': 116, 'labelings': 12, 'order_ok': 12, 'routes_raw': 24, 'truncated': False}]
+[t-C2a] forward scoring: 14/14 routes simulated in 12.8s
+  -> t-C2a: 14 routes; best fwd_sel 1.0 monomers ['Brc1c2ccccc2cc2c1cc1ccc3cccc4ccc2c1c34', 'Cc1c(Br)c(C)c2ccc3cccc4ccc1c2c43']
+[t-C2b] inverse: 219 unique routes in 0.7s  [{'k': 1, 'D_sets': 312, 'D_kekule_ok': 112, 'labelings': 172, 'order_ok': 172, 'routes_raw': 436, 'truncated': False}]
+[t-C2b] forward scoring: 99/219 routes simulated in 60.4s
+  -> t-C2b: 219 routes; best fwd_sel 1.0 monomers ['Cc1cc2c3cccc4cccc(c5cc(C)c6c7c8ccccc8cc8cc9ccccc9c(c1c6c25)c87)c43']
+wrote /home/lorenzo/scratch/chem-conj/onsurface-retro/out/candidates.json in 269s

@@ -1,0 +1,50 @@
+[7-AGNR] inverse: 25 unique routes in 0.1s  [{'k': 1, 'D_sets': 17, 'D_kekule_ok': 4, 'labelings': 5, 'order_ok': 4, 'routes_raw': 3, 'truncated': False}, {'k': 2, 'D_sets': 175, 'D_kekule_ok': 70, 'labelings': 142, 'order_ok': 116, 'routes_raw': 107, 'truncated': False}]
+[7-AGNR] forward scoring: 25/25 routes simulated in 1.6s
+7-AGNR lit rank 2 of 25 exact True
+    1 S=  0.30 fwd=1.00 ull=1.00 sym=3.33 k=2 cdh=2 ['Brc1c2cccc3c4cccc5c(Br)c6cccc7c8cccc1c8c(c23)c(c54)c67'] []
+    2 S=  0.30 fwd=1.00 ull=1.00 sym=3.33 k=2 cdh=4 ['Brc1c2ccccc2c(-c2c3ccccc3c(Br)c3ccccc23)c2ccccc12'] []
+    3 S=  0.29 fwd=1.00 ull=1.00 sym=3.20 k=1 cdh=2 ['Brc1c2ccccc2c(Br)c2ccccc12'] []
+    4 S=  0.29 fwd=1.00 ull=1.00 sym=3.20 k=2 cdh=4 ['Brc1c2ccccc2c(Br)c2ccccc12', 'Brc1c2ccccc2c(Br)c2ccccc12'] []
+    5 S=  0.22 fwd=0.92 ull=1.00 sym=3.33 k=2 cdh=3 ['Brc1c2cccc3c2cc2c1cccc2c1cccc2c(Br)c4cccc3c4cc21'] ['pentagon side products']
+    6 S=  0.17 fwd=1.00 ull=1.00 sym=2.00 k=2 cdh=3 ['Brc1c2ccccc2c2c3c1cccc3c1cccc3c(Br)c4ccccc4c2c31'] []
+    7 S=  0.17 fwd=0.99 ull=1.00 sym=2.00 k=1 cdh=2 ['Brc1ccc(Br)c2cc3ccccc3cc12'] []
+    8 S=  0.17 fwd=0.99 ull=1.00 sym=2.00 k=2 cdh=4 ['Brc1ccc(Br)c2cc3ccccc3cc12', 'Brc1ccc(Br)c2cc3ccccc3cc12'] []
+[3-AGNR] inverse: 5 unique routes in 0.0s  [{'k': 1, 'D_sets': 1, 'D_kekule_ok': 1, 'labelings': 2, 'order_ok': 1, 'routes_raw': 1, 'truncated': False}, {'k': 2, 'D_sets': 1, 'D_kekule_ok': 1, 'labelings': 3, 'order_ok': 1, 'routes_raw': 3, 'truncated': False}, {'k': 3, 'D_sets': 1, 'D_kekule_ok': 1, 'labelings': 4, 'order_ok': 1, 'routes_raw': 7, 'truncated': False}]
+[3-AGNR] forward scoring: 5/5 routes simulated in 0.0s
+3-AGNR lit rank 1 of 5 exact True
+    1 S=  0.26 fwd=1.00 ull=1.00 sym=2.86 k=3 cdh=0 ['Brc1ccc(-c2ccc(-c3ccc(Br)cc3)cc2)cc1'] []
+    2 S=  0.26 fwd=1.00 ull=1.00 sym=2.80 k=2 cdh=0 ['Brc1ccc(-c2ccc(Br)cc2)cc1'] []
+    3 S= -0.45 fwd=1.00 ull=1.00 sym=2.67 k=1 cdh=0 ['Brc1ccc(Br)cc1'] ['volatile monomer']
+    4 S= -0.45 fwd=1.00 ull=1.00 sym=2.67 k=2 cdh=0 ['Brc1ccc(Br)cc1', 'Brc1ccc(Br)cc1'] ['volatile monomer']
+    5 S= -0.45 fwd=1.00 ull=1.00 sym=2.67 k=3 cdh=0 ['Brc1ccc(Br)cc1', 'Brc1ccc(Br)cc1', 'Brc1ccc(Br)cc1'] ['volatile monomer']
+[5-AGNR] inverse: 6 unique routes in 0.0s  [{'k': 1, 'D_sets': 5, 'D_kekule_ok': 2, 'labelings': 3, 'order_ok': 2, 'routes_raw': 2, 'truncated': False}, {'k': 2, 'D_sets': 19, 'D_kekule_ok': 10, 'labelings': 14, 'order_ok': 8, 'routes_raw': 16, 'truncated': False}]
+[5-AGNR] forward scoring: 6/6 routes simulated in 0.1s
+5-AGNR lit rank None of 6 exact None
+    1 S=  0.01 fwd=0.85 ull=1.00 sym=2.00 k=2 cdh=1 ['Brc1ccc2c3ccc(Br)c4cccc(c5cccc1c52)c43'] ['pentagon side products']
+    2 S=  0.00 fwd=0.84 ull=1.00 sym=2.00 k=2 cdh=2 ['Brc1cccc2c(Br)cccc12', 'Brc1cccc2c(Br)cccc12'] ['pentagon side products']
+    3 S= -0.16 fwd=0.72 ull=1.00 sym=2.00 k=2 cdh=2 ['Brc1cccc2c(-c3cccc4c(Br)cccc34)cccc12'] ['pentagon side products']
+    4 S= -6.27 fwd=0.00 ull=1.00 sym=2.00 k=1 cdh=1 ['Brc1ccc(Br)c2ccccc12'] ['pentagon side products', 'target is not the major forward product']
+    5 S= -6.27 fwd=0.00 ull=1.00 sym=2.00 k=2 cdh=2 ['Brc1ccc(Br)c2ccccc12', 'Brc1ccc(Br)c2ccccc12'] ['pentagon side products', 'target is not the major forward product']
+    6 S= -6.73 fwd=0.00 ull=1.00 sym=2.00 k=2 cdh=2 ['Brc1ccc(-c2ccc(Br)c3ccccc23)c2ccccc12'] ['pentagon side products', 'target is not the major forward product']
+[HBC] inverse: 1230 unique routes in 6.2s  [{'k': 1, 'D_sets': 520, 'D_kekule_ok': 213, 'labelings': 1674, 'order_ok': 1674, 'routes_raw': 14325, 'truncated': False}]
+[HBC] forward scoring: 33/1230 routes simulated in 2.5s
+HBC lit rank 2 of 1230 exact True
+    1 S=  0.53 fwd=1.00 ull=1.00 sym=8.40 k=1 cdh=0 ['c1cc2c3cccc4c5cccc6c7cccc8c9cccc%10c%11cccc%12c(c1)c2c1c(c34)c(c56)c(c78)c(c%109)c1c%12%11'] []
+    2 S=  0.53 fwd=1.00 ull=1.00 sym=8.40 k=1 cdh=6 ['c1ccc(-c2c(-c3ccccc3)c(-c3ccccc3)c(-c3ccccc3)c(-c3ccccc3)c2-c2ccccc2)cc1'] []
+    3 S=  0.45 fwd=1.00 ull=1.00 sym=6.00 k=1 cdh=3 ['c1ccc2c(c1)c1ccccc1c1c2c2c3ccccc3c3ccccc3c2c2c3ccccc3c3ccccc3c12'] []
+    4 S=  0.36 fwd=1.00 ull=1.00 sym=4.20 k=1 cdh=6 ['c1ccc(-c2cccc(-c3ccccc3)c2-c2ccc(-c3c(-c4ccccc4)cccc3-c3ccccc3)cc2)cc1'] []
+    5 S=  0.31 fwd=1.00 ull=1.00 sym=3.50 k=1 cdh=4 ['c1ccc(-c2c3c4ccccc4c4ccccc4c3c(-c3ccccc3)c3c4ccccc4c4ccccc4c23)cc1'] []
+    6 S=  0.31 fwd=1.00 ull=1.00 sym=3.50 k=1 cdh=2 ['c1ccc2c(c1)c1cccc3c4ccccc4c4c5c6ccccc6c6cccc7c8ccccc8c(c2c4c13)c5c76'] []
+    7 S=  0.31 fwd=1.00 ull=1.00 sym=3.50 k=1 cdh=6 ['c1ccc(-c2ccccc2-c2cc(-c3ccccc3-c3ccccc3)cc(-c3ccccc3-c3ccccc3)c2)cc1'] []
+    8 S=  0.23 fwd=1.00 ull=1.00 sym=2.47 k=1 cdh=5 ['c1ccc(-c2c(-c3ccccc3)c(-c3ccccc3)c3c4ccccc4c4ccccc4c3c2-c2ccccc2)cc1'] []
+[9-AGNR] inverse: 1113 unique routes in 6.1s  [{'k': 1, 'D_sets': 57, 'D_kekule_ok': 7, 'labelings': 49, 'order_ok': 44, 'routes_raw': 24, 'truncated': False}, {'k': 2, 'D_sets': 1651, 'D_kekule_ok': 365, 'labelings': 11028, 'order_ok': 9402, 'routes_raw': 13788, 'truncated': False}]
+[9-AGNR] forward scoring: 57/1113 routes simulated in 32.9s
+9-AGNR lit rank 5 of 1113 exact True
+    1 S=  0.23 fwd=1.00 ull=1.00 sym=2.53 k=2 cdh=8 ['Brc1cc(-c2ccccc2)c(-c2cc(-c3ccccc3)c(Br)cc2-c2ccccc2)cc1-c1ccccc1'] []
+    2 S=  0.23 fwd=1.00 ull=1.00 sym=2.53 k=2 cdh=8 ['Brc1ccc(-c2ccc(Br)c(-c3ccccc3)c2-c2ccccc2)c(-c2ccccc2)c1-c1ccccc1'] []
+    3 S=  0.23 fwd=1.00 ull=1.00 sym=2.50 k=1 cdh=4 ['Brc1cc(-c2ccccc2)c(Br)cc1-c1ccccc1'] []
+    4 S=  0.23 fwd=1.00 ull=1.00 sym=2.50 k=2 cdh=8 ['Brc1cc(-c2ccccc2)c(Br)cc1-c1ccccc1', 'Brc1cc(-c2ccccc2)c(Br)cc1-c1ccccc1'] []
+    5 S=  0.23 fwd=1.00 ull=1.00 sym=2.50 k=2 cdh=8 ['Brc1ccc(Br)c(-c2ccccc2)c1-c1ccccc1', 'Brc1ccc(Br)c(-c2ccccc2)c1-c1ccccc1'] []
+    6 S=  0.20 fwd=1.00 ull=1.00 sym=2.24 k=2 cdh=6 ['Brc1cc2c3cccc(-c4ccccc4)c3c3cc(Br)cc4c5cccc(-c6ccccc6)c5c(c1)c2c43'] []
+    7 S=  0.20 fwd=1.00 ull=1.00 sym=2.24 k=2 cdh=6 ['Brc1cc2c3ccccc3c3c(-c4ccccc4)c(Br)cc4c5ccccc5c(c1-c1ccccc1)c2c43'] []
+    8 S=  0.20 fwd=1.00 ull=1.00 sym=2.24 k=2 cdh=8 ['Brc1ccc(-c2ccc(Br)c(-c3ccccc3-c3ccccc3)c2)cc1-c1ccccc1-c1ccccc1'] []

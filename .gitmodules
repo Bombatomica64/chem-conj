@@ -1,0 +1,3 @@
+[submodule "lattice-system"]
+	path = lattice-system
+	url = https://github.com/phasetr/lattice-system

@@ -1,0 +1,27 @@
+name = "LeanChemLieb"
+defaultTargets = ["LeanChemLieb"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+# Pin mathlib first so that it wins over any other requirement: lattice-system needs v4.29.0.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.0"
+
+[[require]]
+name = "LatticeSystem"
+git = "https://github.com/phasetr/lattice-system.git"
+rev = "01bcb49d49db92c225cfa74b74d409dd0a9c4edc"
+
+# The LeanChem sources of the parent directory, rebuilt here against mathlib v4.29.0
+# (the parent project builds them against v4.36.0 into its own `.lake`).
+[[lean_lib]]
+name = "LeanChem"
+srcDir = ".."
+roots = ["LeanChem"]
+
+[[lean_lib]]
+name = "LeanChemLieb"

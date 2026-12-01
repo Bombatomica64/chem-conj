@@ -1,0 +1,26 @@
+# environments and build caches
+.venv/
+**/.lake/
+**/__pycache__/
+*.pyc
+**/pyscf_tmp/
+**/tmp/
+
+# version-1 git index of lean-chem kept as a backup (never committed)
+lean-chem/.git-uncommitted-backup/
+
+# third-party sources (download instructions in README)
+src/nauty*/
+# papers: copyright stays with the publishers
+*.pdf
+**/pdf/
+**/pdfs/
+
+# large regenerable data (rebuild with nanographene/run_all.sh)
+nanographene/benz*.txt
+nanographene/screen.tsv
+nanographene/scan_out/*/survivors.tsv
+nanographene/scan_out/*/mf.tsv
+nanographene/scan_out/*/surv_h*_t*.tsv
+nanographene/benzscan
+nanographene/scan_out/*/mf.log

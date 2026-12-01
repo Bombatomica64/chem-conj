@@ -1,0 +1,233 @@
+<title>Mostar Index Five</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a one-page certificate. Claim and quote first, then the witness graph you can interrogate edge by edge,
+   then how it was found, then the code that re-checks it. */
+:root {
+  --bg: #f4f6f8; --paper: #ffffff; --line: #d8dee5; --ink: #14202b; --muted: #5a6776;
+  --u: #c8502a; --v: #2264c9; --eq: #b5bec9; --ok: #2f7d4f;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1419; --paper: #161d24; --line: #2a3540; --ink: #e6ecf1; --muted: #93a1af;
+    --u: #f07a50; --v: #6aa3f5; --eq: #4a5866; --ok: #5cc48a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1419; --paper: #161d24; --line: #2a3540; --ink: #e6ecf1; --muted: #93a1af;
+  --u: #f07a50; --v: #6aa3f5; --eq: #4a5866; --ok: #5cc48a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 28px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 5.2vw, 3.3rem); line-height: 1.05; letter-spacing: -.025em; margin: 6px 0 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 1.35rem; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 70ch; }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 64ch; }
+.lede b { color: var(--ink); }
+blockquote { margin: 0; padding: 16px 20px; border-left: 3px solid var(--ink); background: var(--paper); border-radius: 0 10px 10px 0; display: grid; gap: 6px; max-width: 72ch; }
+blockquote .q { font-size: 1.12rem; font-style: italic; }
+blockquote .src { font-size: 13px; color: var(--muted); }
+.verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; }
+.verdict .ans { font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: var(--ok); }
+section { display: grid; gap: 14px; }
+
+.witness { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .witness { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+#g { width: 100%; height: auto; display: block; touch-action: manipulation; }
+#g .edge { stroke: var(--line); stroke-width: 3; cursor: pointer; }
+#g .edge.nz { stroke: var(--ink); stroke-width: 3.5; }
+#g .hit { stroke: transparent; stroke-width: 16; cursor: pointer; }
+#g .edge.sel { stroke: var(--ink); stroke-width: 6; }
+#g .node circle { stroke: var(--paper); stroke-width: 3; transition: fill .15s; }
+#g .node text { font-family: var(--mono); font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#g .elab { font-family: var(--mono); font-size: 12px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; pointer-events: none; }
+.key { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.readout { display: grid; gap: 12px; }
+.big { font-family: var(--mono); font-size: 1.05rem; }
+.big b { font-weight: 600; }
+.cu { color: var(--u); } .cv { color: var(--v); }
+.tablewrap { overflow-x: auto; max-height: 420px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--paper); color: var(--muted); font-weight: 500; }
+td:first-child, th:first-child { text-align: left; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
+tbody tr[aria-selected="true"] { background: color-mix(in srgb, var(--line) 80%, transparent); }
+tr.nz td:last-child { font-weight: 600; }
+tfoot td { font-weight: 600; border-bottom: 0; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.fact { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; gap: 2px; }
+.fact span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-family: var(--mono); }
+.fact b { font-family: var(--mono); font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+
+.steps { display: grid; gap: 12px; counter-reset: s; padding: 0; margin: 0; list-style: none; max-width: 76ch; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 6px; }
+.steps li::before { content: counter(s); font-family: var(--mono); font-weight: 600; color: var(--muted); }
+code { font-family: var(--mono); font-size: .92em; }
+.runs { overflow-x: auto; }
+.runs table { min-width: 520px; }
+pre { margin: 0; padding: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+.codehead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+button { font: 500 13px/1 var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, tr:focus-visible { outline: 2px solid var(--v); outline-offset: 2px; }
+.small { font-size: 14px; color: var(--muted); }
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 74ch; }
+a { color: var(--v); }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <div class="eyebrow">Mathematical chemistry · open problem from 2023 · answered 30 November 2026</div>
+    <h1>A chemical graph with Mostar index 5</h1>
+    <p class="lede">The Mostar index measures how unbalanced a molecular graph is, bond by bond. In 2023 seven authors proved that every whole number except 1 is the Mostar index of some graph. They left one question open for <b>chemical graphs</b>, where no atom has more than four neighbours. This page answers it with an explicit graph on 11 atoms that you can check by hand.</p>
+  </header>
+
+  <blockquote>
+    <div class="q">"Problem 9. Is p = 5 the only nonnegative integer greater than one not realizable by chemical graphs?"</div>
+    <div class="src">Alizadeh, Bašić, Damnjanović, Došlić, Pisanski, Stevanović, Xu, <i>Solving the Mostar index inverse problem</i>, <a href="https://arxiv.org/abs/2312.13083">arXiv:2312.13083</a>; J. Math. Chem. 62 (2024) 1079–1093. The paper adds: "we deem it unlikely."</div>
+  </blockquote>
+
+  <div class="verdict"><span class="ans">Answer: no.</span><p>The graph below is chemical and has Mostar index exactly 5. Together with the paper's constructions for every other value, the Mostar index of chemical graphs takes <b>every nonnegative integer except 1</b>.</p></div>
+
+  <section>
+    <h2>The witness</h2>
+    <p class="small">Mo(G) = Σ over bonds uv of |n<sub>u</sub> − n<sub>v</sub>|, where n<sub>u</sub> counts atoms strictly closer to u than to v. Tap any bond to see its two sides.</p>
+    <div class="witness">
+      <div class="card">
+        <svg id="g" viewBox="0 0 520 470" role="img" aria-label="The 11-vertex chemical graph with Mostar index 5. Five bonds are drawn darker: they are the only bonds with a nonzero contribution."></svg>
+        <div class="key"><span><i style="background:var(--u)"></i>closer to u</span><span><i style="background:var(--v)"></i>closer to v</span><span><i style="background:var(--eq)"></i>equidistant</span><span>dark bonds: nonzero contribution</span></div>
+      </div>
+      <div class="readout">
+        <div class="card big" id="sel" aria-live="polite"></div>
+        <div class="tablewrap">
+          <table id="tbl"><thead><tr><th>bond u–v</th><th>n<sub>u</sub></th><th>n<sub>v</sub></th><th>|n<sub>u</sub>−n<sub>v</sub>|</th></tr></thead><tbody></tbody><tfoot><tr><td>Mostar index</td><td></td><td></td><td id="total"></td></tr></tfoot></table>
+        </div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><span>atoms · bonds</span><b>11 · 19</b></div>
+      <div class="fact"><span>degrees</span><b>3 × six, 4 × five</b></div>
+      <div class="fact"><span>cyclomatic number</span><b>9 rings (19 − 11 + 1)</b></div>
+      <div class="fact"><span>structure</span><b>2-connected, non-planar, not bipartite</b></div>
+      <div class="fact"><span>as a carbon skeleton</span><b>C₁₁H₆ (one H per 3-valent C)</b></div>
+      <div class="fact"><span>graph6</span><b>JCOfBaKFAT?</b></div>
+    </div>
+    <p class="small">"Chemical graph" is the graph-theory term from the paper: connected, maximum degree at most 4. Nobody is claiming C₁₁H₆ with this connectivity is a stable molecule.</p>
+  </section>
+
+  <section>
+    <h2>How it was found</h2>
+    <ol class="steps">
+      <li><span>The paper's Lemma 6 proves that any graph with Mostar index 1, 3 or 5 has no bridge and no cut vertex. So only 2-connected graphs need to be searched, and every atom has at least two bonds.</span></li>
+      <li><span>For a bond uv, n<sub>u</sub> − n<sub>v</sub> = Tr(v) − Tr(u), where Tr is the sum of distances from a vertex to all others. One breadth-first search per vertex therefore scores a whole graph, so every graph can be checked in under a microsecond.</span></li>
+      <li><span>That scorer was compiled straight into nauty's <code>geng</code> generator and run over every 2-connected graph with degrees between 2 and 4. The first hit came at 11 atoms.</span></li>
+      <li><span>Each hit was re-checked from the definition with an independent implementation (networkx), and again with the dependency-free script below.</span></li>
+    </ol>
+    <div class="runs"><table>
+      <thead><tr><th>search</th><th>graphs checked</th><th>Mo = 3</th><th>Mo = 5</th></tr></thead>
+      <tbody>
+        <tr><td>2-connected, all degrees, n ≤ 10</td><td>9,945,213</td><td>1</td><td>0</td></tr>
+        <tr><td>2-connected, all degrees, n = 11</td><td>900,969,091</td><td>2</td><td>10 (one chemical)</td></tr>
+        <tr><td>chemical, 2-connected, n = 11</td><td>332,812</td><td>2</td><td>1</td></tr>
+        <tr><td>chemical, 2-connected, n = 12</td><td>3,184,186</td><td>0</td><td>0</td></tr>
+        <tr><td>chemical, 2-connected, n = 13</td><td>33,241,706</td><td>2</td><td>2</td></tr>
+      </tbody>
+    </table></div>
+    <p>The first two rows reproduce the paper's own search exactly: one graph with index 3 at 9 vertices, and at 11 vertices two with index 3 and ten with index 5. Nine of those ten have maximum degree 5. The tenth, <code>JCOfBaKFAT?</code>, has maximum degree 4. The answer to Problem 9 was already sitting in the authors' search output. Their remark that "any graph realizing 5 has maximum degree 5" was true of nine graphs out of ten.</p>
+    <p class="small">More chemical witnesses at 13 atoms: <code>L?ABEagX?sB_Sa</code> and <code>L?ABCfGU@gD_BH</code> (22 bonds each).</p>
+  </section>
+
+  <section>
+    <div class="codehead"><h2>Check it yourself</h2><button id="copy" type="button">Copy script</button></div>
+    <p class="small">Plain Python 3, no packages. It asserts the graph is connected and chemical, then prints every nonzero bond and the total.</p>
+    <pre id="code">__SCRIPT__</pre>
+  </section>
+
+  <section>
+    <h2>What was and wasn't checked</h2>
+    <ul class="plain">
+      <li>The arithmetic is airtight: three independent implementations agree, and the full 11-vertex search matches the published counts.</li>
+      <li>"Open" is based on a literature search: the arXiv record (only v1 exists), the journal version, and later inverse-Mostar papers on c-cyclic graphs (Symmetry 2025), tricyclic graphs (Commun. Comb. Optim. 2026) and line graphs (2026). None answers Problem 9. Someone could still have noticed this graph in a paper I didn't find, so it's worth asking the authors before calling it new.</li>
+      <li>Planar examples weren't searched for. All three found are non-planar.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(() => {
+const L = __LAYOUT__;
+const n = 11, E = L.edges, P = L.pos;
+const adj = Array.from({ length: n }, () => []);
+for (const [u, v] of E) { adj[u].push(v); adj[v].push(u); }
+const dist = adj.map((_, s) => { const d = Array(n).fill(-1); d[s] = 0; const q = [s]; for (let i = 0; i < q.length; i++) for (const y of adj[q[i]]) if (d[y] < 0) { d[y] = d[q[i]] + 1; q.push(y); } return d; });
+const info = E.map(([u, v]) => {
+  let nu = 0, nv = 0; for (let w = 0; w < n; w++) { if (dist[u][w] < dist[v][w]) nu++; else if (dist[v][w] < dist[u][w]) nv++; }
+  return { u, v, nu, nv, c: Math.abs(nu - nv) };
+});
+const total = info.reduce((s, e) => s + e.c, 0);
+const svg = document.getElementById('g'), NS = 'http://www.w3.org/2000/svg';
+const W = 520, H = 470, pad = 44;
+const X = x => pad + (x + 1.02) / 2.04 * (W - 2 * pad), Y = y => pad + (1.02 - y) / 2.04 * (H - 2 * pad);
+const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+const gE = mk('g', {}), gL = mk('g', {}), gN = mk('g', {});
+const lines = info.map((e, i) => {
+  const a = { x1: X(P[e.u][0]), y1: Y(P[e.u][1]), x2: X(P[e.v][0]), y2: Y(P[e.v][1]) };
+  const ln = mk('line', { ...a, class: 'edge' + (e.c ? ' nz' : '') }, gE);
+  const hit = mk('line', { ...a, class: 'hit' }, gE);
+  hit.addEventListener('click', () => select(i));
+  if (e.c) { const t = mk('text', { x: (a.x1 + a.x2) / 2, y: (a.y1 + a.y2) / 2 - 8, class: 'elab', 'text-anchor': 'middle' }, gL); t.textContent = '1'; }
+  return ln;
+});
+const nodes = [];
+for (let v = 0; v < n; v++) {
+  const g = mk('g', { class: 'node' }, gN);
+  const c = mk('circle', { cx: X(P[v][0]), cy: Y(P[v][1]), r: adj[v].length === 4 ? 17 : 14 }, g);
+  const t = mk('text', { x: X(P[v][0]), y: Y(P[v][1]) }, g); t.textContent = v;
+  nodes.push({ c, t });
+}
+const tb = document.querySelector('#tbl tbody');
+info.forEach((e, i) => {
+  const tr = document.createElement('tr'); tr.tabIndex = 0; if (e.c) tr.className = 'nz';
+  tr.innerHTML = `<td>${e.u}–${e.v}</td><td>${e.nu}</td><td>${e.nv}</td><td>${e.c}</td>`;
+  tr.addEventListener('click', () => select(i));
+  tr.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(i); } });
+  tb.appendChild(tr);
+});
+document.getElementById('total').textContent = total;
+function select(i) {
+  const e = info[i];
+  lines.forEach((l, k) => l.classList.toggle('sel', k === i));
+  [...tb.children].forEach((r, k) => r.setAttribute('aria-selected', String(k === i)));
+  for (let w = 0; w < n; w++) {
+    const side = dist[e.u][w] < dist[e.v][w] ? 'u' : dist[e.v][w] < dist[e.u][w] ? 'v' : 'eq';
+    nodes[w].c.style.fill = `var(--${side})`;
+    nodes[w].t.style.fill = side === 'eq' ? 'var(--ink)' : 'var(--paper)';
+  }
+  document.getElementById('sel').innerHTML = `Bond <b>${e.u}–${e.v}</b>: <span class="cu">n<sub>u</sub> = ${e.nu}</span>, <span class="cv">n<sub>v</sub> = ${e.nv}</span>, ${n - e.nu - e.nv} equidistant.<br>Contribution <b>|${e.nu} − ${e.nv}| = ${e.c}</b>. Sum over all 19 bonds: <b>${total}</b>.`;
+}
+select(info.findIndex(e => e.c));
+document.getElementById('copy').addEventListener('click', () => {
+  const txt = document.getElementById('code').textContent, b = document.getElementById('copy');
+  const done = ok => { b.textContent = ok ? 'Copied' : 'Select the text to copy'; setTimeout(() => b.textContent = 'Copy script', 1600); };
+  try { navigator.clipboard.writeText(txt).then(() => done(true), () => { selectCode(); done(false); }); } catch (e) { selectCode(); done(false); }
+});
+function selectCode() { const r = document.createRange(); r.selectNodeContents(document.getElementById('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+})();
+</script>

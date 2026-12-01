@@ -1,0 +1,502 @@
+<title>LeanChem Benzenoids</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with full-width bands for the molecule figures and the theorem ledger. */
+:root {
+  --bg: #f6f8f9;
+  --surface: #ffffff;
+  --fg: #16202a;
+  --muted: #566573;
+  --rule: #d9e1e6;
+  --siteA: #1f6f8b;      /* sublattice A (starred atoms) — also the accent */
+  --siteB: #c8791c;      /* sublattice B */
+  --code-bg: #eef2f4;
+  --ok: #2c7a4b;
+  --warn: #9a6b12;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1519; --surface: #161e24; --fg: #e3e9ed; --muted: #95a4b0; --rule: #2a3640;
+    --siteA: #5bb4d4; --siteB: #e9a24a; --code-bg: #1c262e; --ok: #5cc287; --warn: #e0b04f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1519; --surface: #161e24; --fg: #e3e9ed; --muted: #95a4b0; --rule: #2a3640;
+  --siteA: #5bb4d4; --siteB: #e9a24a; --code-bg: #1c262e; --ok: #5cc287; --warn: #e0b04f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 3rem; }
+.col { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 0.75rem; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0 0 0.9rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.15rem; color: var(--muted); margin-top: 1rem; }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+:not(pre) > code { background: var(--code-bg); padding: 0.08em 0.35em; border-radius: 4px; }
+a { color: var(--siteA); }
+a:focus-visible { outline: 2px solid var(--siteA); outline-offset: 2px; }
+.a { color: var(--siteA); font-weight: 600; } .b { color: var(--siteB); font-weight: 600; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.hero figure { margin: 0; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+svg.mol { width: 100%; height: auto; max-width: 360px; display: block; margin: 0 auto; }
+svg.mol .bond { stroke: var(--muted); stroke-width: 2.2; stroke-linecap: round; }
+svg.mol .bond.dbl { stroke: var(--fg); stroke-width: 6; }
+svg.mol .atom.a { fill: var(--siteA); }
+svg.mol .atom.b { fill: var(--siteB); }
+figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 0.6rem; text-align: center; }
+
+/* verdict strip */
+.verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.verdict > div { background: var(--surface); padding: 1.1rem 1.2rem; min-width: 0; }
+.verdict h3 { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
+.verdict ul { margin: 0; padding-left: 1.1rem; font-size: 0.93rem; }
+.dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; flex: none; }
+@media (max-width: 760px) { .verdict { grid-template-columns: 1fr; } }
+
+/* theorem ledger */
+.ledger { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.thm { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
+.thm pre { margin: 0; background: var(--code-bg); border-radius: 6px; padding: 0.8rem 0.9rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5; }
+.thm .meaning { min-width: 0; }
+.thm .meaning p { margin-bottom: 0.4rem; }
+.where { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.1rem 0.45rem; border-radius: 999px; border: 1px solid currentColor; margin-right: 0.35rem; }
+.tag.new { color: var(--ok); } .tag.classic { color: var(--muted); } .tag.prior { color: var(--warn); }
+@media (max-width: 760px) { .thm { grid-template-columns: 1fr; gap: 0.7rem; } }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem; align-items: start; }
+@media (max-width: 760px) { .gallery { grid-template-columns: 1fr; } }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+td.num { text-align: right; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+.two ul { padding-left: 1.1rem; margin: 0; }
+.two li { margin-bottom: 0.45rem; }
+.note { font-size: 0.9rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Lean 4 · mathlib v4.36.0 · kernel-checked</div>
+    <h1>Benzenoids, Kekulé structures and chemical-graph certificates in Lean</h1>
+    <p class="lede">A first formalization of mathematical chemistry on hexagonal systems. Kekulé structures are mathlib perfect matchings, benzenoids are built from hexagons in axial coordinates, and every count is checked by the Lean kernel, with no <code>native_decide</code>.</p>
+    <p class="note">Atoms are coloured by sublattice: <span class="a">A (starred)</span> and <span class="b">B (unstarred)</span>. Every C–C bond joins an A atom to a B atom.</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 136 132" role="img" aria-label="Triangulene: 12 atoms of one colour, 10 of the other" class="mol">
+<line class="bond" x1="68.0" y1="56.3" x2="51.0" y2="46.4"/>
+<line class="bond" x1="68.0" y1="56.3" x2="85.0" y2="46.4"/>
+<line class="bond" x1="34.0" y1="115.1" x2="17.0" y2="105.3"/>
+<line class="bond" x1="34.0" y1="56.3" x2="51.0" y2="46.4"/>
+<line class="bond" x1="119.0" y1="105.3" x2="119.0" y2="85.7"/>
+<line class="bond" x1="51.0" y1="85.7" x2="34.0" y2="75.9"/>
+<line class="bond" x1="85.0" y1="85.7" x2="85.0" y2="105.3"/>
+<line class="bond" x1="17.0" y1="85.7" x2="34.0" y2="75.9"/>
+<line class="bond" x1="34.0" y1="115.1" x2="51.0" y2="105.3"/>
+<line class="bond" x1="68.0" y1="115.1" x2="51.0" y2="105.3"/>
+<line class="bond" x1="85.0" y1="85.7" x2="68.0" y2="75.9"/>
+<line class="bond" x1="68.0" y1="75.9" x2="68.0" y2="56.3"/>
+<line class="bond" x1="102.0" y1="75.9" x2="119.0" y2="85.7"/>
+<line class="bond" x1="17.0" y1="85.7" x2="17.0" y2="105.3"/>
+<line class="bond" x1="102.0" y1="115.1" x2="119.0" y2="105.3"/>
+<line class="bond" x1="102.0" y1="115.1" x2="85.0" y2="105.3"/>
+<line class="bond" x1="102.0" y1="56.3" x2="85.0" y2="46.4"/>
+<line class="bond" x1="85.0" y1="26.8" x2="68.0" y2="17.0"/>
+<line class="bond" x1="85.0" y1="26.8" x2="85.0" y2="46.4"/>
+<line class="bond" x1="68.0" y1="115.1" x2="85.0" y2="105.3"/>
+<line class="bond" x1="34.0" y1="75.9" x2="34.0" y2="56.3"/>
+<line class="bond" x1="102.0" y1="75.9" x2="102.0" y2="56.3"/>
+<line class="bond" x1="51.0" y1="85.7" x2="68.0" y2="75.9"/>
+<line class="bond" x1="85.0" y1="85.7" x2="102.0" y2="75.9"/>
+<line class="bond" x1="51.0" y1="26.8" x2="51.0" y2="46.4"/>
+<line class="bond" x1="51.0" y1="85.7" x2="51.0" y2="105.3"/>
+<line class="bond" x1="68.0" y1="17.0" x2="51.0" y2="26.8"/>
+<circle class="atom a" cx="102.0" cy="115.1" r="4.4"/>
+<circle class="atom b" cx="34.0" cy="75.9" r="4.4"/>
+<circle class="atom b" cx="51.0" cy="105.3" r="4.4"/>
+<circle class="atom a" cx="68.0" cy="56.3" r="4.4"/>
+<circle class="atom b" cx="51.0" cy="46.4" r="4.4"/>
+<circle class="atom a" cx="85.0" cy="26.8" r="4.4"/>
+<circle class="atom b" cx="68.0" cy="17.0" r="4.4"/>
+<circle class="atom a" cx="51.0" cy="85.7" r="4.4"/>
+<circle class="atom b" cx="85.0" cy="105.3" r="4.4"/>
+<circle class="atom a" cx="85.0" cy="85.7" r="4.4"/>
+<circle class="atom a" cx="119.0" cy="85.7" r="4.4"/>
+<circle class="atom b" cx="119.0" cy="105.3" r="4.4"/>
+<circle class="atom b" cx="68.0" cy="75.9" r="4.4"/>
+<circle class="atom b" cx="85.0" cy="46.4" r="4.4"/>
+<circle class="atom b" cx="102.0" cy="75.9" r="4.4"/>
+<circle class="atom a" cx="102.0" cy="56.3" r="4.4"/>
+<circle class="atom a" cx="34.0" cy="115.1" r="4.4"/>
+<circle class="atom b" cx="17.0" cy="105.3" r="4.4"/>
+<circle class="atom a" cx="17.0" cy="85.7" r="4.4"/>
+<circle class="atom a" cx="34.0" cy="56.3" r="4.4"/>
+<circle class="atom a" cx="51.0" cy="26.8" r="4.4"/>
+<circle class="atom a" cx="68.0" cy="115.1" r="4.4"/>
+</svg>
+    <figcaption>Triangulene, C₂₂H₁₂: <span class="a">12</span> A atoms vs <span class="b">10</span> B atoms. Lean proves it has no Kekulé structure and that every set of double bonds leaves at least 2 carbons unpaired.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Verdict</h2>
+  <div class="verdict">
+    <div>
+      <h3><span class="dot" style="background: var(--ok)"></span>Kernel-checked</h3>
+      <ul>
+        <li>Unpaired-electron bound <span class="mono">|N_A − N_B| ≤ #unmatched</span>, for any bipartite graph</li>
+        <li>Verified Kekulé counter, sound for every graph</li>
+        <li>Linear acenes have <span class="mono">n + 1</span> Kekulé structures, for all n</li>
+        <li>Counts for 13 named molecules, including Clar's goblet</li>
+        <li><span class="mono">Mo(G₅) = 5</span>, with G₅ connected and of max degree 4</li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="dot" style="background: var(--warn)"></span>Stated only</h3>
+      <ul>
+        <li>Lieb's theorem: statement plus a bridge plan in <span class="mono">Lieb.lean</span>, no proof claimed</li>
+      </ul>
+      <p class="note" style="margin-top:.6rem">There is no <code>sorry</code> anywhere. <code>#print axioms</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+    </div>
+    <div>
+      <h3><span class="dot" style="background: var(--siteA)"></span>Prior art</h3>
+      <ul>
+        <li>Nothing on benzenoids, Kekulé structures, Clar theory or topological indices was found in any proof assistant</li>
+        <li>Lieb's Hubbard theorem itself exists in Lean outside mathlib (<span class="mono">phasetr/lattice-system</span>); its axioms are unverified by us</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Theorems, side by side</h2>
+  <p class="col note">Left: the Lean statement as it appears in the library, abridged where noted. Right: what it means for a chemist, and whether it is new.</p>
+  <div class="ledger">
+
+    <div class="thm">
+      <pre>theorem Subgraph.IsMatching.imbalance_le_unmatched
+    (c : G.Coloring Bool) {M : G.Subgraph}
+    (hM : M.IsMatching) [DecidablePred (· ∈ M.verts)] :
+    |#{v | c v = true} - #{v | c v = false}| ≤
+      #{v | v ∉ M.verts}</pre>
+      <div class="meaning">
+        <p><span class="tag classic">classical</span><span class="tag new">first formal</span></p>
+        <p><strong>Unpaired π-electrons.</strong> However you place disjoint double bonds on a bipartite carbon skeleton, at least <span class="mono">|N_A − N_B|</span> carbons stay unpaired. This is the combinatorial half of the Ovchinnikov/Lieb spin rule. The corollary <code>isMatchingFree_of_card_color_ne</code> says an imbalanced benzenoid has no Kekulé structure.</p>
+        <div class="where">LeanChem/Matching/Bipartite.lean:79, :101</div>
+      </div>
+    </div>
+
+    <div class="thm">
+      <pre>theorem card_perfectMatching_eq_kcount
+    [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (l : List V) (hnd : l.Nodup) (hall : ∀ v, v ∈ l) :
+    Nat.card {M : G.Subgraph // M.IsPerfectMatching} =
+      kcount (fun a b => decide (G.Adj a b)) l.length l</pre>
+      <div class="meaning">
+        <p><span class="tag new">new</span></p>
+        <p><strong>A counter you can trust.</strong> <code>kcount</code> is the chemist's "fix a double bond at the first atom, recurse" algorithm. It is written so the kernel can run it, and it is proved to equal the number of mathlib perfect matchings. This turns every Kekulé count into <code>by decide</code>.</p>
+        <div class="where">LeanChem/Matching/Count.lean:63 · recursion: Pairing.lean:160</div>
+      </div>
+    </div>
+
+    <div class="thm">
+      <pre>instance decidableIsPerfectMatching
+    (M : G.Subgraph) [DecidableRel M.Adj] :
+    Decidable M.IsPerfectMatching
+
+theorem coroneneKekule_isPerfectMatching :
+    (kekuleOfBonds coronene coroneneKekule).IsPerfectMatching := by
+  decide +kernel</pre>
+      <div class="meaning">
+        <p><span class="tag new">new</span></p>
+        <p><strong>Certificate checking.</strong> Give a Kekulé structure as a list of double bonds, and the kernel checks that every carbon is in exactly one of them.</p>
+        <div class="where">LeanChem/Matching/Certificate.lean:31 · Hex/Examples.lean:123, :133</div>
+      </div>
+    </div>
+
+    <div class="thm">
+      <pre>def acene (n : ℕ) : Benzenoid :=
+  ⟨(List.range n).map fun i : ℕ => ((i : ℤ), (0 : ℤ))⟩
+
+theorem acene_kekuleCount (n : ℕ) :
+    (acene n).kekuleCount = n + 1</pre>
+      <div class="meaning">
+        <p><span class="tag classic">classical</span><span class="tag new">first formal</span></p>
+        <p><strong>Acenes, for every n.</strong> Benzene 2, naphthalene 3, anthracene 4, tetracene 5, and so on. The statement is about the benzenoid built from hexagon cells, not a hand-made model. The proof runs a ladder recursion, <span class="mono">K(n) = K(n−1) + 1</span>, then an explicit isomorphism from the cell-built graph to the ladder.</p>
+        <div class="where">LeanChem/Hex/Acene.lean:153 · Ladder.lean:80</div>
+      </div>
+    </div>
+
+    <div class="thm">
+      <pre>theorem dist_eq_of_certificate (D : V → V → ℕ)
+    (h0 : ∀ u, D u u = 0)
+    (hlip : ∀ u v w, G.Adj v w → D u w ≤ D u v + 1)
+    (hpar : ∀ u w, u ≠ w → ∃ v, G.Adj v w ∧ D u v + 1 = D u w)
+    (u w : V) : G.dist u w = D u w</pre>
+      <div class="meaning">
+        <p><span class="tag new">new</span></p>
+        <p><strong>Distance certificates.</strong> mathlib's <code>dist</code> is an infimum and cannot be computed. Any untrusted BFS table that passes three local checks equals it, so distance-based topological indices (Wiener, Szeged, Mostar) become decidable.</p>
+        <div class="where">LeanChem/Mostar.lean:39, :73</div>
+      </div>
+    </div>
+
+    <div class="thm">
+      <pre>noncomputable def mostarIndex : ℕ :=
+  ∑ e ∈ G.edgeFinset, G.mostarTerm e   -- |n_u − n_v|
+
+theorem mo5_connected  : mo5Graph.Connected
+theorem mo5_maxDegree  : mo5Graph.maxDegree = 4
+theorem mo5_mostarIndex : mo5Graph.mostarIndex = 5</pre>
+      <div class="meaning">
+        <p><span class="tag new">new</span></p>
+        <p><strong>A chemical graph with Mostar index 5.</strong> G₅ has 11 vertices, 19 edges and graph6 <code>JCOfBaKFAT?</code>. This answers Problem 9 of Alizadeh et al. (J. Math. Chem. 62, 2024) in the negative: 5 <em>is</em> realizable by a chemical graph. A sibling thread found the graph, and here the kernel checks it.</p>
+        <div class="where">LeanChem/Mostar.lean:183–206</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="gallery">
+  <figure style="margin:0">
+    <svg viewBox="0 0 120 117" role="img" aria-label="Coronene with one of its 20 Kekulé structures" class="mol">
+<line class="bond dbl" x1="90.0" y1="23.7" x2="75.0" y2="15.0"/>
+<line class="bond" x1="60.0" y1="75.6" x2="45.0" y2="67.0"/>
+<line class="bond" x1="45.0" y1="101.6" x2="30.0" y2="92.9"/>
+<line class="bond" x1="60.0" y1="23.7" x2="75.0" y2="15.0"/>
+<line class="bond" x1="30.0" y1="23.7" x2="45.0" y2="15.0"/>
+<line class="bond dbl" x1="60.0" y1="23.7" x2="45.0" y2="15.0"/>
+<line class="bond" x1="30.0" y1="75.6" x2="45.0" y2="67.0"/>
+<line class="bond dbl" x1="75.0" y1="49.6" x2="60.0" y2="41.0"/>
+<line class="bond dbl" x1="30.0" y1="75.6" x2="30.0" y2="92.9"/>
+<line class="bond" x1="105.0" y1="49.6" x2="105.0" y2="67.0"/>
+<line class="bond" x1="45.0" y1="49.6" x2="60.0" y2="41.0"/>
+<line class="bond" x1="15.0" y1="49.6" x2="30.0" y2="41.0"/>
+<line class="bond dbl" x1="60.0" y1="75.6" x2="75.0" y2="67.0"/>
+<line class="bond" x1="45.0" y1="49.6" x2="30.0" y2="41.0"/>
+<line class="bond" x1="60.0" y1="75.6" x2="60.0" y2="92.9"/>
+<line class="bond dbl" x1="45.0" y1="101.6" x2="60.0" y2="92.9"/>
+<line class="bond" x1="90.0" y1="75.6" x2="75.0" y2="67.0"/>
+<line class="bond" x1="75.0" y1="101.6" x2="60.0" y2="92.9"/>
+<line class="bond dbl" x1="105.0" y1="49.6" x2="90.0" y2="41.0"/>
+<line class="bond" x1="90.0" y1="41.0" x2="90.0" y2="23.7"/>
+<line class="bond dbl" x1="45.0" y1="49.6" x2="45.0" y2="67.0"/>
+<line class="bond dbl" x1="15.0" y1="49.6" x2="15.0" y2="67.0"/>
+<line class="bond dbl" x1="90.0" y1="75.6" x2="105.0" y2="67.0"/>
+<line class="bond" x1="60.0" y1="41.0" x2="60.0" y2="23.7"/>
+<line class="bond" x1="90.0" y1="75.6" x2="90.0" y2="92.9"/>
+<line class="bond dbl" x1="75.0" y1="101.6" x2="90.0" y2="92.9"/>
+<line class="bond dbl" x1="30.0" y1="41.0" x2="30.0" y2="23.7"/>
+<line class="bond" x1="75.0" y1="49.6" x2="90.0" y2="41.0"/>
+<line class="bond" x1="75.0" y1="49.6" x2="75.0" y2="67.0"/>
+<line class="bond" x1="30.0" y1="75.6" x2="15.0" y2="67.0"/>
+<circle class="atom b" cx="60.0" cy="41.0" r="3.9"/>
+<circle class="atom b" cx="75.0" cy="67.0" r="3.9"/>
+<circle class="atom b" cx="30.0" cy="41.0" r="3.9"/>
+<circle class="atom a" cx="90.0" cy="23.7" r="3.9"/>
+<circle class="atom b" cx="75.0" cy="15.0" r="3.9"/>
+<circle class="atom b" cx="60.0" cy="92.9" r="3.9"/>
+<circle class="atom a" cx="75.0" cy="49.6" r="3.9"/>
+<circle class="atom b" cx="105.0" cy="67.0" r="3.9"/>
+<circle class="atom a" cx="75.0" cy="101.6" r="3.9"/>
+<circle class="atom b" cx="90.0" cy="92.9" r="3.9"/>
+<circle class="atom b" cx="45.0" cy="15.0" r="3.9"/>
+<circle class="atom a" cx="105.0" cy="49.6" r="3.9"/>
+<circle class="atom a" cx="30.0" cy="75.6" r="3.9"/>
+<circle class="atom b" cx="90.0" cy="41.0" r="3.9"/>
+<circle class="atom a" cx="60.0" cy="75.6" r="3.9"/>
+<circle class="atom b" cx="45.0" cy="67.0" r="3.9"/>
+<circle class="atom b" cx="15.0" cy="67.0" r="3.9"/>
+<circle class="atom a" cx="45.0" cy="101.6" r="3.9"/>
+<circle class="atom b" cx="30.0" cy="92.9" r="3.9"/>
+<circle class="atom a" cx="45.0" cy="49.6" r="3.9"/>
+<circle class="atom a" cx="15.0" cy="49.6" r="3.9"/>
+<circle class="atom a" cx="60.0" cy="23.7" r="3.9"/>
+<circle class="atom a" cx="30.0" cy="23.7" r="3.9"/>
+<circle class="atom a" cx="90.0" cy="75.6" r="3.9"/>
+</svg>
+    <figcaption>Coronene with one of its 20 Kekulé structures (thick bonds), checked by the kernel as a certificate.</figcaption>
+    <div style="height:1.5rem"></div>
+    <svg viewBox="0 0 120 112" role="img" aria-label="Clar's goblet: balanced colours, no Kekulé structure" class="mol">
+<line class="bond" x1="70.0" y1="85.1" x2="80.0" y2="79.3"/>
+<line class="bond" x1="40.0" y1="10.0" x2="50.0" y2="15.8"/>
+<line class="bond" x1="60.0" y1="33.1" x2="60.0" y2="44.6"/>
+<line class="bond" x1="20.0" y1="33.1" x2="30.0" y2="27.3"/>
+<line class="bond" x1="70.0" y1="62.0" x2="70.0" y2="50.4"/>
+<line class="bond" x1="100.0" y1="67.7" x2="90.0" y2="62.0"/>
+<line class="bond" x1="100.0" y1="44.6" x2="110.0" y2="50.4"/>
+<line class="bond" x1="20.0" y1="67.7" x2="10.0" y2="62.0"/>
+<line class="bond" x1="60.0" y1="67.7" x2="70.0" y2="62.0"/>
+<line class="bond" x1="60.0" y1="44.6" x2="70.0" y2="50.4"/>
+<line class="bond" x1="60.0" y1="33.1" x2="50.0" y2="27.3"/>
+<line class="bond" x1="20.0" y1="67.7" x2="30.0" y2="62.0"/>
+<line class="bond" x1="60.0" y1="67.7" x2="50.0" y2="62.0"/>
+<line class="bond" x1="100.0" y1="44.6" x2="90.0" y2="50.4"/>
+<line class="bond" x1="40.0" y1="44.6" x2="50.0" y2="50.4"/>
+<line class="bond" x1="80.0" y1="44.6" x2="90.0" y2="50.4"/>
+<line class="bond" x1="30.0" y1="27.3" x2="30.0" y2="15.8"/>
+<line class="bond" x1="40.0" y1="33.1" x2="50.0" y2="27.3"/>
+<line class="bond" x1="40.0" y1="10.0" x2="30.0" y2="15.8"/>
+<line class="bond" x1="70.0" y1="50.4" x2="80.0" y2="44.6"/>
+<line class="bond" x1="50.0" y1="27.3" x2="50.0" y2="15.8"/>
+<line class="bond" x1="70.0" y1="85.1" x2="60.0" y2="79.3"/>
+<line class="bond" x1="60.0" y1="44.6" x2="50.0" y2="50.4"/>
+<line class="bond" x1="80.0" y1="102.4" x2="90.0" y2="96.6"/>
+<line class="bond" x1="80.0" y1="102.4" x2="70.0" y2="96.6"/>
+<line class="bond" x1="40.0" y1="67.7" x2="30.0" y2="62.0"/>
+<line class="bond" x1="30.0" y1="50.4" x2="20.0" y2="44.6"/>
+<line class="bond" x1="90.0" y1="96.6" x2="90.0" y2="85.1"/>
+<line class="bond" x1="20.0" y1="44.6" x2="20.0" y2="33.1"/>
+<line class="bond" x1="30.0" y1="50.4" x2="30.0" y2="62.0"/>
+<line class="bond" x1="80.0" y1="67.7" x2="90.0" y2="62.0"/>
+<line class="bond" x1="80.0" y1="79.3" x2="80.0" y2="67.7"/>
+<line class="bond" x1="110.0" y1="62.0" x2="110.0" y2="50.4"/>
+<line class="bond" x1="100.0" y1="79.3" x2="90.0" y2="85.1"/>
+<line class="bond" x1="50.0" y1="62.0" x2="50.0" y2="50.4"/>
+<line class="bond" x1="40.0" y1="33.1" x2="30.0" y2="27.3"/>
+<line class="bond" x1="40.0" y1="67.7" x2="50.0" y2="62.0"/>
+<line class="bond" x1="60.0" y1="79.3" x2="60.0" y2="67.7"/>
+<line class="bond" x1="30.0" y1="50.4" x2="40.0" y2="44.6"/>
+<line class="bond" x1="10.0" y1="50.4" x2="10.0" y2="62.0"/>
+<line class="bond" x1="70.0" y1="85.1" x2="70.0" y2="96.6"/>
+<line class="bond" x1="90.0" y1="62.0" x2="90.0" y2="50.4"/>
+<line class="bond" x1="100.0" y1="79.3" x2="100.0" y2="67.7"/>
+<line class="bond" x1="70.0" y1="62.0" x2="80.0" y2="67.7"/>
+<line class="bond" x1="100.0" y1="67.7" x2="110.0" y2="62.0"/>
+<line class="bond" x1="40.0" y1="44.6" x2="40.0" y2="33.1"/>
+<line class="bond" x1="80.0" y1="79.3" x2="90.0" y2="85.1"/>
+<line class="bond" x1="20.0" y1="44.6" x2="10.0" y2="50.4"/>
+<circle class="atom a" cx="20.0" cy="67.7" r="2.6"/>
+<circle class="atom b" cx="10.0" cy="62.0" r="2.6"/>
+<circle class="atom a" cx="60.0" cy="67.7" r="2.6"/>
+<circle class="atom b" cx="100.0" cy="79.3" r="2.6"/>
+<circle class="atom a" cx="40.0" cy="33.1" r="2.6"/>
+<circle class="atom b" cx="30.0" cy="27.3" r="2.6"/>
+<circle class="atom a" cx="30.0" cy="15.8" r="2.6"/>
+<circle class="atom b" cx="100.0" cy="44.6" r="2.6"/>
+<circle class="atom a" cx="60.0" cy="33.1" r="2.6"/>
+<circle class="atom a" cx="80.0" cy="102.4" r="2.6"/>
+<circle class="atom b" cx="40.0" cy="44.6" r="2.6"/>
+<circle class="atom a" cx="40.0" cy="67.7" r="2.6"/>
+<circle class="atom a" cx="70.0" cy="85.1" r="2.6"/>
+<circle class="atom a" cx="90.0" cy="85.1" r="2.6"/>
+<circle class="atom b" cx="60.0" cy="79.3" r="2.6"/>
+<circle class="atom a" cx="110.0" cy="50.4" r="2.6"/>
+<circle class="atom b" cx="80.0" cy="44.6" r="2.6"/>
+<circle class="atom a" cx="20.0" cy="33.1" r="2.6"/>
+<circle class="atom b" cx="90.0" cy="62.0" r="2.6"/>
+<circle class="atom a" cx="90.0" cy="50.4" r="2.6"/>
+<circle class="atom b" cx="60.0" cy="44.6" r="2.6"/>
+<circle class="atom a" cx="30.0" cy="50.4" r="2.6"/>
+<circle class="atom b" cx="20.0" cy="44.6" r="2.6"/>
+<circle class="atom b" cx="110.0" cy="62.0" r="2.6"/>
+<circle class="atom a" cx="50.0" cy="15.8" r="2.6"/>
+<circle class="atom a" cx="70.0" cy="50.4" r="2.6"/>
+<circle class="atom b" cx="30.0" cy="62.0" r="2.6"/>
+<circle class="atom b" cx="40.0" cy="10.0" r="2.6"/>
+<circle class="atom b" cx="70.0" cy="62.0" r="2.6"/>
+<circle class="atom b" cx="50.0" cy="27.3" r="2.6"/>
+<circle class="atom a" cx="50.0" cy="50.4" r="2.6"/>
+<circle class="atom b" cx="90.0" cy="96.6" r="2.6"/>
+<circle class="atom a" cx="80.0" cy="67.7" r="2.6"/>
+<circle class="atom a" cx="100.0" cy="67.7" r="2.6"/>
+<circle class="atom b" cx="70.0" cy="96.6" r="2.6"/>
+<circle class="atom a" cx="10.0" cy="50.4" r="2.6"/>
+<circle class="atom b" cx="80.0" cy="79.3" r="2.6"/>
+<circle class="atom b" cx="50.0" cy="62.0" r="2.6"/>
+</svg>
+    <figcaption>Clar's goblet: 19 A and 19 B atoms, yet no Kekulé structure. The colour test is not enough here; the verified counter settles it.</figcaption>
+  </figure>
+  <div>
+    <h2>Molecule gallery</h2>
+    <p class="note">Each row is a theorem about <code>Nat.card</code> of mathlib perfect matchings, proved with <code>decide</code> in roughly 0.1–2 s of kernel time. Values agree with the literature.</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Molecule</th><th>Formula</th><th class="num">N_A</th><th class="num">N_B</th><th class="num">K</th></tr></thead>
+      <tbody>
+        <tr><td>benzene</td><td>C₆H₆</td><td class="num">3</td><td class="num">3</td><td class="num">2</td></tr>
+        <tr><td>naphthalene</td><td>C₁₀H₈</td><td class="num">5</td><td class="num">5</td><td class="num">3</td></tr>
+        <tr><td>anthracene</td><td>C₁₄H₁₀</td><td class="num">7</td><td class="num">7</td><td class="num">4</td></tr>
+        <tr><td>phenanthrene</td><td>C₁₄H₁₀</td><td class="num">7</td><td class="num">7</td><td class="num">5</td></tr>
+        <tr><td>tetracene</td><td>C₁₈H₁₂</td><td class="num">9</td><td class="num">9</td><td class="num">5</td></tr>
+        <tr><td>pyrene</td><td>C₁₆H₁₀</td><td class="num">8</td><td class="num">8</td><td class="num">6</td></tr>
+        <tr><td>chrysene</td><td>C₁₈H₁₂</td><td class="num">9</td><td class="num">9</td><td class="num">8</td></tr>
+        <tr><td>triphenylene</td><td>C₁₈H₁₂</td><td class="num">9</td><td class="num">9</td><td class="num">9</td></tr>
+        <tr><td>perylene</td><td>C₂₀H₁₂</td><td class="num">10</td><td class="num">10</td><td class="num">9</td></tr>
+        <tr><td>coronene</td><td>C₂₄H₁₂</td><td class="num">12</td><td class="num">12</td><td class="num">20</td></tr>
+        <tr><td>phenalenyl</td><td>C₁₃H₉</td><td class="num">7</td><td class="num">6</td><td class="num">0</td></tr>
+        <tr><td>triangulene</td><td>C₂₂H₁₂</td><td class="num">12</td><td class="num">10</td><td class="num">0</td></tr>
+        <tr><td>Clar's goblet</td><td>C₃₈H₁₈</td><td class="num">19</td><td class="num">19</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:1rem">Model validation: atom count, |N_A − N_B| and K agree with an independent Python screen for all <strong>8,386</strong> benzenoids with h ≤ 9. As negative controls, the kernel rejects K(naphthalene) = 4, K(coronene) = 19 and Mo(G₅) = 6.</p>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Prior art</h2>
+    <ul>
+      <li><strong>mathlib</strong> has the matching layer this library builds on: <code>IsPerfectMatching</code>, Hall, Tutte (<code>SimpleGraph.tutte</code>), alternating cycles, <code>IsBipartiteWith</code> and <code>dist</code>. It has nothing on benzenoids, Kekulé structures, Wiener/Mostar/Hosoya indices or Hubbard models.</li>
+      <li><strong>Physlib</strong> has crystal-symmetry and lattice-model placeholders. "Hubbard" appears in one docstring.</li>
+      <li><strong>Bobbin et al. 2024</strong> (Digital Discovery) covers Langmuir/BET adsorption, kinematics and thermodynamics, with no molecular graphs.</li>
+      <li><strong>Isabelle AFP and Coq</strong> have Hall's theorem, Edmonds' blossom algorithm and Menger/Kőnig. Nothing on chemistry was found.</li>
+      <li><strong>phasetr/lattice-system</strong> (Lean 4) states and proves Lieb's theorem for the repulsive half-filled Hubbard model (Tasaki Thm 10.4). Its import closure includes two modules with explicit <code>axiom</code>s. We did not build it, so its axiom footprint is unverified.</li>
+      <li><strong>karlesmarin/godsil-gutman-lean</strong> covers matching polynomials and Heilmann–Lieb, with no benzenoids.</li>
+    </ul>
+    <p class="note">The search covered sources, code search and archives on 2026-12-01. An absence here means nothing turned up, which falls short of proof.</p>
+  </div>
+  <div>
+    <h2>Upstreaming</h2>
+    <h3 style="margin:.2rem 0 .4rem">mathlib (Combinatorics/SimpleGraph)</h3>
+    <ul>
+      <li>Perfect matchings ≃ partner involutions, plus the vertex-expansion recursion</li>
+      <li><code>imbalance_le_unmatched</code>, restated against <code>IsBipartiteWith</code></li>
+      <li><code>Decidable M.IsPerfectMatching</code></li>
+      <li>Distance and connectivity certificates; edge sums as sums over pairs <span class="mono">u &lt; v</span></li>
+    </ul>
+    <p class="note">Needed before upstreaming: the <code>module</code> header, naming review, the <code>Fintype</code>/<code>Finite</code> conventions, and a SimpleGraph reviewer.</p>
+    <h3 style="margin:1rem 0 .4rem">Physlib or a separate chemistry library</h3>
+    <ul>
+      <li>Honeycomb, <code>Benzenoid</code>, Kekulé counts, acenes, Mostar index</li>
+      <li>A bridge from a benzenoid's hopping matrix to <code>theorem_10_4_lieb_repulsive_half_filling</code>, which would make "triangulene has ground-state spin 1" a corollary</li>
+    </ul>
+    <p class="note">Nothing has been submitted anywhere.</p>
+  </div>
+</section>
+
+<section class="col">
+  <h2>Reproduce</h2>
+  <p>The project lives at <code>~/scratch/chem-conj/lean-chem</code>. Run <code>lake exe cache get &amp;&amp; lake build</code>. A clean build of the library takes about 25 s, plus the time to fetch the prebuilt mathlib cache. The README maps every theorem to its file and line.</p>
+</section>
+
+</div>
