@@ -333,8 +333,13 @@ def overlap(d1, d2):
     return best
 
 
-def nauty_key(m):
-    """Canonical certificate (pynauty) with vertex colours (element, H count, sp3)."""
+def nauty_info(m):
+    """(canonical key, orbit id per atom) from one pynauty graph; cached on the Mol.
+    Vertex colours are (element, H count, sp3), so orbits are exact symmetry classes of the
+    H-annotated skeleton."""
+    c = m.__dict__.get("_nauty")
+    if c is not None:
+        return c
     import hashlib
     import pynauty
     labels = [(m.elem[i], m.nH(i), m.sp3[i]) for i in range(m.n)]
@@ -346,8 +351,33 @@ def nauty_key(m):
     g = pynauty.Graph(m.n, directed=False, adjacency_dict=adj,
                       vertex_coloring=[{i for i in range(m.n) if labels[i] == lab} for lab in order])
     cert = pynauty.certificate(g)
+    gens, _, _, orbits, _ = pynauty.autgrp(g)
     sig = ",".join(f"{e}{h}{int(s)}x{labels.count((e, h, s))}" for e, h, s in order)
-    return sig + ":" + hashlib.sha1(cert).hexdigest()
+    c = (sig + ":" + hashlib.sha1(cert).hexdigest(), list(orbits), [list(x) for x in gens])
+    m.__dict__["_nauty"] = c
+    return c
+
+
+def nauty_key(m):
+    return nauty_info(m)[0]
+
+
+def automorphisms(m, limit=5000):
+    """All atom automorphisms of a finite Mol (group closure of nauty generators), up to `limit`."""
+    _, _, gens = nauty_info(m)
+    ident = tuple(range(m.n))
+    group = {ident}
+    frontier = [ident]
+    while frontier and len(group) < limit:
+        nxt = []
+        for p in frontier:
+            for g in gens:
+                q = tuple(g[i] for i in p)
+                if q not in group:
+                    group.add(q)
+                    nxt.append(q)
+        frontier = nxt
+    return list(group)
 
 
 def _lift_edge(a, b):

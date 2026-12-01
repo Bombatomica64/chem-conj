@@ -1,36 +1,88 @@
-  forward 7agnr-dbba: pass=True target rank 1, selectivity 1.00 (1.0s)
-  forward 9agnr-dbtp: pass=True target rank 1, selectivity 1.00 (0.7s)
-  forward 5agnr-dbp: pass=True target rank 1, selectivity 0.85 (1.3s)
-  forward 5agnr-dbp:alt: pass=True target rank 1, selectivity 0.85 (1.3s)
+  forward 7agnr-dbba: pass=True target rank 1, selectivity 1.00 (0.7s)
+  forward 9agnr-dbtp: pass=True target rank 1, selectivity 1.00 (0.5s)
+  forward 5agnr-dbp: pass=True target rank 1, selectivity 0.85 (0.9s)
+  forward 5agnr-dbp:alt: pass=True target rank 1, selectivity 0.85 (0.9s)
   forward ppp-dbtp-3agnr: pass=True target rank 1, selectivity 1.00 (0.0s)
-  forward 6zgnr-monomer1a: pass=True target rank 1, selectivity 1.00 (2.3s)
-  forward 6zgnr-monomer1b-pentagon: pass=True top product has 4 pentagon(s) per 2 monomer(s); weight of pentagon products 1.00 (10.4s)
-  forward 3-1-chgnr-22dbba: pass=True top product: chiral (3, 1) ribbon (1.6s)
-  forward rhombene4-ovalene: pass=True target rank 1, selectivity 1.00 (0.1s)
-  forward rhombene5-pentacene: pass=True target rank 1, selectivity 1.00 (0.7s)
-  forward triangulene-dimer-direct: pass=True target rank 1, selectivity 1.00 (0.1s)
-  forward triangulene-dimer-phenylene: pass=True target rank 1, selectivity 1.00 (0.1s)
-  forward hbc-from-hpb: pass=True target rank 1, selectivity 1.00 (0.7s)
-  forward extended-clar-goblet-au: pass=None rule set predicts C76H26 with 8 methyl closures, 2 hexagons, 0 pentagons; demethylation is outside the rule set (0.3s)
-[7agnr-dbba] inverse: 37 unique routes in 0.2s  [{'k': 1, 'quotient': 'T1', 'D_sets': 17, 'D_kekule_ok': 4, 'labelings': 5, 'order_ok': 4, 'routes_raw': 3, 'truncated': False}, {'k': 2, 'quotient': 'T2', 'D_sets': 175, 'D_kekule_ok': 70, 'labelings': 142, 'order_ok': 116, 'routes_raw': 107, 'truncated': False}, {'k': 1, 'quotient': 'G2', 'D_sets': 13, 'D_kekule_ok': 4, 'labelings': 17, 'order_ok': 12, 'routes_raw': 7, 'truncated': False}, {'k': 2, 'quotient': 'G4', 'D_sets': 167, 'D_kekule_ok': 70, 'labelings': 202, 'order_ok': 164, 'routes_raw': 122, 'truncated': False}]
-[7agnr-dbba] forward scoring: 37/37 routes simulated in 14.4s
+  forward 6zgnr-monomer1a: pass=True target rank 1, selectivity 1.00 (1.6s)
+  forward 6zgnr-monomer1b-pentagon: pass=True top product has 4 pentagon(s) per 2 monomer(s); weight of pentagon products 1.00 (7.1s)
+  forward 3-1-chgnr-22dbba: pass=True top product: chiral (3, 1) ribbon (0.8s)
+  forward rhombene4-ovalene: pass=True target rank 1, selectivity 1.00 (0.0s)
+  forward rhombene5-pentacene: pass=True target rank 1, selectivity 1.00 (0.5s)
+  forward triangulene-dimer-direct: pass=True target rank 1, selectivity 1.00 (0.0s)
+  forward triangulene-dimer-phenylene: pass=True target rank 1, selectivity 1.00 (0.0s)
+  forward hbc-from-hpb: pass=True target rank 1, selectivity 1.00 (0.5s)
+  forward extended-clar-goblet-au: pass=None rule set predicts C76H26 with 8 methyl closures, 2 hexagons, 0 pentagons; demethylation is outside the rule set (0.2s)
+[7agnr-dbba] inverse: 37 unique routes in 0.1s  [{'k': 1, 'quotient': 'T1', 'D_sets': 17, 'D_kekule_ok': 4, 'labelings': 5, 'order_ok': 4, 'routes_raw': 3, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 2, 'quotient': 'T2', 'D_sets': 175, 'D_kekule_ok': 70, 'labelings': 142, 'order_ok': 116, 'routes_raw': 107, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 1, 'quotient': 'G2', 'D_sets': 13, 'D_kekule_ok': 4, 'labelings': 17, 'order_ok': 12, 'routes_raw': 7, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 2, 'quotient': 'G4', 'D_sets': 167, 'D_kekule_ok': 70, 'labelings': 202, 'order_ok': 164, 'routes_raw': 122, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}]
+[7agnr-dbba] forward scoring: 37/37 routes simulated in 11.9s
   -> 7agnr-dbba: literature precursor rank 1 of 37
-[9agnr-dbtp] inverse: 2256 unique routes in 14.0s  [{'k': 1, 'quotient': 'T1', 'D_sets': 57, 'D_kekule_ok': 7, 'labelings': 49, 'order_ok': 44, 'routes_raw': 24, 'truncated': False}, {'k': 2, 'quotient': 'T2', 'D_sets': 1651, 'D_kekule_ok': 365, 'labelings': 11028, 'order_ok': 9402, 'routes_raw': 13788, 'truncated': False}, {'k': 1, 'quotient': 'G2', 'D_sets': 43, 'D_kekule_ok': 9, 'labelings': 89, 'order_ok': 66, 'routes_raw': 50, 'truncated': False}, {'k': 2, 'quotient': 'G4', 'D_sets': 1585, 'D_kekule_ok': 391, 'labelings': 12086, 'order_ok': 9832, 'routes_raw': 10428, 'truncated': False}]
-[9agnr-dbtp] forward scoring: 70/2256 routes simulated in 311.6s
+[9agnr-dbtp] inverse: 2256 unique routes in 3.9s  [{'k': 1, 'quotient': 'T1', 'D_sets': 57, 'D_kekule_ok': 7, 'labelings': 49, 'order_ok': 44, 'routes_raw': 24, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 2, 'quotient': 'T2', 'D_sets': 1651, 'D_kekule_ok': 365, 'labelings': 11028, 'order_ok': 9402, 'routes_raw': 13788, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 1, 'quotient': 'G2', 'D_sets': 43, 'D_kekule_ok': 9, 'labelings': 89, 'order_ok': 66, 'routes_raw': 50, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 2, 'quotient': 'G4', 'D_sets': 1585, 'D_kekule_ok': 391, 'labelings': 12086, 'order_ok': 9832, 'routes_raw': 10428, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}]
+[9agnr-dbtp] forward scoring: 70/2256 routes simulated in 232.1s
   -> 9agnr-dbtp: literature precursor rank 1 of 2256
-[5agnr-dbp] inverse: 52 unique routes in 0.5s  [{'k': 1, 'quotient': 'T1', 'D_sets': 5, 'D_kekule_ok': 2, 'labelings': 3, 'order_ok': 2, 'routes_raw': 2, 'truncated': False}, {'k': 2, 'quotient': 'T2', 'D_sets': 19, 'D_kekule_ok': 10, 'labelings': 14, 'order_ok': 8, 'routes_raw': 16, 'truncated': False}, {'k': 3, 'quotient': 'T3', 'D_sets': 80, 'D_kekule_ok': 50, 'labelings': 53, 'order_ok': 26, 'routes_raw': 98, 'truncated': False}, {'k': 4, 'quotient': 'T4', 'D_sets': 343, 'D_kekule_ok': 230, 'labelings': 188, 'order_ok': 80, 'routes_raw': 544, 'truncated': False}, {'k': 1, 'quotient': 'G2', 'D_sets': 5, 'D_kekule_ok': 2, 'labelings': 3, 'order_ok': 2, 'routes_raw': 2, 'truncated': False}, {'k': 2, 'quotient': 'G4', 'D_sets': 19, 'D_kekule_ok': 10, 'labelings': 14, 'order_ok': 8, 'routes_raw': 12, 'truncated': False}, {'k': 3, 'quotient': 'G6', 'D_sets': 80, 'D_kekule_ok': 50, 'labelings': 53, 'order_ok': 26, 'routes_raw': 54, 'truncated': False}, {'k': 4, 'quotient': 'G8', 'D_sets': 343, 'D_kekule_ok': 230, 'labelings': 188, 'order_ok': 80, 'routes_raw': 216, 'truncated': False}]
-[5agnr-dbp] forward scoring: 52/52 routes simulated in 63.0s
+[5agnr-dbp] inverse: 52 unique routes in 0.3s  [{'k': 1, 'quotient': 'T1', 'D_sets': 5, 'D_kekule_ok': 2, 'labelings': 3, 'order_ok': 2, 'routes_raw': 2, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 2, 'quotient': 'T2', 'D_sets': 19, 'D_kekule_ok': 10, 'labelings': 14, 'order_ok': 8, 'routes_raw': 16, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 3, 'quotient': 'T3', 'D_sets': 80, 'D_kekule_ok': 50, 'labelings': 53, 'order_ok': 26, 'routes_raw': 98, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 4, 'quotient': 'T4', 'D_sets': 343, 'D_kekule_ok': 230, 'labelings': 188, 'order_ok': 80, 'routes_raw': 544, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 1, 'quotient': 'G2', 'D_sets': 5, 'D_kekule_ok': 2, 'labelings': 3, 'order_ok': 2, 'routes_raw': 2, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 2, 'quotient': 'G4', 'D_sets': 19, 'D_kekule_ok': 10, 'labelings': 14, 'order_ok': 8, 'routes_raw': 12, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 3, 'quotient': 'G6', 'D_sets': 80, 'D_kekule_ok': 50, 'labelings': 53, 'order_ok': 26, 'routes_raw': 54, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 4, 'quotient': 'G8', 'D_sets': 343, 'D_kekule_ok': 230, 'labelings': 188, 'order_ok': 80, 'routes_raw': 216, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}]
+[5agnr-dbp] forward scoring: 52/52 routes simulated in 63.8s
   -> 5agnr-dbp: literature precursor rank 1 of 52
-[ppp-dbtp-3agnr] inverse: 3 unique routes in 0.0s  [{'k': 1, 'quotient': 'T1', 'D_sets': 1, 'D_kekule_ok': 1, 'labelings': 2, 'order_ok': 1, 'routes_raw': 1, 'truncated': False}, {'k': 2, 'quotient': 'T2', 'D_sets': 1, 'D_kekule_ok': 1, 'labelings': 3, 'order_ok': 1, 'routes_raw': 3, 'truncated': False}, {'k': 3, 'quotient': 'T3', 'D_sets': 1, 'D_kekule_ok': 1, 'labelings': 4, 'order_ok': 1, 'routes_raw': 7, 'truncated': False}]
+[ppp-dbtp-3agnr] inverse: 3 unique routes in 0.0s  [{'k': 1, 'quotient': 'T1', 'D_sets': 1, 'D_kekule_ok': 1, 'labelings': 2, 'order_ok': 1, 'routes_raw': 1, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 2, 'quotient': 'T2', 'D_sets': 1, 'D_kekule_ok': 1, 'labelings': 3, 'order_ok': 1, 'routes_raw': 3, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 3, 'quotient': 'T3', 'D_sets': 1, 'D_kekule_ok': 1, 'labelings': 4, 'order_ok': 1, 'routes_raw': 7, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}]
 [ppp-dbtp-3agnr] forward scoring: 3/3 routes simulated in 0.0s
   -> ppp-dbtp-3agnr: literature precursor rank 1 of 3
-[6zgnr-monomer1a] inverse: 1964 unique routes in 13.1s  [{'k': 2, 'quotient': 'T2', 'D_sets': 271, 'D_kekule_ok': 32, 'labelings': 1024, 'order_ok': 896, 'routes_raw': 512, 'truncated': False}, {'k': 3, 'quotient': 'T3', 'D_sets': 2819, 'D_kekule_ok': 300, 'labelings': 27384, 'order_ok': 24720, 'routes_raw': 14808, 'truncated': False}, {'k': 1, 'quotient': 'G2', 'skipped': 'cell too small for ring perception'}, {'k': 2, 'quotient': 'G4', 'D_sets': 207, 'D_kekule_ok': 12, 'labelings': 528, 'order_ok': 432, 'routes_raw': 288, 'truncated': False}, {'k': 3, 'quotient': 'G6', 'D_sets': 3085, 'D_kekule_ok': 210, 'labelings': 23784, 'order_ok': 19872, 'routes_raw': 11256, 'truncated': False}]
-[6zgnr-monomer1a] forward scoring: 35/1964 routes simulated in 77.6s
+[6zgnr-monomer1a] inverse: 1964 unique routes in 4.9s  [{'k': 2, 'quotient': 'T2', 'D_sets': 271, 'D_kekule_ok': 32, 'labelings': 1024, 'order_ok': 896, 'routes_raw': 512, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 3, 'quotient': 'T3', 'D_sets': 2819, 'D_kekule_ok': 300, 'labelings': 27384, 'order_ok': 24720, 'routes_raw': 14808, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 1, 'quotient': 'G2', 'skipped': 'cell too small for ring perception'}, {'k': 2, 'quotient': 'G4', 'D_sets': 207, 'D_kekule_ok': 12, 'labelings': 528, 'order_ok': 432, 'routes_raw': 288, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}, {'k': 3, 'quotient': 'G6', 'D_sets': 3085, 'D_kekule_ok': 210, 'labelings': 23784, 'order_ok': 19872, 'routes_raw': 11256, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}]
+[6zgnr-monomer1a] forward scoring: 35/1964 routes simulated in 79.8s
   -> 6zgnr-monomer1a: literature precursor rank 1 of 1964
-[chevron-tptp] inverse: 10755 unique routes in 18.4s  [{'k': 1, 'quotient': 'T1', 'D_sets': 1862, 'D_kekule_ok': 365, 'labelings': 20397, 'order_ok': 14812, 'routes_raw': 21827, 'truncated': False}]
-[chevron-tptp] forward scoring: 9/10755 routes simulated in 412.5s
+[chevron-tptp] inverse: 10755 unique routes in 3.1s  [{'k': 1, 'quotient': 'T1', 'D_sets': 1862, 'D_kekule_ok': 365, 'labelings': 20397, 'order_ok': 14812, 'routes_raw': 21827, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}]
+[chevron-tptp] forward scoring: 8/10755 routes simulated in 307.8s
   -> chevron-tptp: literature precursor rank 1 of 10755
-[rhombene4-ovalene] inverse: 3834 unique routes in 11.6s  [{'k': 1, 'quotient': 'finite', 'D_sets': 3178, 'D_kekule_ok': 1176, 'labelings': 5360, 'order_ok': 5360, 'routes_raw': 15024, 'truncated': False}]
-[rhombene4-ovalene] forward scoring: 88/3834 routes simulated in 3.7s
+[rhombene4-ovalene] inverse: 3834 unique routes in 1.6s  [{'k': 1, 'quotient': 'finite', 'D_sets': 895, 'D_kekule_ok': 362, 'labelings': 1900, 'order_ok': 1900, 'routes_raw': 5956, 'truncated': False, 'symmetry_ops': 4, 'hetero_ullmann_skipped': 0}]
+[rhombene4-ovalene] forward scoring: 88/3834 routes simulated in 2.4s
   -> rhombene4-ovalene: literature precursor rank 1 of 3834
-[rhombene5-pentacene] inverse: 169405 unique routes in 511.4s  [{'k': 1, 'quotient': 'finite', 'D_sets': 378259, 'D_kekule_ok': 7546, 'labelings': 99859, 'order_ok': 99859, 'routes_raw': 204065, 'truncated': True}]
+[rhombene5-pentacene] inverse: 806304 unique routes in 631.7s  [{'k': 1, 'quotient': 'finite', 'D_sets': 96014, 'D_kekule_ok': 28381, 'labelings': 891446, 'order_ok': 891446, 'routes_raw': 909118, 'truncated': False, 'symmetry_ops': 4, 'hetero_ullmann_skipped': 17672}]
+[rhombene5-pentacene] forward scoring: 34/806304 routes simulated in 19.6s
+  -> rhombene5-pentacene: literature precursor rank 1 of 806304
+[triangulene-dimer-direct] inverse: 182 unique routes in 0.1s  [{'k': 1, 'quotient': 'finite', 'D_sets': 36, 'D_kekule_ok': 10, 'labelings': 48, 'order_ok': 48, 'routes_raw': 336, 'truncated': False, 'symmetry_ops': 8, 'hetero_ullmann_skipped': 0}]
+[triangulene-dimer-direct] forward scoring: 26/182 routes simulated in 0.4s
+  -> triangulene-dimer-direct: literature precursor rank 1 of 182
+[triangulene-dimer-phenylene] inverse: 280 unique routes in 0.1s  [{'k': 1, 'quotient': 'finite', 'D_sets': 36, 'D_kekule_ok': 10, 'labelings': 48, 'order_ok': 48, 'routes_raw': 528, 'truncated': False, 'symmetry_ops': 16, 'hetero_ullmann_skipped': 0}]
+[triangulene-dimer-phenylene] forward scoring: 25/280 routes simulated in 0.4s
+  -> triangulene-dimer-phenylene: literature precursor rank 1 of 280
+[hbc-from-hpb] inverse: 1229 unique routes in 1.1s  [{'k': 1, 'quotient': 'finite', 'D_sets': 77, 'D_kekule_ok': 41, 'labelings': 771, 'order_ok': 771, 'routes_raw': 9302, 'truncated': False, 'symmetry_ops': 12, 'hetero_ullmann_skipped': 0}]
+[hbc-from-hpb] forward scoring: 45/1229 routes simulated in 3.0s
+  -> hbc-from-hpb: literature precursor rank 1 of 1229
+done in 1407.6s
+[goblet] inverse: 178 unique routes in 0.1s  [{'k': 1, 'quotient': 'finite', 'D_sets': 57, 'D_kekule_ok': 26, 'labelings': 88, 'order_ok': 88, 'routes_raw': 288, 'truncated': False, 'symmetry_ops': 4, 'hetero_ullmann_skipped': 0}]
+[goblet] forward scoring: 20/178 routes simulated in 0.2s
+  -> goblet: 178 routes; best fwd_sel 1.0 monomers ['Cc1c(C)c(-c2c3ccccc3cc3ccccc23)c(C)c(C)c1-c1c2ccccc2cc2ccccc12']
+[c-stretch] inverse: 473 unique routes in 0.2s  [{'k': 1, 'quotient': 'finite', 'D_sets': 138, 'D_kekule_ok': 54, 'labelings': 168, 'order_ok': 168, 'routes_raw': 600, 'truncated': False, 'symmetry_ops': 2, 'hetero_ullmann_skipped': 0}]
+[c-stretch] forward scoring: 18/473 routes simulated in 0.3s
+  -> c-stretch: 473 routes; best fwd_sel 1.0 monomers ['Cc1cccc2cc3cccc(C)c3c(-c3ccc4cc(-c5c6c(C)cccc6cc6cccc(C)c56)ccc4c3)c12']
+[c-benzoA] inverse: 836 unique routes in 0.2s  [{'k': 1, 'quotient': 'finite', 'D_sets': 292, 'D_kekule_ok': 120, 'labelings': 256, 'order_ok': 256, 'routes_raw': 876, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}]
+[c-benzoA] forward scoring: 22/836 routes simulated in 0.4s
+  -> c-benzoA: 836 routes; best fwd_sel 1.0 monomers ['Cc1c(C)c(-c2c3ccccc3cc3cc4ccccc4cc23)c(C)c(C)c1-c1c2ccccc2cc2ccccc12']
+[c-benzoC] inverse: 836 unique routes in 0.2s  [{'k': 1, 'quotient': 'finite', 'D_sets': 292, 'D_kekule_ok': 120, 'labelings': 256, 'order_ok': 256, 'routes_raw': 876, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}]
+[c-benzoC] forward scoring: 22/836 routes simulated in 0.4s
+  -> c-benzoC: 836 routes; best fwd_sel 1.0 monomers ['Cc1cc(-c2c3c(C)cccc3cc3cccc(C)c23)cc(C)c1-c1c2ccccc2cc2c1ccc1ccccc12']
+[c-B] inverse: 392 unique routes in 0.1s  [{'k': 1, 'quotient': 'finite', 'D_sets': 251, 'D_kekule_ok': 93, 'labelings': 68, 'order_ok': 68, 'routes_raw': 392, 'truncated': False, 'symmetry_ops': 1, 'hetero_ullmann_skipped': 0}]
+[c-B] forward scoring: 68/392 routes simulated in 1.9s
+  -> c-B: 392 routes; best fwd_sel 0.9997269113536087 monomers ['Cc1cc(C)c(-c2cccc3cc(-c4c5c(C)cccc5cc5cccc(C)c45)ccc23)cc1-c1cccc2ccccc12']
+[k-stair] inverse: 10 unique routes in 0.1s  [{'k': 1, 'quotient': 'finite', 'D_sets': 143, 'D_kekule_ok': 77, 'labelings': 5, 'order_ok': 5, 'routes_raw': 17, 'truncated': False, 'symmetry_ops': 2, 'hetero_ullmann_skipped': 0}]
+[k-stair] forward scoring: 10/10 routes simulated in 0.1s
+  -> k-stair: 10 routes; best fwd_sel 0.9999991663229935 monomers ['Cc1c(-c2cccc3ccccc23)ccc2c1ccc1c2ccc2c3ccc4c(C)c(-c5cccc6ccccc56)ccc4c3ccc12']
+[k-18] inverse: 340 unique routes in 0.1s  [{'k': 1, 'quotient': 'finite', 'D_sets': 143, 'D_kekule_ok': 58, 'labelings': 49, 'order_ok': 49, 'routes_raw': 601, 'truncated': False, 'symmetry_ops': 2, 'hetero_ullmann_skipped': 0}]
+[k-18] forward scoring: 174/340 routes simulated in 3.1s
+  -> k-18: 340 routes; best fwd_sel 0.9996257169594869 monomers ['Cc1cc2c(cc1-c1cccc3ccccc13)c1cccc3c4cc(C)c(-c5cccc6ccccc56)cc4c4cccc2c4c31']
+[t-C3a] inverse: 20 unique routes in 0.0s  [{'k': 1, 'quotient': 'finite', 'D_sets': 108, 'D_kekule_ok': 42, 'labelings': 12, 'order_ok': 12, 'routes_raw': 20, 'truncated': False, 'symmetry_ops': 3, 'hetero_ullmann_skipped': 0}]
+[t-C3a] forward scoring: 20/20 routes simulated in 0.1s
+  -> t-C3a: 20 routes; best fwd_sel 1.0 monomers ['Cc1cccc2cccc(-c3cc4ccc5ccccc5c4c4c(C)c5ccc6cccc7ccc(c34)c5c67)c12']
+[t-C3b] inverse: 16 unique routes in 0.0s  [{'k': 1, 'quotient': 'finite', 'D_sets': 72, 'D_kekule_ok': 27, 'labelings': 4, 'order_ok': 4, 'routes_raw': 16, 'truncated': False, 'symmetry_ops': 3, 'hetero_ullmann_skipped': 0}]
+[t-C3b] forward scoring: 16/16 routes simulated in 3.2s
+  -> t-C3b: 16 routes; best fwd_sel 0.9609536929789568 monomers ['Cc1c(-c2cccc3ccccc23)cc2c3cc4cccc5cccc(c3cc3c(C)c(-c6cccc7ccccc67)cc1c32)c54']
+[t-C3c] inverse: 32 unique routes in 0.0s  [{'k': 1, 'quotient': 'finite', 'D_sets': 117, 'D_kekule_ok': 57, 'labelings': 12, 'order_ok': 12, 'routes_raw': 32, 'truncated': False, 'symmetry_ops': 3, 'hetero_ullmann_skipped': 0}]
+[t-C3c] forward scoring: 16/32 routes simulated in 0.2s
+  -> t-C3c: 32 routes; best fwd_sel 0.9999999999999718 monomers ['Cc1c(-c2c3ccc4c5ccccc5ccc4c3cc3cc4c(ccc5ccccc54)c(C)c23)ccc2c1ccc1ccccc12']
+[t-C2a] inverse: 14 unique routes in 0.0s  [{'k': 1, 'quotient': 'finite', 'D_sets': 161, 'D_kekule_ok': 63, 'labelings': 8, 'order_ok': 8, 'routes_raw': 16, 'truncated': False, 'symmetry_ops': 2, 'hetero_ullmann_skipped': 0}]
+[t-C2a] forward scoring: 14/14 routes simulated in 0.1s
+  -> t-C2a: 14 routes; best fwd_sel 1.0 monomers ['Cc1c2ccc3cccc4ccc(c5cc6c(c(C)c7ccc8cccc9ccc6c7c89)c(-c6ccccc6)c15)c2c34']
+[t-C2b] inverse: 219 unique routes in 0.1s  [{'k': 1, 'quotient': 'finite', 'D_sets': 163, 'D_kekule_ok': 60, 'labelings': 104, 'order_ok': 104, 'routes_raw': 268, 'truncated': False, 'symmetry_ops': 2, 'hetero_ullmann_skipped': 0}]
+[t-C2b] forward scoring: 87/219 routes simulated in 1.5s
+  -> t-C2b: 219 routes; best fwd_sel 1.0 monomers ['Cc1cc2c3cccc4cccc(c5cc(C)c6c7c8ccccc8cc8cc9ccccc9c(c1c6c25)c87)c43']
+wrote /home/lorenzo/scratch/chem-conj/onsurface-retro/out/candidates.json in 18s
+wrote /home/lorenzo/scratch/chem-conj/onsurface-retro/out/page 1574 KB data
+Validation table: out/validation.md   Candidates: out/candidates.json   Page: out/page/
+EXIT 0

@@ -56,8 +56,7 @@ INVERSE_CASES = [
     ("6zgnr-monomer1a", 2, 3, "methyl ring closure inside a polymer"),
     ("chevron-tptp", 1, 1, "target = forward product of the published monomer (not independent)"),
     ("rhombene4-ovalene", 1, 1, "methyl-only route"),
-    ("rhombene5-pentacene", 1, 1, "methyl + cyclodehydrogenation; C70: search hits the route cap"),
-    ("rhombene5-pentacene:noU", 1, 1, "restricted membership check: Ullmann disabled (the paper's route has none); not a blind test"),
+    ("rhombene5-pentacene", 1, 1, "methyl + cyclodehydrogenation; C70, complete search over 806k routes"),
     ("triangulene-dimer-direct", 1, 1, "methyl route to a non-Kekule product"),
     ("triangulene-dimer-phenylene", 1, 1, "methyl route to a non-Kekule product"),
     ("hbc-from-hpb", 1, 1, "no positive Au(111) report: solution Scholl benchmark only"),
@@ -109,8 +108,9 @@ def competition_rank(ranked, route):
 
 def run_inverse(lit, ids=None, pubchem="online", log=print):
     rows = []
-    fwd_cache = {}
+    import gc
     for id_, kmin, kmax, note in INVERSE_CASES:
+        fwd_cache = {}  # per target: nothing is shared across targets, and it holds product graphs
         base = id_.split(":")[0]
         if ids and base not in ids:
             continue
@@ -142,8 +142,11 @@ def run_inverse(lit, ids=None, pubchem="online", log=print):
             "budget_hit": any(r.extra.get("budget_hit") for r in ranked[:1]),
             "n_simulated": sum(1 for r in ranked if r.extra.get("score_exact")),
         })
+        n_ranked = len(ranked)
+        del ranked
+        gc.collect()
         best = min((h["rank"] for h in hits if h["found"]), default=None)
-        log(f"  -> {id_}: literature precursor rank {best} of {len(ranked)}")
+        log(f"  -> {id_}: literature precursor rank {best} of {n_ranked}")
     return rows
 
 

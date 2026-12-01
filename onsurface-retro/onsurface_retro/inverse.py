@@ -47,12 +47,25 @@ class Route:
 
 class InverseSearch:
     def __init__(self, T: Mol, max_cdh=12, max_methyl=6, max_ullmann=2, max_D=12,
-                 allow_ullmann=True, require_ullmann=False, max_routes=200000, time_budget_s=None):
+                 allow_ullmann=True, require_ullmann=False, max_routes=200000, time_budget_s=None,
+                 symmetry_reduce=True, ullmann_equal_halves=False):
         self.T = T
         self.max_cdh, self.max_methyl, self.max_ullmann, self.max_D = max_cdh, max_methyl, max_ullmann, max_D
         self.allow_ullmann = allow_ullmann
         self.require_ullmann = require_ullmann or T.periodic
         self.max_routes = max_routes
+        self.ullmann_equal_halves = ullmann_equal_halves
+        # target symmetry acting on rings: enumerate broken-ring sets only up to it (finite targets)
+        self.ring_perms = []
+        if symmetry_reduce and not T.periodic:
+            from .graph import automorphisms
+            ring_index = {ra: i for i, ra in enumerate(frozenset(a for a, _ in r["atoms"]) for r in T.small_rings)}
+            for p in automorphisms(T):
+                if p == tuple(range(T.n)):
+                    continue
+                perm = [ring_index.get(frozenset(p[a] for a, _ in r["atoms"])) for r in T.small_rings]
+                if None not in perm:
+                    self.ring_perms.append(perm)
         self.time_budget_s = time_budget_s
         self.rings = T.small_rings
         self.R = len(self.rings)
@@ -85,9 +98,19 @@ class InverseSearch:
         out = []
         D = []
 
+        perms = self.ring_perms
+
+        def canonical(Dt):
+            for p in perms:
+                if tuple(sorted(p[r] for r in Dt)) < Dt:
+                    return False
+            return True
+
         def rec(k):
             if k == len(killable):
-                out.append(frozenset(D))
+                Dt = tuple(sorted(D))
+                if not perms or canonical(Dt):
+                    out.append(frozenset(D))
                 return
             # keep ring
             rec(k + 1)
@@ -134,23 +157,28 @@ class InverseSearch:
         return True
 
     # ---------------------------------------------------------------- main loop
-    def run(self):
-        T = self.T
+    def iter_raw(self):
+        """Stream raw labelings without storing them (memory stays flat for huge targets).
+        Honours max_routes and time_budget_s by setting self.truncated."""
+        import time
         Ds = self._enum_D()
         self.stats["D_sets"] = len(Ds)
-        raw = []
-        import time
         t0 = time.time()
+        n = 0
         for D in Ds:
-            if len(raw) >= self.max_routes or (self.time_budget_s and time.time() - t0 > self.time_budget_s):
+            if n >= self.max_routes or (self.time_budget_s and time.time() - t0 > self.time_budget_s):
                 self.truncated = True
                 break
             if not self._fragments_ok(D):
                 continue
             self.stats["D_kekule_ok"] += 1
-            raw.extend(self._labelings(D))
-        self.stats["routes_raw"] = len(raw)
-        return raw
+            for rr in self._labelings(D):
+                n += 1
+                yield rr
+        self.stats["routes_raw"] = n
+
+    def run(self):
+        return list(self.iter_raw())
 
     def _labelings(self, D):
         T = self.T
@@ -160,7 +188,7 @@ class InverseSearch:
             for a in self.ring_atoms[i]:
                 covered[a] = True
         methyls = [a for a in range(T.n) if not covered[a]]
-        if len(methyls) > self.max_methyl:
+        if self.max_methyl is not None and len(methyls) > self.max_methyl:
             return []
         for a in methyls:
             if not self.methyl_ok[a]:
@@ -190,7 +218,7 @@ class InverseSearch:
                     continue
                 self.stats["order_ok"] += 1
                 for U in self._ullmann_sets(formed, aryl_free, set(S)):
-                    out.append(RawRoute(D, tuple(sorted(S)), me_formed, U, tuple(methyls)))
+                    out.append(RawRoute(tuple(Dl), tuple(sorted(S)), me_formed, U, tuple(methyls)))
         return out
 
     def _hitting_sets(self, Dl, cand, hit0, me_formed):
@@ -286,6 +314,16 @@ class InverseSearch:
                 if {a, b} == {u, v}:
                     bridges.add(i)
         bridges = sorted(bridges)
+        if self.ullmann_equal_halves:
+            # large targets: keep cuts into two equal-sized halves (homo-coupling candidates only)
+            keep = []
+            for i in bridges:
+                m2 = list(mask)
+                m2[i] = False
+                comp, k = T.components(m2)
+                if k == 2 and comp.count(0) * 2 == T.n:
+                    keep.append(i)
+            bridges = keep
         if not self.require_ullmann:
             out.append(())
         for k in range(1, self.max_ullmann + 1):

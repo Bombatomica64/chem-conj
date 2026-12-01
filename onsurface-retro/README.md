@@ -44,10 +44,24 @@ labelled kept, C (cyclodehydrogenation), M (methyl) or U (Ullmann). Constraints:
 - the precursor is connected;
 - for ribbons, one Ullmann link per monomer joins finite monomers into a chain that winds once around the period.
 
-Monomers related by a glide, rotation or inversion (e.g. o-terphenyl in 9-AGNR) are found through
-supercells that hold several identical monomers. Search: backtracking over broken-ring sets with
-coverage pruning, include/exclude enumeration of bond labels with connectivity pruning, and bitmask
-ring-completion checks.
+Monomers related by a glide, rotation or inversion are found through supercells that hold several
+identical monomers, and through glide quotients (mirror plus shift). o-Terphenyl in 9-AGNR and the
+U-shaped 6-ZGNR monomer need these.
+
+Search:
+- backtracking over broken-ring sets with coverage pruning, enumerated only up to the target's
+  symmetry (nauty automorphisms acting on rings);
+- include/exclude enumeration of bond labels with connectivity pruning;
+- bitmask ring-completion checks.
+
+Routes stream into a deduplicating store keyed by nauty certificates of the monomers. Cheap terms
+come from nauty orbits, and Mol objects are rebuilt only for finalists. [5]-Rhombene (C70, 25 rings):
+909k labelings, 806k unique routes, 10 min and 1.4 GB on one core.
+
+Limits: no cap on methyl count (the [5]-rhombene precursor has 8), at most 12 broken rings per cell,
+2M routes, and 30 min of inverse search per target; hitting a limit is reported as truncation. Targets
+over 50 atoms keep only Ullmann cuts that give two identical halves (homo-dimers). A hetero cut scores
+at most ln 0.5 on Ullmann selectivity, and the number skipped is reported.
 
 **Forward simulation** (`forward.py`). Closures are found by DFS over lifted (atom, cell) paths. A
 closure counts only if the new ring is face-compatible: it has no chord and shares at most one bond

@@ -1,0 +1,359 @@
+<title>Au(111) Precursor Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a lab notebook page. A summary band, then two validation tables, a route explorer
+   (target list on the left, the selected route on the right), candidates and caveats. Gold is the substrate. */
+:root {
+  --bg: #f3f4f2;
+  --panel: #ffffff;
+  --ink: #1c2023;
+  --muted: #5d6468;
+  --rule: #d9dcd8;
+  --au: #9a6a08;
+  --au-soft: #f3e6c4;
+  --ok: #2d7a4c;
+  --bad: #b23b2a;
+  --warn: #9a6200;
+  --mol: #2a2f33;
+  --hal: #8a3b8f;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131517; --panel: #1b1e21; --ink: #e3e5e3; --muted: #9aa1a4; --rule: #2e3337;
+    --au: #e2b453; --au-soft: #3a2f16; --ok: #6cc58f; --bad: #ef7d6b; --warn: #e2ad52;
+    --mol: #d6dadb; --hal: #d18fd5; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131517; --panel: #1b1e21; --ink: #e3e5e3; --muted: #9aa1a4; --rule: #2e3337;
+  --au: #e2b453; --au-soft: #3a2f16; --ok: #6cc58f; --bad: #ef7d6b; --warn: #e2ad52;
+  --mol: #d6dadb; --hal: #d18fd5; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 2.75rem; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--au); }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+.eyebrow { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--au); }
+.muted { color: var(--muted); }
+header.top { padding-top: 2.5rem; display: grid; gap: 1rem; }
+.lede { font-size: 1.05rem; color: var(--muted); }
+.rules { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { font: 500 0.78rem/1 var(--font-mono); padding: 0.4rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); }
+.chip b { color: var(--au); font-weight: 500; }
+.tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.tally > div { background: var(--panel); padding: 1rem 1.1rem; display: grid; gap: 0.25rem; }
+.tally .n { font: 600 1.7rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tally .l { font-size: 0.85rem; color: var(--muted); }
+section { display: grid; gap: 1rem; }
+.sec-head { display: grid; gap: 0.4rem; }
+.tablebox { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 0.72rem/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+.pill { display: inline-block; font: 500 0.75rem/1 var(--font-mono); padding: 0.28rem 0.5rem; border-radius: 4px; white-space: nowrap; }
+.pill.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.pill.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.pill.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.pill.na { color: var(--muted); background: color-mix(in srgb, var(--muted) 12%, transparent); }
+.mol { width: 100%; height: auto; max-width: 100%; color: var(--mol); display: block; }
+.mol .lab { fill: var(--ink); font-family: var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.mol .lab.hal { fill: var(--hal); font-weight: 500; }
+.mol .lab.me { fill: var(--au); }
+.mol .rad { fill: var(--au); }
+.thumb { width: 150px; }
+.thumb .mol { max-height: 110px; }
+.explorer { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.tlist { display: grid; gap: 0.15rem; max-height: 75vh; overflow-y: auto; border: 1px solid var(--rule); background: var(--panel); padding: 0.4rem; }
+.tlist .grp { font: 500 0.7rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0.7rem 0.5rem 0.35rem; }
+.tlist button { all: unset; cursor: pointer; display: grid; gap: 0.1rem; padding: 0.45rem 0.55rem; border-radius: 4px; }
+.tlist button:hover { background: var(--bg); }
+.tlist button:focus-visible { outline: 2px solid var(--au); outline-offset: 1px; }
+.tlist button[aria-current="true"] { background: var(--au-soft); }
+.tlist .t1 { font-weight: 500; font-size: 0.9rem; }
+.tlist .t2 { font: 0.75rem var(--font-mono); color: var(--muted); }
+.detail { display: grid; gap: 1.25rem; min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--rule); padding: 1rem; display: grid; gap: 0.9rem; min-width: 0; }
+.target-row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; font-size: 0.88rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+.rtabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rtabs button { font: 500 0.8rem/1 var(--font-mono); padding: 0.5rem 0.7rem; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 4px; cursor: pointer; }
+.rtabs button[aria-pressed="true"] { border-color: var(--au); background: var(--au-soft); }
+.rtabs button:focus-visible { outline: 2px solid var(--au); }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: center; }
+.arrow { font: 500 0.75rem/1.3 var(--font-mono); color: var(--au); text-align: center; }
+.arrow span { display: block; font-size: 1.4rem; }
+.mons { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
+.fig { display: grid; gap: 0.35rem; min-width: 0; }
+.fig figcaption, .cap { font: 0.75rem/1.35 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
+.comps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; }
+.bar { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--au); }
+.flags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.caveats { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.caveats div { border-top: 2px solid var(--au); padding-top: 0.6rem; display: grid; gap: 0.35rem; }
+.caveats h3 { font-size: 0.98rem; }
+.caveats p { font-size: 0.9rem; color: var(--muted); }
+.err { color: var(--bad); }
+@media (max-width: 760px) {
+  .explorer { grid-template-columns: 1fr; }
+  .tlist { max-height: 260px; }
+  .target-row { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .arrow span { transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: no-preference) { .bar > i { transition: width .3s ease; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">On-surface retrosynthesis · Au(111) · rule-based, exhaustive</div>
+    <h1>Which precursor makes this nanographene on gold?</h1>
+    <p class="lede">An exact inverse search over three on-surface reactions enumerates every precursor that can form a target benzenoid or ribbon. A forward simulation then scores each precursor by how uniquely its ring closures reach the target. This page shows the literature checks, run in both directions, and the routes proposed for the open-shell shortlist.</p>
+    <div class="rules">
+      <span class="chip"><b>C–C</b> cyclodehydrogenation (6-ring; 5-ring flagged)</span>
+      <span class="chip"><b>C–Br</b> Ullmann coupling, dimers and linear polymers</span>
+      <span class="chip"><b>CH₃</b> methyl oxidative ring closure</span>
+    </div>
+  </header>
+
+  <div class="tally" id="tally" aria-live="polite"><div><span class="n">…</span><span class="l">Loading results</span></div></div>
+
+  <section id="inverse">
+    <div class="sec-head">
+      <div class="eyebrow">Validation 1 · target → precursor</div>
+      <h2>Is the published precursor recovered from the target alone?</h2>
+      <p class="muted">Rank among all enumerated routes, scored by forward selectivity, Ullmann regio-selectivity, monomer symmetry, volatility and a PubChem term for finalists. Ties are shown as a range and are not broken arbitrarily. The second rank column drops the PubChem prior, which was added after DBBA tied for first on 7-AGNR.</p>
+    </div>
+    <div class="tablebox"><table id="invtab"><thead><tr><th>Target</th><th>Published monomer</th><th>Rank</th><th>No PubChem prior</th><th>Routes</th><th>Fwd sel.</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="forward">
+    <div class="sec-head">
+      <div class="eyebrow">Validation 2 · precursor → product</div>
+      <h2>Does the forward enumerator predict the observed major product?</h2>
+      <p class="muted">The forward run is given only the published precursor. Ullmann coupling, then every competing ring closure, are enumerated, and terminal products are ranked by Hückel π energy minus a pentagon strain penalty. The last column repeats the test with that penalty halved and with it raised to 0.5 |β|.</p>
+    </div>
+    <div class="tablebox"><table id="fwdtab"><thead><tr><th>Precursor</th><th>Observed on surface</th><th>Result</th><th>What the model predicts</th><th>E₅ 0.15 / 0.5</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="routes">
+    <div class="sec-head">
+      <div class="eyebrow">Route explorer</div>
+      <h2>Target, precursor, monomers and competing products</h2>
+      <p class="muted">Pick a target. The tabs are its top-ranked routes; the literature route is marked where it exists. Competing products are what the same precursor also gives in the forward simulation, with their share.</p>
+    </div>
+    <div class="explorer">
+      <nav class="tlist" id="tlist" aria-label="Targets"></nav>
+      <div class="detail" id="detail"></div>
+    </div>
+  </section>
+
+  <section id="candidates">
+    <div class="sec-head">
+      <div class="eyebrow">Open-shell shortlist</div>
+      <h2>New open-shell nanographenes and the precursor that should make them</h2>
+      <p class="muted">Candidates from the sibling screen (model Hamiltonians, no synthesis). None has a Kekulé structure, so every closed-shell precursor needs methyl groups. The best route per candidate is shown; open it in the explorer for alternatives.</p>
+    </div>
+    <div class="tablebox"><table id="candtab"><thead><tr><th>Candidate</th><th>Screen</th><th>Best monomer</th><th>Rxns</th><th>Fwd sel.</th><th>Flags</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="caveats">
+    <div class="sec-head">
+      <div class="eyebrow">Caveats</div>
+      <h2>What this does not know</h2>
+    </div>
+    <div class="caveats">
+      <div><h3>Graph chemistry, not quantum chemistry</h3><p>Products are ranked by a Hückel π-energy proxy with a pentagon strain prior of 0.3 |β|. No barriers, surface registry or temperature enter the ranking. One result depends on the prior: with the penalty halved to 0.15 |β|, perylene polymers are predicted to close pentagons instead of forming 5-AGNR.</p></div>
+      <div><h3>Search limits on large targets</h3><p>The search is complete for every validation target, up to [5]-rhombene (C70H22: 806,304 unique routes in about 10 minutes). For targets over 50 atoms, only Ullmann cuts into two identical halves are kept. Above about 100 carbons, expect the time limit to truncate the search; truncation is always reported.</p></div>
+      <div><h3>The PubChem prior breaks most ties</h3><p>Without it, the published precursor still has the best score in 10 of 11 cases, usually tied with up to 26 other routes ([5]-rhombene: 27 methyl-position variants all score the same). For 6-ZGNR it falls to rank 11. Ties between chemically sensible alternatives (for example 1,4-dibromo-2,5-diphenylbenzene versus 3′,6′-dibromo-o-terphenyl for 9-AGNR) are real predictions that both should work.</p></div>
+      <div><h3>Reactions outside the rule set</h3><p>Demethylation, phenyl or methyl migration, skeletal rearrangements, C–H/C–H intermolecular coupling (as on hot-deposited Au) and lateral fusion of chains are not modelled. The extended Clar's goblet on Au(111) fails in experiment by demethylation, and the rules still predict the target.</p></div>
+      <div><h3>Surface dependence</h3><p>Rules are written for Au(111). DBBA gives the chiral (3,1)-GNR on Cu(111), and several methyl routes work better on Cu. The planner does not distinguish substrates.</p></div>
+      <div><h3>Forward tests are mostly confirmatory</h3><p>Most published precursors were designed to give one product, so passing is expected. The discriminating cases are 2,2′-DBBA (chiral ribbon instead of 7-AGNR), the ZGNR monomer with an extra phenyl (pentagon), and the extended goblet (a known failure).</p></div>
+      <div><h3>Ribbons are periodic idealisations</h3><p>Ribbon products are enumerated on a two-monomer supercell, so defects, end effects and orientational disorder of prochiral monomers on the surface are invisible. Only homopolymers with one Ullmann link per monomer are generated.</p></div>
+      <div><h3>Heuristic ranking terms</h3><p>The symmetry, volatility (under 250 g/mol) and PubChem terms are hand-set priors. Synthetic accessibility of the monomer in solution is not scored, and PubChem presence does not mean the compound can be bought.</p></div>
+      <div><h3>Methyl routes</h3><p>Methyl ring closure can stop at CH₂ (sp³) intermediates, which then need tip-induced dehydrogenation. Radical products may couple into clusters on Au(111), as reported for [5]-rhombene and [7]triangulene.</p></div>
+      <div><h3>Literature set</h3><p>Fifteen cases from an automated sweep. Several papers were paywalled, so some structures are medium confidence. Chevron and Clar's goblet have no independent target structure here: the chevron target is the forward product of its own monomer.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pct = (x) => (x == null ? "–" : (100 * x).toFixed(x >= 0.995 || x < 0.005 ? 0 : 1) + "%");
+  const pill = (cls, txt) => `<span class="pill ${cls}">${esc(txt)}</span>`;
+  let DATA = null, current = null;
+
+  function rankText(h) {
+    if (!h.found) return pill("bad", "not found");
+    const r = h.rank, hi = h.rank_hi;
+    const txt = hi > r ? `${r} (tie ${r}–${hi})` : `${r}`;
+    return pill(r === 1 ? "ok" : r <= 5 ? "warn" : "bad", txt);
+  }
+
+  function renderTally() {
+    const inv = DATA.targets.filter((t) => t.group === "validation");
+    let found = 0, top1 = 0, top5 = 0, n = 0;
+    inv.forEach((t) => {
+      const best = t.lit.filter((h) => h.found).sort((a, b) => a.rank - b.rank)[0];
+      n++;
+      if (best) { found++; if (best.rank === 1) top1++; if (best.rank <= 5) top5++; }
+    });
+    const fw = DATA.forward.filter((f) => f.pass !== null);
+    const fpass = fw.filter((f) => f.pass).length;
+    const cands = DATA.targets.filter((t) => t.group === "candidate");
+    $("#tally").innerHTML = `
+      <div><span class="n">${top1} / ${n}</span><span class="l">published precursor ranked first (ties counted)</span></div>
+      <div><span class="n">${top5} / ${n}</span><span class="l">within the top 5; ${found} of ${n} recovered at all</span></div>
+      <div><span class="n">${fpass} / ${fw.length}</span><span class="l">forward tests where the observed product is predicted major; plus 1 known failure</span></div>
+      <div><span class="n">${cands.length}</span><span class="l">open-shell candidates with a proposed methyl precursor</span></div>`;
+  }
+
+  function renderInverse() {
+    const rows = [];
+    DATA.targets.filter((t) => t.group === "validation").forEach((t) => {
+      t.lit.forEach((h, i) => {
+        const r = h.route;
+        rows.push(`<tr>
+          <td>${i === 0 ? `<b>${esc(t.name)}</b><div class="cap">${esc(t.formula)}${t.periodic ? " per cell" : ""}${t.note ? " · " + esc(t.note) : ""}</div>` : ""}</td>
+          <td><div class="thumb">${r && r.monomer_svgs ? r.monomer_svgs[0] : ""}</div><div class="cap">${esc(h.monomer)}</div></td>
+          <td>${rankText(h)}</td>
+          <td>${h.ablation ? rankText({ found: true, rank: h.ablation[0], rank_hi: h.ablation[1] }) : (h.ablation === null && h.found ? pill("bad", "not found") : "–")}</td>
+          <td class="num">${t.n_routes.toLocaleString()}</td>
+          <td class="num">${r ? pct(r.fwd_selectivity) : "–"}</td>
+          <td class="cap">${esc(t.reference)}<br>${pill(t.confidence === "high" ? "ok" : t.confidence === "low" ? "bad" : "warn", t.confidence + " confidence")}</td></tr>`);
+      });
+    });
+    $("#invtab tbody").innerHTML = rows.join("");
+  }
+
+  function renderForward() {
+    $("#fwdtab tbody").innerHTML = DATA.forward.map((f) => {
+      const res = f.pass === true ? pill("ok", "pass") : f.pass === false ? pill("bad", "fail") : pill("warn", "known failure");
+      const s = f.pass_vs_pentagon_prior || {};
+      const sv = (v) => (v === true ? "✓" : v === false ? "✗" : "–");
+      const top = f.products && f.products[0];
+      return `<tr>
+        <td><b>${esc(f.id.replace(":alt", " (alt. isomer)"))}</b><div class="cap">${esc(f.reference)}</div></td>
+        <td>${esc(f.observed)}</td>
+        <td>${res}</td>
+        <td>${esc(f.detail)}${top ? `<div class="cap">top product ${esc(top.formula)}${f.periodic || top.periodic ? " per 2 monomers" : ""} · ${f.n_products} distinct product(s)</div>` : ""}</td>
+        <td class="num">${sv(s["0.15"])} / ${sv(s["0.5"])}</td></tr>`;
+    }).join("");
+  }
+
+  function renderCandidates() {
+    const c = DATA.targets.filter((t) => t.group === "candidate");
+    $("#candtab tbody").innerHTML = c.map((t) => {
+      const r = t.routes[0];
+      const sc = t.screen;
+      if (!r) return `<tr><td>${esc(t.name)}</td><td colspan="5">no route under the rule set</td></tr>`;
+      return `<tr>
+        <td><button class="linkbtn" data-open="${esc(t.id)}" style="all:unset;cursor:pointer;color:var(--au);font-weight:600">${esc(sc.tag)}</button><div class="cap">${esc(t.formula)} · ${esc(sc.cls)}${t.known_cids && t.known_cids.length ? " · in PubChem" : " · not in PubChem"}</div></td>
+        <td class="cap">y₀ ${sc.y0_no != null ? sc.y0_no.toFixed(2) : "–"} · S–T gap ${sc.ppp_cas_gap_meV != null ? sc.ppp_cas_gap_meV.toFixed(0) : "–"} meV (PPP-CAS)</td>
+        <td><div class="thumb">${r.monomer_svgs[0]}</div><div class="cap">${esc(r.monomers.join(" + "))}</div></td>
+        <td class="cap">${r.n_methyl} CH₃ · ${r.n_cdh} CDH · ${r.n_ullmann} Ullmann</td>
+        <td class="num">${pct(r.fwd_selectivity)}</td>
+        <td><div class="flags">${(r.flags || []).map((f) => pill("warn", f)).join("")}</div></td></tr>`;
+    }).join("");
+    document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { select(b.dataset.open); $("#routes").scrollIntoView({ behavior: "smooth" }); }));
+  }
+
+  function renderList() {
+    const groups = [["validation", "Literature targets"], ["candidate", "Open-shell candidates"]];
+    $("#tlist").innerHTML = groups.map(([g, label]) => {
+      const items = DATA.targets.filter((t) => t.group === g);
+      if (!items.length) return "";
+      return `<div class="grp">${label}</div>` + items.map((t) =>
+        `<button data-id="${esc(t.id)}"><span class="t1">${esc(t.group === "candidate" ? t.screen.tag : t.name)}</span><span class="t2">${esc(t.formula)} · ${t.n_routes.toLocaleString()} routes</span></button>`).join("");
+    }).join("");
+    $("#tlist").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => select(b.dataset.id)));
+  }
+
+  function select(id) {
+    current = DATA.targets.find((t) => t.id === id);
+    $("#tlist").querySelectorAll("button").forEach((b) => b.setAttribute("aria-current", b.dataset.id === id ? "true" : "false"));
+    const routes = current.routes.slice();
+    const litRoutes = (current.lit || []).filter((h) => h.found).map((h) => ({ ...h.route, _lit: true, _rank: h.rank }));
+    litRoutes.forEach((lr) => {
+      const i = routes.findIndex((r) => r.monomers.join() === lr.monomers.join());
+      if (i >= 0) routes[i] = { ...routes[i], _lit: true, _rank: lr._rank }; else routes.push(lr);
+    });
+    current._routes = routes;
+    renderDetail(0);
+  }
+
+  function renderDetail(k) {
+    const t = current, r = t._routes[k];
+    const tabs = t._routes.map((x, i) => `<button aria-pressed="${i === k}" data-k="${i}">#${x._rank && x._lit && i >= t.routes.length ? x._rank : i + 1}${x._lit ? " · published" : ""}</button>`).join("");
+    let body = "";
+    if (!r) {
+      body = `<div class="panel"><p>No route found under the rule set and search limits.</p></div>`;
+    } else {
+      const mons = r.monomers.map((s, i) => {
+        const st = (r.sterics || [])[i];
+        const pc = (r.pubchem || [])[i] || {};
+        const cid = pc.Br && pc.Br.length ? `PubChem CID ${pc.Br[0]}` : pc.I && pc.I.length ? `iodo analogue CID ${pc.I[0]}` : pc.H && pc.H.length ? `parent hydrocarbon CID ${pc.H[0]}` : (r.pubchem ? "not in PubChem" : "PubChem not checked");
+        return `<figure class="fig" style="margin:0">${r.monomer_svgs[i]}<figcaption>${esc(s)}<br>${esc(r.monomer_formulas[i])} · ${r.monomer_mw[i] ?? ""} g/mol · ${esc(cid)}${st && st.ok ? `<br>MMFF: closest H···H ${st.min_HH} Å${st.crowded ? " (crowded)" : ""}${st.mean_biaryl_twist != null ? ` · biaryl twist ${st.mean_biaryl_twist}°` : ""}` : ""}</figcaption></figure>`;
+      }).join("");
+      const comps = (r.competitors || []).map((c) => `<figure class="fig" style="margin:0">${c.svg || ""}<figcaption>${esc(c.formula)} · ${c.n6} hex, ${c.n5} pent, ${c.nme} CH₃ closures<br>share ${pct(c.weight)}</figcaption><div class="bar"><i style="width:${Math.max(1, 100 * c.weight)}%"></i></div></figure>`).join("");
+      const reactions = [r.n_ullmann ? `${r.n_ullmann} Ullmann` : null, r.n_cdh ? `${r.n_cdh} cyclodehydrogenation` : null, r.n_methyl ? `${r.n_methyl} methyl closure` : null].filter(Boolean).join(" + ") || "none";
+      body = `
+        <div class="panel">
+          <div class="flow">
+            <div class="fig"><div class="cap">Monomer${r.monomers.length > 1 ? "s" : ""}</div><div class="mons">${mons}</div></div>
+            <div class="arrow"><span>→</span>${esc(reactions)}${t.periodic ? "<br>per supercell" : ""}</div>
+            <div class="fig"><div class="cap">Target</div>${t.target_svg || ""}<div class="cap">${esc(t.formula)}${t.periodic ? " per cell (drawn as a short oligomer)" : ""}</div></div>
+          </div>
+          ${r.precursor_svg ? `<div class="fig"><div class="cap">Ullmann oligomer before ring closure</div><div style="max-width:420px">${r.precursor_svg}</div></div>` : ""}
+          <dl class="kv">
+            <dt>Score</dt><dd>${r.score.toFixed(2)}${r.score_exact ? "" : " (upper bound, not simulated)"}</dd>
+            <dt>Forward selectivity</dt><dd>${pct(r.fwd_selectivity)} of closure products is the target (rank ${r.fwd_target_rank ?? "–"} of ${r.fwd_n_products ?? "–"})</dd>
+            <dt>Ullmann selectivity</dt><dd>${pct(r.ullmann_selectivity)} ${r.ullmann_note ? "· " + esc(r.ullmann_note) : ""}</dd>
+            <dt>Monomer symmetry</dt><dd>mean orbit size ${r.symmetry}</dd>
+            <dt>Labelings</dt><dd>${r.n_labelings} bond labelings of the target collapse onto this route</dd>
+          </dl>
+          <div class="flags">${(r.flags || []).map((f) => pill("warn", f)).join("") || pill("ok", "no flags")}</div>
+        </div>
+        <div class="panel">
+          <h3>Competing products from this precursor</h3>
+          ${comps ? `<div class="comps">${comps}</div>` : `<p class="muted">None: every closure pathway ends at the target.</p>`}
+        </div>`;
+    }
+    const head = t.group === "candidate"
+      ? `<dl class="kv"><dt>Class</dt><dd>${esc(t.screen.cls)}</dd><dt>y₀ (NO)</dt><dd>${t.screen.y0_no?.toFixed(3) ?? "–"}</dd><dt>PPP-CAS S–T gap</dt><dd>${t.screen.ppp_cas_gap_meV?.toFixed(0) ?? "–"} meV</dd><dt>Target in PubChem</dt><dd>${t.known_cids && t.known_cids.length ? "CID " + t.known_cids.join(", ") : "no exact match"}</dd><dt>SMILES</dt><dd class="mono">${esc(t.target_smiles)}</dd></dl>`
+      : `<dl class="kv"><dt>Reference</dt><dd>${esc(t.reference)}</dd>${t.doi ? `<dt>DOI</dt><dd class="mono">${esc(t.doi)}</dd>` : ""}<dt>Routes enumerated</dt><dd>${t.n_routes.toLocaleString()} in ${t.seconds}s</dd>${t.note ? `<dt>Note</dt><dd>${esc(t.note)}</dd>` : ""}</dl>`;
+    $("#detail").innerHTML = `
+      <div class="panel"><div class="target-row"><div>${t.target_svg || ""}</div><div style="display:grid;gap:.6rem;min-width:0"><h3>${esc(t.name)}</h3>${head}</div></div></div>
+      <div class="rtabs" role="group" aria-label="Routes">${tabs}</div>${body}`;
+    $("#detail").querySelectorAll(".rtabs button").forEach((b) => b.addEventListener("click", () => renderDetail(+b.dataset.k)));
+  }
+
+  fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    DATA = d;
+    renderTally(); renderInverse(); renderForward(); renderCandidates(); renderList();
+    const first = DATA.targets.find((t) => t.id === "7agnr-dbba") || DATA.targets[0];
+    if (first) select(first.id);
+  }).catch((e) => {
+    $("#tally").innerHTML = `<div><span class="n err">Data did not load</span><span class="l">data.json could not be read (${esc(e.message)}). Rebuild with build_page and republish.</span></div>`;
+  });
+})();
+</script>

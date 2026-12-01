@@ -20,7 +20,7 @@ from rdkit import Chem
 from rdkit.Chem import Descriptors
 
 from .forward import forward_outcome
-from .graph import Mol, glide_quotient, rings_complete
+from .graph import Mol, glide_quotient, nauty_info, rings_complete
 from .inverse import InverseSearch
 
 VOLATILE_MW = 250.0
@@ -84,20 +84,20 @@ class PlanRoute:
 
 
 def mean_orbit(m: Mol):
-    rm = m.to_rdkit_skeleton()
-    ranks = list(Chem.CanonicalRankAtoms(rm, breakTies=False))
-    return m.n / len(set(ranks))
+    """Mean size of the exact (nauty) symmetry classes of the H-annotated skeleton."""
+    orbits = nauty_info(m)[1]
+    return m.n / len(set(orbits))
 
 
 def x_sites_equivalent(m: Mol):
-    rm = m.to_rdkit_skeleton()
-    ranks = list(Chem.CanonicalRankAtoms(rm, breakTies=False))
-    xs = [i for i in range(m.n) if m.elem[i] == "X"]
-    return len({ranks[i] for i in xs}) <= 1
+    orbits = nauty_info(m)[1]
+    return len({orbits[i] for i in range(m.n) if m.elem[i] == "X"}) <= 1
 
 
 def mol_weight(m: Mol):
-    return Descriptors.MolWt(m.to_rdkit_skeleton())
+    c = m.n_carbon()
+    h = sum(m.nH(i) for i in range(m.n))
+    return 12.011 * c + 1.008 * h + 79.904 * (m.n - c)
 
 
 def ullmann_selectivity(monomers, periodic, pairs=()):
@@ -108,7 +108,7 @@ def ullmann_selectivity(monomers, periodic, pairs=()):
     two or more halogens (it oligomerises). Ribbons: 1 for symmetry-equivalent ends, 0.25 otherwise."""
     if not monomers:
         return 1.0, ""
-    keys = [m.skeleton_smiles() for m in monomers]
+    keys = [m.key() for m in monomers]
     nx_ = [sum(1 for e in m.elem if e == "X") for m in monomers]
     if periodic:
         m = monomers[0]
@@ -142,9 +142,9 @@ def target_key(T: Mol, total=None):
     return T.key(total) if T.periodic else T.key()
 
 
-def plan(name, T: Mol, kmax=2, max_cdh=12, max_methyl=6, max_ullmann=None, max_D=12,
+def plan(name, T: Mol, kmax=2, max_cdh=12, max_methyl=None, max_ullmann=None, max_D=12,
          allow_ullmann=True, fwd_cache=None, log=print, finite_ullmann=2, top_n=25, must=(),
-         pubchem="online", kmin=1, glides=True, inverse_budget_s=600.0, max_routes=200000):
+         pubchem="online", kmin=1, glides=True, inverse_budget_s=1800.0, max_routes=2000000):
     """All routes to target T, scored and ranked."""
     t0 = time.time()
     fwd_cache = {} if fwd_cache is None else fwd_cache
@@ -170,26 +170,36 @@ def plan(name, T: Mol, kmax=2, max_cdh=12, max_methyl=6, max_ullmann=None, max_D
         mu = (max_ullmann or k) if T.periodic else (max_ullmann if max_ullmann is not None else finite_ullmann)
         if qname.startswith("G"):
             mu = 1
-        if not T.periodic and T.n > 50 and max_ullmann is None:
-            mu = 1   # large finite targets: one Ullmann cut (dimer routes); keeps the route count bounded
-        s = InverseSearch(Tk, max_cdh=max_cdh * (k if T.periodic else 1), max_methyl=max_methyl * k,
+        big = not T.periodic and T.n > 50 and max_ullmann is None
+        if big:
+            mu = 1   # large finite targets: one Ullmann cut, homo-dimers only (see README)
+        s = InverseSearch(Tk, max_cdh=max_cdh * (k if T.periodic else 1), max_methyl=None if max_methyl is None else max_methyl * k,
                           max_ullmann=mu, max_D=max_D * k, allow_ullmann=allow_ullmann,
-                          time_budget_s=inverse_budget_s, max_routes=max_routes)
-        raw = s.run()
-        stats.append({"k": k, "quotient": qname, **s.stats, "truncated": s.truncated})
-        for rr in raw:
+                          time_budget_s=inverse_budget_s, max_routes=max_routes,
+                          ullmann_equal_halves=big)
+        n_hetero_skipped = 0
+        for rr in s.iter_raw():
             if not T.periodic and not (rr.cdh or rr.me or rr.ull):
                 continue  # the target itself: no reaction
             P, mons = s.materialise(rr)
             mkeys = [m.key() for m in mons]
             if T.periodic and len(set(mkeys)) > 1:
                 continue  # homopolymers only
+            if big and rr.ull and len(set(mkeys)) > 1:
+                n_hetero_skipped += 1
+                continue
             # ribbons: translation- and glide-related arrangements of one monomer are one route
             key = tuple(sorted(set(mkeys))) if T.periodic else tuple(sorted(mkeys))
             if key in routes:
                 routes[key].n_labelings += 1
                 continue
-            routes[key] = PlanRoute(name, qname, s, rr, key, len(rr.cdh), len(rr.me), len(rr.ull))
+            r = PlanRoute(name, qname, s, rr, key, len(rr.cdh), len(rr.me), len(rr.ull))
+            r._cache.update(P=P, mons=mons, pairs=list(s.last_pairs))
+            cheap_terms(r, T)
+            r.drop()
+            routes[key] = r
+        stats.append({"k": k, "quotient": qname, **s.stats, "truncated": s.truncated,
+                      "symmetry_ops": len(s.ring_perms) + 1, "hetero_ullmann_skipped": n_hetero_skipped})
     log(f"[{name}] inverse: {len(routes)} unique routes in {time.time() - t0:.1f}s  {stats}")
     t1 = time.time()
     ranked, n_fwd = best_first(list(routes.values()), T, fwd_cache, top_n, must, pubchem)
@@ -209,8 +219,6 @@ def best_first(routes, T, fwd_cache, top_n, must=(), pubchem="online", top_pc=10
     2. The PubChem term (0..PUBCHEM_BONUS) is added in decreasing score order until the top_pc
        final scores beat every remaining score + PUBCHEM_BONUS. Only those finalists are looked up."""
     for r in routes:
-        cheap_terms(r, T)
-        r.drop()
         r.score = r.bound
         r.extra["score_exact"] = False
         r.extra["pubchem_term"] = None
